@@ -63,7 +63,6 @@
     <string name="settings_theme_light">Clair</string>
     <string name="settings_theme_dark">Sombre</string>
     <string name="settings_startup_screen_label">Écran de démarrage</string>
-    <string name="settings_startup_screen_home">Accueil</string>
     <string name="settings_dynamic_colors_label">Couleurs dynamiques</string>
     <string name="settings_dynamic_colors_description">Teinte l\'application avec les couleurs de votre fond d\'écran (Material You)</string>
     <string name="settings_particles_label">Particules d\'arrière-plan</string>
@@ -91,6 +90,9 @@
 
     <string name="settings_section_about">À propos</string>
     <string name="settings_about_version">Version</string>
+    <string name="settings_about_follow">Suivre %1$s sur X</string>
+    <string name="settings_about_development">Développement</string>
+    <string name="settings_about_design">Design</string>
     <string name="settings_about_open_licenses">Licences open-source</string>
     <string name="licenses_title">Licences open-source</string>
     <string name="licenses_intro">Metiq est construit sur le travail des autres. Leurs licences suivent.</string>
@@ -100,7 +102,7 @@
     <string name="mix_bar">Bar bondé</string>
 
     <!-- Custom mixes -->
-    <string name="mix_save_chip">Enregistrer le mix</string>
+    <string name="mix_save_cd">Enregistrer le mix</string>
     <string name="mix_save_title">Enregistrer le mix actuel</string>
     <string name="mix_save_name_hint">Nom</string>
     <string name="mix_save_confirm">Enregistrer</string>
@@ -110,25 +112,22 @@
     <string name="dialog_cancel">Annuler</string>
 
     <!-- Home: mix builder -->
-    <string name="mix_panel_empty_title">Votre mix commence ici</string>
-    <string name="mix_panel_empty_subtitle">Aucun son sélectionné</string>
-    <string name="mix_panel_quick_mixes">Mix rapides</string>
-    <string name="mix_panel_play_cd">Lire</string>
-    <string name="mix_panel_open_cd">Ouvrir le mix</string>
-    <string name="sheet_title_ambient">Sons d\'ambiance</string>
-    <string name="sheet_count_in_mix">%1$d sur %2$d dans votre mix</string>
     <string name="sheet_binaural_single">Vous ne pouvez en choisir qu\'un.</string>
     <string name="sheet_close_cd">Fermer</string>
     <string name="mix_now_playing">Votre mix</string>
-    <string name="mix_panel_pause_cd">Pause</string>
-    <plurals name="category_active_count">
-        <item quantity="one">%1$d actif</item>
-        <item quantity="many">%1$d actifs</item>
-        <item quantity="other">%1$d actifs</item>
-    </plurals>
-    <plurals name="mix_sheet_count">
-        <item quantity="one">%1$d son dans votre mix</item>
-        <item quantity="many">%1$d sons dans votre mix</item>
-        <item quantity="other">%1$d sons dans votre mix</item>
-    </plurals>
+
+    <!-- Help dialog (question mark on the Noise and Ambient tabs) and the hint above a just-tapped orb -->
+    <string name="help_cd">Aide</string>
+    <string name="help_title">Comment ça marche</string>
+    <string name="help_tap">Touchez un son pour le lire, touchez-le à nouveau pour l\'arrêter.</string>
+    <string name="help_volume">Glissez vers le haut ou le bas un son d\'ambiance ou binaural en cours de lecture pour régler son volume. Les couleurs de bruit sont toujours au volume maximal.</string>
+    <string name="help_mix">Superposez autant de sons d\'ambiance que vous voulez, puis gardez le résultat avec le bouton marque-page.</string>
+    <string name="help_settings">Bruit trop dur ? Augmentez la chaleur dans les paramètres. La durée du fondu s\'y règle aussi.</string>
+    <string name="orb_drag_hint">Glissez haut ou bas pour le volume</string>
+
+    <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->
+    <string name="whats_new_title">Nouveautés</string>
+    <string name="whats_new_tabs">Bruit, ambiance et paramètres sont de nouveau des onglets. Les sons binauraux et le minuteur sont maintenant des boutons en bas à droite.</string>
+    <string name="whats_new_mixes">Les mix ne contiennent plus que des sons d\'ambiance. Le bruit et les sons binauraux ont été retirés de ceux que vous aviez enregistrés.</string>
+    <string name="whats_new_train">Il y a un nouveau son d\'ambiance : le train.</string>
 </resources>

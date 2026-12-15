@@ -1,0 +1,7 @@
+• Tornano le schede: rumore, ambiente e impostazioni, con binaurali e timer come pulsanti
+• Trascina in su o in giù un suono ambientale o binaurale per regolarne il volume
+• Un colore di rumore o più suoni ambientali insieme; i binaurali si aggiungono a entrambi
+• I mix ora contengono solo suoni ambientali. Rumore e binaurali tolti da quelli salvati
+• Nuovo suono ambientale: treno
+• Tornano le particelle sullo sfondo
+• Corretti un crash audio e il rumore bianco poco visibile nel tema chiaro

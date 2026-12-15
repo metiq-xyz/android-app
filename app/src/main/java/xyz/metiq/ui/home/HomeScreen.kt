@@ -3,10 +3,16 @@ package xyz.metiq.ui.home
 import android.content.res.Configuration
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.Image
@@ -15,20 +21,31 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
+import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Waves
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,13 +53,18 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
@@ -59,6 +81,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import xyz.metiq.BuildConfig
 import xyz.metiq.CustomMix
 import xyz.metiq.DEFAULT_SETTINGS
@@ -70,7 +93,7 @@ import xyz.metiq.ThemePreference
 import xyz.metiq.ui.FEEDBACK_URL
 import xyz.metiq.ui.LicensesScreen
 import xyz.metiq.ui.SUPPORT_URL
-import xyz.metiq.ui.SettingsScreen
+import xyz.metiq.ui.SettingsContent
 import xyz.metiq.ui.components.ParticleField
 import xyz.metiq.ui.components.RatePromptDialog
 import xyz.metiq.ui.openStoreRating
@@ -79,11 +102,23 @@ import xyz.metiq.ui.theme.Inter
 import xyz.metiq.ui.theme.LocalMetiqColors
 import xyz.metiq.ui.theme.MetiqTheme
 
-private val CARD_INSET: Dp = 20.dp
 private const val PARTICLE_FADE_MS = 400
 private const val PARTICLE_TOTAL = 90
 private const val RATE_PROMPT_DELAY_MS = 1500L
-private val CONTENT_HORIZONTAL_PADDING: Dp = 12.dp
+internal val TAB_CARD_MARGIN: Dp = 8.dp
+private val CONTENT_HORIZONTAL_PADDING: Dp = 20.dp
+private val ROW_SPACING: Dp = 12.dp
+private val PRESETS_BOTTOM_PADDING: Dp = 20.dp
+private val FAB_INSET: Dp = 6.dp
+private val FAB_SPACING: Dp = 8.dp
+private val FAB_HEIGHT: Dp = 56.dp
+
+private val CARD_HEADER_HEIGHT: Dp = 72.dp
+
+// Lets the last row scroll clear of both FABs.
+private val FAB_CLEARANCE: Dp = FAB_HEIGHT * 2 + FAB_SPACING + FAB_INSET + 16.dp
+
+private enum class HomeTab { NOISE, AMBIENT, SETTINGS }
 
 @Composable
 fun HomeScreen(
@@ -98,32 +133,36 @@ fun HomeScreen(
     onStartupScreen: (StartupScreen) -> Unit,
     onBinauralVolume: (Float) -> Unit,
     onBinauralBand: (String?) -> Unit,
+    onVolumeDragLearned: () -> Unit,
     onTimerPresets: (List<Long>) -> Unit,
     onCustomMixes: (List<CustomMix>) -> Unit,
     onLanguageTag: (String?) -> Unit,
     ratePromptVisible: Boolean = false,
     onRatePromptDismiss: () -> Unit = {},
+    whatsNewVisible: Boolean = false,
+    onWhatsNewDismiss: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
     val tokens = LocalMetiqColors.current
-    var showSettings by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     var showLicenses by remember { mutableStateOf(false) }
-    var openCategory by remember {
-        mutableStateOf(
-            when (settings.startupScreen) {
-                StartupScreen.HOME -> null
-                StartupScreen.NOISE -> SoundCategory.NOISE
-                StartupScreen.AMBIENT -> SoundCategory.AMBIENT
-                StartupScreen.BINAURAL -> SoundCategory.BINAURAL
-            }
-        )
-    }
-    var showMixSheet by remember { mutableStateOf(false) }
+    val pagerState = rememberPagerState(
+        initialPage = when (settings.startupScreen) {
+            StartupScreen.NOISE -> HomeTab.NOISE
+            StartupScreen.AMBIENT -> HomeTab.AMBIENT
+        }.ordinal,
+        pageCount = { HomeTab.entries.size },
+    )
+    val tab = HomeTab.entries[pagerState.currentPage]
     var showSaveMixDialog by remember { mutableStateOf(false) }
     var pendingMixDelete by remember { mutableStateOf<CustomMix?>(null) }
     var showTimerSheet by remember { mutableStateOf(false) }
+    var showBinauralSheet by remember { mutableStateOf(false) }
+    var showHelp by remember { mutableStateOf(false) }
     var ratePromptReady by remember { mutableStateOf(false) }
+    // One dialog per launch is enough: the rate prompt waits for the next one.
+    var whatsNewDismissed by rememberSaveable { mutableStateOf(false) }
     val playback = rememberMixPlayback(
         savedBinauralBand = settings.binauralBand,
         binauralVolume = settings.binauralVolume,
@@ -144,7 +183,7 @@ fun HomeScreen(
     LaunchedEffect(binder) {
         val b = binder ?: return@LaunchedEffect
         // The service owns the countdown; when it ends it stops playback, and MixPlayback
-        // clears the mix from the resulting idle state.
+        // clears the levels from the resulting idle state.
         b.timerRemainingSeconds.collect { remaining ->
             if (remaining != null) timer.syncFromService(remaining) else if (timer.running) timer.reset()
         }
@@ -157,11 +196,11 @@ fun HomeScreen(
     LaunchedEffect(binder, settings.fadeSeconds) {
         binder?.engine?.setFadeMillis((settings.fadeSeconds * 1000f).toLong())
     }
-    
+
     LaunchedEffect(binder, settings.timerFadeSeconds) {
         binder?.engine?.setTimerFadeMillis((settings.timerFadeSeconds * 1000f).toLong())
     }
-    
+
     LaunchedEffect(binder, settings.requestAudioFocus) {
         binder?.setRequestAudioFocus(settings.requestAudioFocus)
     }
@@ -169,32 +208,33 @@ fun HomeScreen(
     val quickMixes = settings.customMixes.map { it.name } +
             PREMADE_MIXES.map { stringResource(it.labelRes) }
     val quickMixLayers = settings.customMixes.map { it.layers } + PREMADE_MIXES.map { it.layers }
-    val activeQuickMixes = quickMixLayers.indices.filter { mixMatches(playback.levels, quickMixLayers[it]) }.toSet()
-    val mixIsSaved = activeQuickMixes.isNotEmpty()
-    val saveEnabled = playback.levels.isNotEmpty() && !mixIsSaved &&
-            settings.customMixes.size < MAX_CUSTOM_MIXES
+    val ambientLevels = playback.ambientLevels()
+    val activeQuickMixes = quickMixLayers.indices.filter { mixMatches(ambientLevels, quickMixLayers[it]) }.toSet()
     val mixEmpty = playback.levels.isEmpty()
-    
+    val saveEnabled = ambientLevels.isNotEmpty() && activeQuickMixes.isEmpty() &&
+            settings.customMixes.size < MAX_CUSTOM_MIXES
+
     LaunchedEffect(mixEmpty) {
-        if (mixEmpty) {
-            showMixSheet = false
-            timer.reset()
-        }
+        if (mixEmpty) timer.reset()
     }
-    
+
     val mixTitle = activeQuickMixes.minOrNull()?.let { quickMixes[it] }
     val nowPlaying = mixLabel(playback.levels, mixTitle)
-    
+
     LaunchedEffect(binder, nowPlaying) {
         binder?.setActiveLabel(nowPlaying)
     }
 
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
-    val particlesOn = settings.particlesEnabled && playback.playing && !mixEmpty &&
+    val particlesOn = settings.particlesEnabled && playback.playing &&
             lifecycleState.isAtLeast(Lifecycle.State.STARTED)
+    val noiseLevels = playback.levels.filterKeys { it in NOISE_IDS }
+    val timerFabVisible = (!mixEmpty && playback.playing) || timer.running
 
     BackHandler(enabled = showLicenses) { showLicenses = false }
-    BackHandler(enabled = showSettings && !showLicenses) { showSettings = false }
+    BackHandler(enabled = !showLicenses && tab != HomeTab.NOISE) {
+        scope.launch { pagerState.animateScrollToPage(HomeTab.NOISE.ordinal) }
+    }
 
     Box(
         modifier = Modifier
@@ -203,41 +243,152 @@ fun HomeScreen(
                 detectTapGestures { focusManager.clearFocus() }
             },
     ) {
-        Scaffold(containerColor = tokens.background) { padding ->
-            Column(
+        Scaffold(
+            containerColor = tokens.background,
+            bottomBar = {
+                val playingTabs: Map<HomeTab, Color> = buildMap {
+                    if (playback.playing) {
+                        noiseLevels.keys.firstOrNull()?.let { put(HomeTab.NOISE, noiseTabAccent(it)) }
+                        if (ambientLevels.isNotEmpty()) put(HomeTab.AMBIENT, tokens.ambientSeawaves)
+                    }
+                }
+                MetiqBottomBar(
+                    selected = tab,
+                    onSelect = { scope.launch { pagerState.animateScrollToPage(it.ordinal) } },
+                    playingTabs = playingTabs,
+                )
+            },
+            floatingActionButton = {
+                AnimatedVisibility(
+                    visible = !showLicenses && tab != HomeTab.SETTINGS,
+                    enter = scaleIn() + fadeIn(),
+                    exit = scaleOut() + fadeOut(),
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .padding(end = FAB_INSET, bottom = FAB_INSET),
+                        horizontalAlignment = Alignment.End,
+                        verticalArrangement = Arrangement.spacedBy(FAB_SPACING),
+                    ) {
+                        AnimatedVisibility(
+                            visible = timerFabVisible,
+                            enter = scaleIn() + fadeIn(),
+                            exit = scaleOut() + fadeOut(),
+                        ) {
+                            TimerFab(
+                                remainingSeconds = timer.remainingSeconds.takeIf { timer.running },
+                                onClick = { showTimerSheet = true },
+                            )
+                        }
+                        BinauralFab(
+                            bandId = playback.levels.keys.firstOrNull { it in BINAURAL_BAND_IDS },
+                            onClick = { showBinauralSheet = true },
+                        )
+                    }
+                }
+            },
+        ) { padding ->
+            HorizontalPager(
+                state = pagerState,
+                beyondViewportPageCount = HomeTab.entries.size - 1,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(padding),
-            ) {
-                HomeCard(
-                    quickMixes = quickMixes,
-                    mixTitle = mixTitle,
-                    onOpenSettings = { showSettings = true },
-                    onSelectCategory = { openCategory = it },
-                    levels = playback.levels,
-                    particlesOn = particlesOn,
-                    playing = playback.playing,
-                    onPlayPause = playback::togglePlayPause,
-                    onQuickMix = { index ->
-                        // Tapping the mix that's already on stops it, like the old chips did.
-                        if (index in activeQuickMixes) playback.clear() else playback.applyMix(quickMixLayers[index])
-                    },
-                    activeQuickMixes = activeQuickMixes,
-                    customMixCount = settings.customMixes.size,
-                    onDeleteQuickMix = { pendingMixDelete = settings.customMixes[it] },
-                    saveEnabled = saveEnabled,
-                    onSaveMix = { showSaveMixDialog = true },
-                    onOpenMix = { showMixSheet = true },
-                    timerEnabled = !mixEmpty && playback.playing,
-                    timerRemainingSeconds = timer.remainingSeconds.takeIf { timer.running },
-                    onOpenTimer = { showTimerSheet = true },
-                    modifier = Modifier.weight(1f),
-                )
+            ) { page ->
+                when (HomeTab.entries[page]) {
+                    HomeTab.NOISE -> TabCard(
+                        onHelp = { showHelp = true },
+                        particles = {
+                            MixParticles(
+                                levels = noiseLevels,
+                                visible = particlesOn && tab == HomeTab.NOISE && noiseLevels.isNotEmpty(),
+                                modifier = Modifier.matchParentSize(),
+                            )
+                        },
+                    ) {
+                        NoiseOrbGrid(
+                            levels = playback.levels,
+                            onToggle = playback::toggle,
+                        )
+                    }
+
+                    HomeTab.AMBIENT -> TabCard(
+                        onHelp = { showHelp = true },
+                        particles = {
+                            MixParticles(
+                                levels = ambientLevels,
+                                visible = particlesOn && tab == HomeTab.AMBIENT && ambientLevels.isNotEmpty(),
+                                modifier = Modifier.matchParentSize(),
+                            )
+                        },
+                        header = {
+                            MixPresets(
+                                customMixes = settings.customMixes,
+                                activeMix = ambientLevels,
+                                onApply = playback::applyMix,
+                                onStop = playback::stopAmbient,
+                                onDelete = { pendingMixDelete = it },
+                                saveEnabled = saveEnabled,
+                                onSave = { showSaveMixDialog = true },
+                                horizontalPadding = CONTENT_HORIZONTAL_PADDING,
+                                modifier = Modifier.padding(bottom = PRESETS_BOTTOM_PADDING),
+                            )
+                        },
+                    ) {
+                        AmbientOrbGrid(
+                            levels = playback.levels,
+                            onToggle = playback::toggle,
+                            onLevel = playback::setLevel,
+                            onLevelSettled = playback::settleLevel,
+                            dragLearned = settings.volumeDragLearned,
+                            onDragLearned = onVolumeDragLearned,
+                        )
+                    }
+
+                    HomeTab.SETTINGS -> Column(modifier = Modifier.fillMaxSize()) {
+                        Text(
+                            text = stringResource(R.string.settings_title),
+                            color = tokens.textPrimary,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 12.dp, bottom = 4.dp),
+                            textAlign = TextAlign.Center,
+                            style = TextStyle(
+                                fontFamily = Inter,
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                        )
+                        SettingsContent(
+                            settings = settings,
+                            onParticlesEnabled = onParticlesEnabled,
+                            onDynamicColors = onDynamicColors,
+                            onWarmth = onWarmth,
+                            onWarmthPreview = { w -> binder?.engine?.setWarmth(w) },
+                            onFadeSeconds = onFadeSeconds,
+                            onTimerFadeSeconds = onTimerFadeSeconds,
+                            onRequestAudioFocus = onRequestAudioFocus,
+                            onThemePreference = onThemePreference,
+                            onStartupScreen = onStartupScreen,
+                            onTimerPresets = onTimerPresets,
+                            onLanguageTag = onLanguageTag,
+                            onOpenLicenses = { showLicenses = true },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
             }
         }
-        val nothingElseOpen = !showSettings && !showLicenses && openCategory == null &&
-                !showMixSheet && !showTimerSheet && !showSaveMixDialog && pendingMixDelete == null
-        if (ratePromptVisible && ratePromptReady && nothingElseOpen) {
+        val nothingElseOpen = !showLicenses && !showTimerSheet && !showBinauralSheet &&
+                !showSaveMixDialog && !showHelp && pendingMixDelete == null
+        if (whatsNewVisible && !whatsNewDismissed) {
+            WhatsNewDialog(
+                onDismiss = {
+                    whatsNewDismissed = true
+                    onWhatsNewDismiss()
+                },
+            )
+        } else if (ratePromptVisible && ratePromptReady && !whatsNewDismissed && nothingElseOpen) {
             RatePromptDialog(
                 showFeedback = BuildConfig.SHOW_FEEDBACK_CTA,
                 message = stringResource(R.string.rate_prompt_message, BuildConfig.STORE_NAME),
@@ -248,14 +399,18 @@ fun HomeScreen(
                 onDismiss = onRatePromptDismiss,
             )
         }
-        openCategory?.let { category ->
-            CategorySheet(
-                category = category,
+        if (showHelp) {
+            HelpDialog(onDismiss = { showHelp = false })
+        }
+        if (showBinauralSheet) {
+            BinauralSheet(
                 levels = playback.levels,
                 onToggle = playback::toggle,
                 onLevel = playback::setLevel,
                 onLevelSettled = playback::settleLevel,
-                onDismiss = { openCategory = null },
+                dragLearned = settings.volumeDragLearned,
+                onDragLearned = onVolumeDragLearned,
+                onDismiss = { showBinauralSheet = false },
             )
         }
         if (showTimerSheet) {
@@ -265,23 +420,11 @@ fun HomeScreen(
                 onDismiss = { showTimerSheet = false },
             )
         }
-        if (showMixSheet && !mixEmpty) {
-            MixSheet(
-                title = mixTitle,
-                levels = playback.levels,
-                saveEnabled = saveEnabled,
-                onSave = { showSaveMixDialog = true },
-                onToggle = playback::toggle,
-                onLevel = playback::setLevel,
-                onLevelSettled = playback::settleLevel,
-                onDismiss = { showMixSheet = false },
-            )
-        }
         if (showSaveMixDialog) {
             SaveMixDialog(
                 onDismiss = { showSaveMixDialog = false },
                 onSave = { name ->
-                    val snapshot = playback.levels.filterValues { it > 0f }
+                    val snapshot = playback.ambientLevels().filterValues { it > 0f }
                     if (snapshot.isNotEmpty()) {
                         val others = settings.customMixes
                             .filterNot { it.name.equals(name, ignoreCase = true) }
@@ -302,28 +445,6 @@ fun HomeScreen(
             )
         }
         AnimatedVisibility(
-            visible = showSettings,
-            enter = slideInHorizontally(initialOffsetX = { it }) + fadeIn(),
-            exit = slideOutHorizontally(targetOffsetX = { it }) + fadeOut(),
-        ) {
-            SettingsScreen(
-                settings = settings,
-                onParticlesEnabled = onParticlesEnabled,
-                onDynamicColors = onDynamicColors,
-                onWarmth = onWarmth,
-                onWarmthPreview = { w -> binder?.engine?.setWarmth(w) },
-                onFadeSeconds = onFadeSeconds,
-                onTimerFadeSeconds = onTimerFadeSeconds,
-                onRequestAudioFocus = onRequestAudioFocus,
-                onThemePreference = onThemePreference,
-                onStartupScreen = onStartupScreen,
-                onTimerPresets = onTimerPresets,
-                onLanguageTag = onLanguageTag,
-                onBack = { showSettings = false },
-                onOpenLicenses = { showLicenses = true },
-            )
-        }
-        AnimatedVisibility(
             visible = showLicenses,
             enter = slideInHorizontally(initialOffsetX = { it }) + fadeIn(),
             exit = slideOutHorizontally(targetOffsetX = { it }) + fadeOut(),
@@ -333,137 +454,139 @@ fun HomeScreen(
     }
 }
 
+/**
+ * Rounded card behind the Noise and Ambient tabs: logo, help, particles and a scrolling list. The
+ * optional [header] scrolls with the list but spans the full card width.
+ */
 @Composable
-private fun HomeCard(
-    quickMixes: List<String>,
-    mixTitle: String?,
-    onOpenSettings: () -> Unit,
-    onSelectCategory: (SoundCategory) -> Unit,
-    levels: Map<String, Float>,
-    particlesOn: Boolean,
-    playing: Boolean,
-    onPlayPause: () -> Unit,
-    onQuickMix: (Int) -> Unit,
-    activeQuickMixes: Set<Int>,
-    customMixCount: Int,
-    onDeleteQuickMix: (Int) -> Unit,
-    saveEnabled: Boolean,
-    onSaveMix: () -> Unit,
-    onOpenMix: () -> Unit,
-    timerEnabled: Boolean,
-    timerRemainingSeconds: Long?,
-    onOpenTimer: () -> Unit,
-    modifier: Modifier = Modifier,
+private fun TabCard(
+    onHelp: () -> Unit,
+    particles: @Composable BoxScope.() -> Unit,
+    header: (@Composable () -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     val tokens = LocalMetiqColors.current
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(8.dp)
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(TAB_CARD_MARGIN)
             .clip(RoundedCornerShape(32.dp))
             .background(tokens.foreground),
     ) {
-        Box(
+        particles()
+        Image(
+            painter = painterResource(R.drawable.logo_metiq),
+            contentDescription = stringResource(R.string.app_name),
+            colorFilter = ColorFilter.tint(tokens.logo),
             modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth(),
+                .align(Alignment.TopCenter)
+                .padding(top = 20.dp)
+                .height(32.dp),
+        )
+        IconButton(
+            onClick = onHelp,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                // Centered on the logo.
+                .padding(top = 12.dp, end = 12.dp),
         ) {
-            MixParticles(
-                levels = levels,
-                visible = particlesOn,
-                modifier = Modifier.matchParentSize(),
-            )
-            SoundsCardContent(
-                onOpenSettings = onOpenSettings,
-                onSelectCategory = onSelectCategory,
-                levels = levels,
-                timerEnabled = timerEnabled,
-                timerRemainingSeconds = timerRemainingSeconds,
-                onOpenTimer = onOpenTimer,
+            Icon(
+                imageVector = Icons.AutoMirrored.Outlined.HelpOutline,
+                contentDescription = stringResource(R.string.help_cd),
+                tint = tokens.textPrimary,
             )
         }
-        MixPanel(
-            quickMixes = quickMixes,
-            mixTitle = mixTitle,
-            soundNames = mixSoundNames(levels),
-            playing = playing,
-            saveEnabled = saveEnabled,
-            onPlayPause = onPlayPause,
-            onSaveMix = onSaveMix,
-            onOpenMix = onOpenMix,
-            onQuickMix = onQuickMix,
-            activeQuickMixes = activeQuickMixes,
-            deletableQuickMixes = customMixCount,
-            onDeleteQuickMix = onDeleteQuickMix,
-            modifier = Modifier.padding(start = CARD_INSET, end = CARD_INSET, bottom = CARD_INSET),
-        )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(top = CARD_HEADER_HEIGHT)
+                .verticalScroll(rememberScrollState())
+                .centeredAboveFabs(),
+        ) {
+            header?.invoke()
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = CONTENT_HORIZONTAL_PADDING),
+                verticalArrangement = Arrangement.spacedBy(ROW_SPACING),
+                content = content,
+            )
+        }
+    }
+}
+
+/**
+ * Centers a scrolling list in the card, and moves it up only when the FABs would cover its end.
+ * Lists that don't fit get room to scroll clear of them.
+ */
+private fun Modifier.centeredAboveFabs(): Modifier = layout { measurable, constraints ->
+    val list = measurable.measure(constraints.copy(minHeight = 0))
+    val viewport = constraints.minHeight
+    val clearance = FAB_CLEARANCE.roundToPx()
+    val height = maxOf(viewport, list.height + clearance)
+    // The header takes up the same room above the viewport.
+    val centered = (viewport - CARD_HEADER_HEIGHT.roundToPx() - list.height) / 2
+    layout(list.width, height) {
+        list.place(0, centered.coerceIn(0, height - clearance - list.height))
     }
 }
 
 @Composable
-private fun SoundsCardContent(
-    onOpenSettings: () -> Unit,
-    onSelectCategory: (SoundCategory) -> Unit,
-    levels: Map<String, Float>,
-    timerEnabled: Boolean,
-    timerRemainingSeconds: Long?,
-    onOpenTimer: () -> Unit,
+private fun noiseTabAccent(id: String): Color =
+    if (id == "white") LocalMetiqColors.current.textPrimary else noiseColorFor(id)
+
+@Composable
+private fun MetiqBottomBar(
+    selected: HomeTab,
+    onSelect: (HomeTab) -> Unit,
+    playingTabs: Map<HomeTab, Color>,
 ) {
     val tokens = LocalMetiqColors.current
-    Column(modifier = Modifier.fillMaxSize()) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 12.dp, start = 14.dp, end = 14.dp)
-                .height(48.dp),
-        ) {
-            Image(
-                painter = painterResource(R.drawable.logo_metiq),
-                contentDescription = stringResource(R.string.app_name),
-                colorFilter = ColorFilter.tint(tokens.logo),
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .height(32.dp),
+    val itemColors = NavigationBarItemDefaults.colors(
+        selectedIconColor = tokens.background,
+        selectedTextColor = tokens.textPrimary,
+        unselectedIconColor = tokens.textSecondary,
+        unselectedTextColor = tokens.textSecondary,
+        indicatorColor = tokens.textPrimary,
+    )
+    val items = listOf(
+        Triple(HomeTab.NOISE, Icons.Outlined.GraphicEq, R.string.category_noise),
+        Triple(HomeTab.AMBIENT, Icons.Outlined.Waves, R.string.category_ambient),
+        Triple(HomeTab.SETTINGS, Icons.Outlined.Settings, R.string.settings_title),
+    )
+    NavigationBar(containerColor = tokens.background) {
+        items.forEach { (homeTab, icon, labelRes) ->
+            NavigationBarItem(
+                selected = selected == homeTab,
+                onClick = { onSelect(homeTab) },
+                icon = { TabIcon(icon, playingTabs[homeTab]) },
+                label = { Text(stringResource(labelRes), fontFamily = Inter) },
+                colors = itemColors,
             )
-            IconButton(
-                onClick = onOpenSettings,
-                modifier = Modifier.align(Alignment.CenterEnd),
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Settings,
-                    contentDescription = stringResource(R.string.settings_title),
-                    tint = tokens.textPrimary,
-                    modifier = Modifier.size(24.dp),
-                )
-            }
         }
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth(),
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(
-                        start = CONTENT_HORIZONTAL_PADDING,
-                        end = CONTENT_HORIZONTAL_PADDING,
-                        top = 32.dp,
-                        bottom = 16.dp,
-                    ),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                CategoryGrid(levels = levels, onSelect = onSelectCategory)
-            }
-            TimerButton(
-                enabled = timerEnabled,
-                remainingSeconds = timerRemainingSeconds,
-                onClick = onOpenTimer,
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(end = CARD_INSET, bottom = CARD_INSET),
+    }
+}
+
+/** Tab icon with a pulsing dot, tinted like the sound, while that tab's sound is playing. */
+@Composable
+private fun TabIcon(vector: ImageVector, playingAccent: Color?) {
+    Box {
+        Icon(vector, contentDescription = null)
+        if (playingAccent != null) {
+            val pulse by rememberInfiniteTransition(label = "playingDot")
+                .animateFloat(
+                    initialValue = 0.4f,
+                    targetValue = 1f,
+                    animationSpec = infiniteRepeatable(tween(700), RepeatMode.Reverse),
+                    label = "playingDotAlpha",
+                )
+            Box(
+                Modifier
+                    .align(Alignment.TopEnd)
+                    .offset(x = 4.dp, y = (-2).dp)
+                    .size(6.dp)
+                    .graphicsLayer { alpha = pulse }
+                    .background(playingAccent, CircleShape)
             )
         }
     }
@@ -472,7 +595,7 @@ private fun SoundsCardContent(
 private data class ParticleLayer(val color: Color, val count: Int, val seed: Long)
 
 /**
- * Flow-field dots behind the category orbs, one layer per sound in the mix, tinted like its orb.
+ * Flow-field dots behind a tab's list, one layer per playing sound, tinted like its orb.
  * The last layers are kept while fading out so the dots don't vanish the instant playback stops.
  */
 @Composable
@@ -489,8 +612,7 @@ private fun MixParticles(levels: Map<String, Float>, visible: Boolean, modifier:
         layers = levels.keys.sorted().map { id ->
             val color = when {
                 id == "white" -> tokens.textPrimary
-                NOISE_COLORS.any { it.id == id } -> noiseColorFor(id)
-                id in BINAURAL_BAND_IDS -> lerp(binauralAccentFor(id), tokens.accentHighlight, 0.40f)
+                id in NOISE_IDS -> noiseColorFor(id)
                 else -> lerp(ambientAccentFor(id), tokens.accentHighlight, 0.40f)
             }
             ParticleLayer(color = color, count = perLayer, seed = id.hashCode().toLong())
@@ -528,6 +650,7 @@ private fun HomeScreenPreview() {
             onStartupScreen = {},
             onBinauralVolume = {},
             onBinauralBand = {},
+            onVolumeDragLearned = {},
             onTimerPresets = {},
             onCustomMixes = {},
             onLanguageTag = {},

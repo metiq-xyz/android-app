@@ -63,7 +63,6 @@
     <string name="settings_theme_light">Claro</string>
     <string name="settings_theme_dark">Oscuro</string>
     <string name="settings_startup_screen_label">Pantalla de inicio</string>
-    <string name="settings_startup_screen_home">Inicio</string>
     <string name="settings_dynamic_colors_label">Colores dinámicos</string>
     <string name="settings_dynamic_colors_description">Tiñe la aplicación con los colores de tu fondo de pantalla (Material You)</string>
     <string name="settings_particles_label">Partículas de fondo</string>
@@ -91,6 +90,9 @@
 
     <string name="settings_section_about">Acerca de</string>
     <string name="settings_about_version">Versión</string>
+    <string name="settings_about_follow">Sigue a %1$s en X</string>
+    <string name="settings_about_development">Desarrollo</string>
+    <string name="settings_about_design">Diseño</string>
     <string name="settings_about_open_licenses">Licencias de código abierto</string>
     <string name="licenses_title">Licencias de código abierto</string>
     <string name="licenses_intro">Metiq se basa en el trabajo de otros. Sus licencias siguen.</string>
@@ -100,7 +102,7 @@
     <string name="mix_bar">Bar concurrido</string>
 
     <!-- Custom mixes -->
-    <string name="mix_save_chip">Guardar mezcla</string>
+    <string name="mix_save_cd">Guardar mezcla</string>
     <string name="mix_save_title">Guardar la mezcla actual</string>
     <string name="mix_save_name_hint">Nombre</string>
     <string name="mix_save_confirm">Guardar</string>
@@ -110,25 +112,22 @@
     <string name="dialog_cancel">Cancelar</string>
 
     <!-- Home: mix builder -->
-    <string name="mix_panel_empty_title">Tu mezcla empieza aquí</string>
-    <string name="mix_panel_empty_subtitle">Ningún sonido seleccionado</string>
-    <string name="mix_panel_quick_mixes">Mezclas rápidas</string>
-    <string name="mix_panel_play_cd">Reproducir</string>
-    <string name="mix_panel_open_cd">Abrir mezcla</string>
-    <string name="sheet_title_ambient">Sonidos ambientales</string>
-    <string name="sheet_count_in_mix">%1$d de %2$d en tu mezcla</string>
     <string name="sheet_binaural_single">Solo puedes elegir uno.</string>
     <string name="sheet_close_cd">Cerrar</string>
     <string name="mix_now_playing">Tu mezcla</string>
-    <string name="mix_panel_pause_cd">Pausar</string>
-    <plurals name="category_active_count">
-        <item quantity="one">%1$d activo</item>
-        <item quantity="many">%1$d activos</item>
-        <item quantity="other">%1$d activos</item>
-    </plurals>
-    <plurals name="mix_sheet_count">
-        <item quantity="one">%1$d sonido en tu mezcla</item>
-        <item quantity="many">%1$d sonidos en tu mezcla</item>
-        <item quantity="other">%1$d sonidos en tu mezcla</item>
-    </plurals>
+
+    <!-- Help dialog (question mark on the Noise and Ambient tabs) and the hint above a just-tapped orb -->
+    <string name="help_cd">Ayuda</string>
+    <string name="help_title">Cómo funciona</string>
+    <string name="help_tap">Toca un sonido para reproducirlo y tócalo de nuevo para detenerlo.</string>
+    <string name="help_volume">Arrastra hacia arriba o abajo un sonido ambiental o binaural en reproducción para ajustar su volumen. Los colores de ruido siempre suenan al máximo.</string>
+    <string name="help_mix">Combina todos los sonidos ambientales que quieras y guarda el resultado con el botón del marcador.</string>
+    <string name="help_settings">¿Ruido demasiado áspero? Sube la calidez en ajustes. Allí también puedes cambiar la duración del fundido.</string>
+    <string name="orb_drag_hint">Arrastra arriba o abajo para el volumen</string>
+
+    <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->
+    <string name="whats_new_title">Novedades</string>
+    <string name="whats_new_tabs">Ruido, ambiente y ajustes vuelven a ser pestañas. Los binaurales y el temporizador ahora son botones en la esquina inferior derecha.</string>
+    <string name="whats_new_mixes">Ahora las mezclas solo contienen sonidos ambientales. El ruido y los binaurales se han quitado de las que tenías guardadas.</string>
+    <string name="whats_new_train">Hay un nuevo sonido ambiental: el tren.</string>
 </resources>

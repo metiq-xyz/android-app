@@ -63,7 +63,6 @@
     <string name="settings_theme_light">Jasny</string>
     <string name="settings_theme_dark">Ciemny</string>
     <string name="settings_startup_screen_label">Ekran startowy</string>
-    <string name="settings_startup_screen_home">Ekran główny</string>
     <string name="settings_dynamic_colors_label">Dynamiczne kolory</string>
     <string name="settings_dynamic_colors_description">Barwi aplikację kolorami tapety (Material You)</string>
     <string name="settings_particles_label">Cząsteczki tła</string>
@@ -91,6 +90,9 @@
 
     <string name="settings_section_about">O aplikacji</string>
     <string name="settings_about_version">Wersja</string>
+    <string name="settings_about_follow">Obserwuj %1$s na X</string>
+    <string name="settings_about_development">Programowanie</string>
+    <string name="settings_about_design">Projekt graficzny</string>
     <string name="settings_about_open_licenses">Licencje Open-source</string>
     <string name="licenses_title">Licencje Open-source</string>
     <string name="licenses_intro">Metiq powstał w oparciu o pracę innych. Poniżej przedstawiono ich licencje.</string>
@@ -100,7 +102,7 @@
     <string name="mix_bar">Zatłoczony bar</string>
 
     <!-- Custom mixes -->
-    <string name="mix_save_chip">Zapisz miks</string>
+    <string name="mix_save_cd">Zapisz miks</string>
     <string name="mix_save_title">Zapisz bieżący miks</string>
     <string name="mix_save_name_hint">Nazwa</string>
     <string name="mix_save_confirm">Zapisz</string>
@@ -110,27 +112,22 @@
     <string name="dialog_cancel">Anuluj</string>
 
     <!-- Home: mix builder -->
-    <string name="mix_panel_empty_title">Tu zaczyna się Twój miks</string>
-    <string name="mix_panel_empty_subtitle">Nie wybrano dźwięków</string>
-    <string name="mix_panel_quick_mixes">Szybkie miksy</string>
-    <string name="mix_panel_play_cd">Odtwórz</string>
-    <string name="mix_panel_open_cd">Otwórz miks</string>
-    <string name="sheet_title_ambient">Dźwięki otoczenia</string>
-    <string name="sheet_count_in_mix">%1$d z %2$d w Twoim miksie</string>
     <string name="sheet_binaural_single">Możesz wybrać tylko jeden.</string>
     <string name="sheet_close_cd">Zamknij</string>
     <string name="mix_now_playing">Twój miks</string>
-    <string name="mix_panel_pause_cd">Wstrzymaj</string>
-    <plurals name="category_active_count">
-        <item quantity="one">%1$d aktywny</item>
-        <item quantity="few">%1$d aktywne</item>
-        <item quantity="many">%1$d aktywnych</item>
-        <item quantity="other">%1$d aktywnych</item>
-    </plurals>
-    <plurals name="mix_sheet_count">
-        <item quantity="one">%1$d dźwięk w Twoim miksie</item>
-        <item quantity="few">%1$d dźwięki w Twoim miksie</item>
-        <item quantity="many">%1$d dźwięków w Twoim miksie</item>
-        <item quantity="other">%1$d dźwięku w Twoim miksie</item>
-    </plurals>
+
+    <!-- Help dialog (question mark on the Noise and Ambient tabs) and the hint above a just-tapped orb -->
+    <string name="help_cd">Pomoc</string>
+    <string name="help_title">Jak to działa</string>
+    <string name="help_tap">Dotknij dźwięku, aby go odtworzyć, dotknij ponownie, aby zatrzymać.</string>
+    <string name="help_volume">Przeciągnij grający dźwięk otoczenia lub binauralny w górę lub w dół, aby ustawić jego głośność. Kolory szumu zawsze grają z pełną głośnością.</string>
+    <string name="help_mix">Łącz dowolnie wiele dźwięków otoczenia, a wynik zachowaj przyciskiem zakładki.</string>
+    <string name="help_settings">Szum zbyt ostry? Zwiększ ciepło w ustawieniach. Tam ustawisz też długość przejścia.</string>
+    <string name="orb_drag_hint">Przeciągnij w górę/dół: głośność</string>
+
+    <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->
+    <string name="whats_new_title">Co nowego</string>
+    <string name="whats_new_tabs">Szum, otoczenie i ustawienia to znów osobne karty. Dźwięki binauralne i minutnik to teraz przyciski w prawym dolnym rogu.</string>
+    <string name="whats_new_mixes">Miksy zawierają teraz tylko dźwięki otoczenia. Szum i dźwięki binauralne zostały usunięte z zapisanych wcześniej miksów.</string>
+    <string name="whats_new_train">Jest nowy dźwięk otoczenia: pociąg.</string>
 </resources>

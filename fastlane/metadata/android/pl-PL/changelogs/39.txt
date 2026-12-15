@@ -1,0 +1,7 @@
+• Karty wróciły: szum, otoczenie i ustawienia, a dźwięki binauralne i minutnik to przyciski
+• Przeciągnij dźwięk otoczenia lub binauralny w górę lub w dół, aby ustawić głośność
+• Włącz jeden kolor szumu albo łącz dźwięki otoczenia; binauralne dodasz do obu
+• Miksy zawierają teraz tylko dźwięki otoczenia. Szum i binauralne usunięto z zapisanych
+• Nowy dźwięk otoczenia: pociąg
+• Wróciły cząsteczki w tle
+• Naprawiono awarię dźwięku i słabo widoczny biały szum w jasnym motywie

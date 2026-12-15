@@ -1,0 +1,276 @@
+{
+  "en-US": {
+    "claims": ["No ads.", "No tracking.", "Fully offline."],
+    "license": ["Open source under GPL v3."],
+    "noise": {
+      "title": ["Pick a noise.", "It starts instantly."],
+      "text": ["Choose between pink,", "brown, white, or grey noise."]
+    },
+    "timer": {
+      "title": ["Choose how long", "you want to listen."],
+      "text": ["Set a timer for reading,", "work, naps, or sleep."]
+    },
+    "tabs": {
+      "title": ["Noise or ambiance.", "One tap away."],
+      "text": ["Switch between noise and", "ambient sounds anytime."]
+    },
+    "ambient": {
+      "title": ["Choose a preset or", "create your own."],
+      "text": ["Rain, cafes, trains, fire,", "birds, wind, and more."]
+    },
+    "binaural": {
+      "title": ["Listen to", "binaural beats."],
+      "text": ["Choose from Alpha, Beta,", "Theta, Delta, and Gamma."]
+    },
+    "cover": [
+      "No ads.",
+      "Fully offline.",
+      "Your new ambient",
+      "noise generator."
+    ]
+  },
+  "it-IT": {
+    "claims": ["Niente pubblicità.", "Senza tracking.", "100% offline."],
+    "license": ["Open source con", "licenza GPL v3."],
+    "noise": {
+      "title": ["Scegli un rumore.", "Inizia subito."],
+      "text": ["Scegli tra rumore rosa,", "marrone, bianco o grigio."]
+    },
+    "timer": {
+      "title": ["Scegli per quanto", "tempo ascoltare."],
+      "text": [
+        "Imposta un timer per leggere,",
+        "lavorare, fare un pisolino o dormire."
+      ]
+    },
+    "tabs": {
+      "title": ["Rumore o atmosfera.", "Cambia con un tocco."],
+      "text": ["Passa dal rumore ai suoni ambientali", "in qualsiasi momento."]
+    },
+    "ambient": {
+      "title": ["Scegli un preset", "o creane uno tuo."],
+      "text": [
+        "Pioggia, caffetterie, treni, fuoco,",
+        "uccelli, vento e altro ancora."
+      ]
+    },
+    "binaural": {
+      "title": ["Ascolta i", "battiti binaurali."],
+      "text": ["Scegli tra Alpha, Beta,", "Theta, Delta e Gamma."]
+    },
+    "cover": [
+      "Nessuna pubblicità.",
+      "Completamente offline.",
+      "Il tuo nuovo generatore",
+      "di rumore ambientale."
+    ]
+  },
+  "es-ES": {
+    "claims": [
+      "Sin anuncios.",
+      "Sin seguimiento.",
+      "Totalmente sin",
+      "conexión."
+    ],
+    "license": ["Código abierto bajo la", "licencia GPL v3."],
+    "noise": {
+      "title": ["Elige un ruido.", "Empieza al instante."],
+      "text": ["Elige entre ruido rosa,", "marrón, blanco o gris."]
+    },
+    "timer": {
+      "title": ["Elige cuánto tiempo", "quieres escuchar."],
+      "text": [
+        "Configura un temporizador para leer,",
+        "trabajar, dormir una siesta o dormir."
+      ]
+    },
+    "tabs": {
+      "title": ["Ruido o ambiente.", "A un toque de distancia."],
+      "text": [
+        "Cambia entre ruido y sonidos",
+        "ambientales en cualquier momento."
+      ]
+    },
+    "ambient": {
+      "title": ["Elige un preset", "o crea el tuyo."],
+      "text": ["Lluvia, cafeterías, trenes,", "fuego, pájaros, viento y más."]
+    },
+    "binaural": {
+      "title": ["Escucha ritmos", "binaurales."],
+      "text": ["Elige entre Alpha, Beta,", "Theta, Delta y Gamma."]
+    },
+    "cover": [
+      "Sin anuncios.",
+      "Totalmente sin conexión.",
+      "Tu nuevo generador de",
+      "ruido ambiental."
+    ]
+  },
+  "fr-FR": {
+    "claims": ["Sans publicité.", "Sans suivi.", "Entièrement", "hors ligne."],
+    "license": ["Open source sous", "licence GPL v3."],
+    "noise": {
+      "title": ["Choisissez un bruit.", "Démarrage immédiat."],
+      "text": ["Choisissez entre le bruit rose,", "brun, blanc ou gris."]
+    },
+    "timer": {
+      "title": ["Choisissez la", "durée d'écoute."],
+      "text": [
+        "Réglez un minuteur pour lire,",
+        "travailler, faire une sieste ou dormir."
+      ]
+    },
+    "tabs": {
+      "title": ["Bruit ou ambiance.", "En un seul geste."],
+      "text": ["Passez du bruit aux sons", "d'ambiance à tout moment."]
+    },
+    "ambient": {
+      "title": ["Choisissez un preset", "ou créez le vôtre."],
+      "text": ["Pluie, cafés, trains, feu,", "oiseaux, vent et plus encore."]
+    },
+    "binaural": {
+      "title": ["Écoutez des", "battements binauraux."],
+      "text": ["Choisissez entre Alpha, Bêta,", "Thêta, Delta et Gamma."]
+    },
+    "cover": [
+      "Sans publicité.",
+      "Entièrement hors ligne.",
+      "Votre nouveau générateur",
+      "de bruit d'ambiance."
+    ]
+  },
+  "pt-BR": {
+    "claims": ["Sem anúncios.", "Sem rastreamento.", "100% offline."],
+    "license": ["Código aberto sob", "a licença GPL v3."],
+    "noise": {
+      "title": ["Escolha um ruído.", "Começa de imediato."],
+      "text": ["Escolha entre ruído rosa,", "marrom, branco ou cinza."]
+    },
+    "timer": {
+      "title": ["Escolha por quanto", "tempo quer ouvir."],
+      "text": [
+        "Defina um temporizador para ler,",
+        "trabalhar, tirar um cochilo ou dormir."
+      ]
+    },
+    "tabs": {
+      "title": ["Ruído ou ambiente.", "Com um toque."],
+      "text": ["Alterne entre ruído e sons", "ambientes a qualquer momento."]
+    },
+    "ambient": {
+      "title": ["Escolha um preset", "ou crie o seu."],
+      "text": ["Chuva, cafés, trens, fogo,", "pássaros, vento e muito mais."]
+    },
+    "binaural": {
+      "title": ["Ouça batidas", "binaurais."],
+      "text": ["Escolha entre Alpha, Beta,", "Theta, Delta e Gamma."]
+    },
+    "cover": [
+      "Sem anúncios.",
+      "Totalmente offline.",
+      "O seu novo gerador",
+      "de ruído ambiente."
+    ]
+  },
+  "pl-PL": {
+    "claims": ["Bez reklam.", "Bez śledzenia.", "W pełni offline."],
+    "license": ["Open source na", "licencji GPL v3."],
+    "noise": {
+      "title": ["Wybierz szum.", "Zaczyna się od razu."],
+      "text": ["Wybierz szum różowy,", "brązowy, biały lub szary."]
+    },
+    "timer": {
+      "title": ["Wybierz, jak długo", "chcesz słuchać."],
+      "text": ["Ustaw timer do czytania,", "pracy, drzemki lub snu."]
+    },
+    "tabs": {
+      "title": ["Szum lub otoczenie.", "Jedno dotknięcie."],
+      "text": [
+        "Przełączaj się między szumem a dźwiękami",
+        "otoczenia w dowolnym momencie."
+      ]
+    },
+    "ambient": {
+      "title": ["Wybierz preset", "lub stwórz własny."],
+      "text": [
+        "Deszcz, kawiarnie, pociągi, ogień,",
+        "ptaki, wiatr i nie tylko."
+      ]
+    },
+    "binaural": {
+      "title": ["Słuchaj dudnień", "binauralnych."],
+      "text": ["Wybierz Alpha, Beta, Theta,", "Delta lub Gamma."]
+    },
+    "cover": [
+      "Bez reklam. W pełni",
+      "offline. Twój nowy",
+      "generator dźwięków",
+      "otoczenia."
+    ]
+  },
+  "zh-CN": {
+    "font": "Noto Sans CJK SC",
+    "claims": ["无广告 无追踪", "完全离线"],
+    "license": ["基于 GPL v3 开源许可证发布"],
+    "noise": {
+      "title": ["选择一种噪音，", "立即播放"],
+      "text": ["可选择粉噪音、棕噪音、", "白噪音或灰噪音"]
+    },
+    "timer": {
+      "title": ["选择想要聆听的时长"],
+      "text": ["为阅读、工作、", "小睡或睡眠设置计时器"]
+    },
+    "tabs": {
+      "title": ["噪音或环境音，", "一键切换"],
+      "text": ["随时在噪音和环境音之间切换"]
+    },
+    "ambient": {
+      "title": ["选择预设，", "或创建自己的"],
+      "text": ["雨声、咖啡馆、火车、篝火、鸟鸣、风声等"]
+    },
+    "binaural": {
+      "title": ["聆听双耳差频"],
+      "text": ["可选择 Alpha、Beta、", "Theta、Delta 或 Gamma"]
+    },
+    "cover": ["无广告 完全离线", "你的全新环境音生成器"]
+  },
+  "ar": {
+    "font": "Noto Sans Arabic",
+    "rtl": true,
+    "scale": 0.82,
+    "claims": ["بدون إعلانات.", "بدون تتبّع.", "يعمل بلا إنترنت."],
+    "license": ["مفتوح المصدر بموجب", "ترخيص GPL v3."],
+    "noise": {
+      "title": ["اختر نوع الضوضاء،", "وتبدأ فورًا."],
+      "text": [
+        "اختر بين الضوضاء الوردية، أو البنية، أو",
+        "البيضاء، أو الرمادية."
+      ]
+    },
+    "timer": {
+      "title": ["اختر المدة التي تريد", "الاستماع خلالها."],
+      "text": ["اضبط مؤقتًا للقراءة، أو العمل، أو", "القيلولة، أو النوم."]
+    },
+    "tabs": {
+      "title": ["ضوضاء أم أجواء؟", "بضغطة واحدة."],
+      "text": ["يمكنك التبديل بين الضوضاء", "والأصوات المحيطة في أي وقت."]
+    },
+    "ambient": {
+      "title": ["اختر الإعدادات الجاهزة أو", "أنشئ إعداداتك الخاصة."],
+      "text": [
+        "المطر، وأصوات المقاهي، والقطار، وصوت النار،",
+        "وأصوات الطيور، والرياح، والمزيد."
+      ]
+    },
+    "binaural": {
+      "title": ["استمع إلى", "النغمات الثنائية."],
+      "text": ["اختر من بين ألفا، وبيتا، وثيتا، ودلتا، وغاما."]
+    },
+    "cover": [
+      "بدون إعلانات. يعمل بالكامل",
+      "دون اتصال بالإنترنت.",
+      "مولّدك الجديد للأصوات",
+      "المحيطة."
+    ]
+  }
+}

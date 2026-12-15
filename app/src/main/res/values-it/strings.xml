@@ -63,7 +63,6 @@
     <string name="settings_theme_light">Chiaro</string>
     <string name="settings_theme_dark">Scuro</string>
     <string name="settings_startup_screen_label">Schermata iniziale</string>
-    <string name="settings_startup_screen_home">Home</string>
     <string name="settings_dynamic_colors_label">Colori dinamici</string>
     <string name="settings_dynamic_colors_description">Colora l\'app con i colori dello sfondo (Material You)</string>
     <string name="settings_particles_label">Particelle di sfondo</string>
@@ -91,6 +90,9 @@
 
     <string name="settings_section_about">Informazioni</string>
     <string name="settings_about_version">Versione</string>
+    <string name="settings_about_follow">Segui %1$s su X</string>
+    <string name="settings_about_development">Sviluppo</string>
+    <string name="settings_about_design">Design</string>
     <string name="settings_about_open_licenses">Licenze open-source</string>
     <string name="licenses_title">Licenze open-source</string>
     <string name="licenses_intro">Metiq è costruito sul lavoro di altri. Le loro licenze seguono.</string>
@@ -100,7 +102,7 @@
     <string name="mix_bar">Bar affollato</string>
 
     <!-- Custom mixes -->
-    <string name="mix_save_chip">Salva mix</string>
+    <string name="mix_save_cd">Salva mix</string>
     <string name="mix_save_title">Salva il mix attuale</string>
     <string name="mix_save_name_hint">Nome</string>
     <string name="mix_save_confirm">Salva</string>
@@ -110,25 +112,22 @@
     <string name="dialog_cancel">Annulla</string>
 
     <!-- Home: mix builder -->
-    <string name="mix_panel_empty_title">Il tuo mix inizia qui</string>
-    <string name="mix_panel_empty_subtitle">Nessun suono selezionato</string>
-    <string name="mix_panel_quick_mixes">Mix rapidi</string>
-    <string name="mix_panel_play_cd">Riproduci</string>
-    <string name="mix_panel_open_cd">Apri mix</string>
-    <string name="sheet_title_ambient">Suoni ambientali</string>
-    <string name="sheet_count_in_mix">%1$d di %2$d nel tuo mix</string>
     <string name="sheet_binaural_single">Puoi sceglierne solo uno.</string>
     <string name="sheet_close_cd">Chiudi</string>
     <string name="mix_now_playing">Il tuo mix</string>
-    <string name="mix_panel_pause_cd">Pausa</string>
-    <plurals name="category_active_count">
-        <item quantity="one">%1$d attivo</item>
-        <item quantity="many">%1$d attivi</item>
-        <item quantity="other">%1$d attivi</item>
-    </plurals>
-    <plurals name="mix_sheet_count">
-        <item quantity="one">%1$d suono nel tuo mix</item>
-        <item quantity="many">%1$d suoni nel tuo mix</item>
-        <item quantity="other">%1$d suoni nel tuo mix</item>
-    </plurals>
+
+    <!-- Help dialog (question mark on the Noise and Ambient tabs) and the hint above a just-tapped orb -->
+    <string name="help_cd">Aiuto</string>
+    <string name="help_title">Come funziona</string>
+    <string name="help_tap">Tocca un suono per riprodurlo, toccalo di nuovo per fermarlo.</string>
+    <string name="help_volume">Trascina in su o in giù un suono ambientale o binaurale in riproduzione per regolarne il volume. I colori di rumore suonano sempre al massimo.</string>
+    <string name="help_mix">Combina tutti i suoni ambientali che vuoi, poi conserva il risultato con il pulsante segnalibro.</string>
+    <string name="help_settings">Rumore troppo aspro? Aumenta il calore nelle impostazioni. Lì trovi anche la durata della dissolvenza.</string>
+    <string name="orb_drag_hint">Trascina su o giù per il volume</string>
+
+    <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->
+    <string name="whats_new_title">Novità</string>
+    <string name="whats_new_tabs">Rumore, ambiente e impostazioni sono di nuovo schede. I binaurali e il timer ora sono pulsanti nell\'angolo in basso a destra.</string>
+    <string name="whats_new_mixes">Ora i mix contengono solo suoni ambientali. Rumore e binaurali sono stati tolti da quelli che avevi salvato.</string>
+    <string name="whats_new_train">C\'è un nuovo suono ambientale: il treno.</string>
 </resources>

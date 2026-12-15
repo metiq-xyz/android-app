@@ -63,7 +63,6 @@
     <string name="settings_theme_light">Claro</string>
     <string name="settings_theme_dark">Escuro</string>
     <string name="settings_startup_screen_label">Tela inicial</string>
-    <string name="settings_startup_screen_home">Início</string>
     <string name="settings_dynamic_colors_label">Cores dinâmicas</string>
     <string name="settings_dynamic_colors_description">Aplica ao app as cores do seu papel de parede (Material You)</string>
     <string name="settings_particles_label">Partículas de fundo</string>
@@ -91,6 +90,9 @@
 
     <string name="settings_section_about">Sobre</string>
     <string name="settings_about_version">Versão</string>
+    <string name="settings_about_follow">Siga %1$s no X</string>
+    <string name="settings_about_development">Desenvolvimento</string>
+    <string name="settings_about_design">Design</string>
     <string name="settings_about_open_licenses">Licenças de código aberto</string>
     <string name="licenses_title">Licenças de código aberto</string>
     <string name="licenses_intro">Metiq é construído com o trabalho de outros. As suas licenças seguem.</string>
@@ -100,7 +102,7 @@
     <string name="mix_bar">Bar lotado</string>
 
     <!-- Custom mixes -->
-    <string name="mix_save_chip">Salvar mistura</string>
+    <string name="mix_save_cd">Salvar mistura</string>
     <string name="mix_save_title">Salvar a mistura atual</string>
     <string name="mix_save_name_hint">Nome</string>
     <string name="mix_save_confirm">Salvar</string>
@@ -110,25 +112,22 @@
     <string name="dialog_cancel">Cancelar</string>
 
     <!-- Home: mix builder -->
-    <string name="mix_panel_empty_title">Sua mistura começa aqui</string>
-    <string name="mix_panel_empty_subtitle">Nenhum som selecionado</string>
-    <string name="mix_panel_quick_mixes">Misturas rápidas</string>
-    <string name="mix_panel_play_cd">Reproduzir</string>
-    <string name="mix_panel_open_cd">Abrir mistura</string>
-    <string name="sheet_title_ambient">Sons ambientes</string>
-    <string name="sheet_count_in_mix">%1$d de %2$d na sua mistura</string>
     <string name="sheet_binaural_single">Você só pode escolher um.</string>
     <string name="sheet_close_cd">Fechar</string>
     <string name="mix_now_playing">Sua mistura</string>
-    <string name="mix_panel_pause_cd">Pausar</string>
-    <plurals name="category_active_count">
-        <item quantity="one">%1$d ativo</item>
-        <item quantity="many">%1$d ativos</item>
-        <item quantity="other">%1$d ativos</item>
-    </plurals>
-    <plurals name="mix_sheet_count">
-        <item quantity="one">%1$d som na sua mistura</item>
-        <item quantity="many">%1$d sons na sua mistura</item>
-        <item quantity="other">%1$d sons na sua mistura</item>
-    </plurals>
+
+    <!-- Help dialog (question mark on the Noise and Ambient tabs) and the hint above a just-tapped orb -->
+    <string name="help_cd">Ajuda</string>
+    <string name="help_title">Como funciona</string>
+    <string name="help_tap">Toque num som para reproduzi-lo e toque novamente para pará-lo.</string>
+    <string name="help_volume">Arraste para cima ou para baixo um som ambiente ou binaural em reprodução para ajustar o volume. As cores de ruído tocam sempre no volume máximo.</string>
+    <string name="help_mix">Combine quantos sons ambientes quiser e guarde o resultado com o botão de marcador.</string>
+    <string name="help_settings">Ruído muito áspero? Aumente o calor nas configurações. A duração da transição também fica lá.</string>
+    <string name="orb_drag_hint">Arraste para cima ou baixo: volume</string>
+
+    <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->
+    <string name="whats_new_title">Novidades</string>
+    <string name="whats_new_tabs">Ruído, ambiente e configurações voltaram a ser abas. Os binaurais e o temporizador agora são botões no canto inferior direito.</string>
+    <string name="whats_new_mixes">Agora as misturas contêm só sons ambientes. O ruído e os binaurais foram removidos das que você tinha salvado.</string>
+    <string name="whats_new_train">Há um novo som ambiente: o trem.</string>
 </resources>

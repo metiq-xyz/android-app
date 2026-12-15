@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import java.io.IOException
+import xyz.metiq.ui.home.AMBIENT_IDS
 
 data class CustomMix(
     val name: String,
@@ -24,7 +25,8 @@ data class CustomMix(
 
 enum class ThemePreference { SYSTEM, LIGHT, DARK }
 
-enum class StartupScreen { HOME, NOISE, AMBIENT, BINAURAL }
+// Values from the v1.0 home screen (HOME, BINAURAL) no longer parse and fall back to NOISE.
+enum class StartupScreen { NOISE, AMBIENT }
 
 data class Settings(
     val particlesEnabled: Boolean,
@@ -40,6 +42,8 @@ data class Settings(
     val binauralVolume: Float,
     val binauralBand: String?,
     val startupScreen: StartupScreen,
+    // Once they've dragged an orb to change its volume, the hint about it never shows again.
+    val volumeDragLearned: Boolean,
 )
 
 val DEFAULT_SETTINGS = Settings(
@@ -57,7 +61,8 @@ val DEFAULT_SETTINGS = Settings(
     themePreference = ThemePreference.SYSTEM,
     binauralVolume = 0.5f,
     binauralBand = null,
-    startupScreen = StartupScreen.HOME,
+    startupScreen = StartupScreen.NOISE,
+    volumeDragLearned = false,
 )
 
 const val MAX_TIMER_PRESETS = 4
@@ -108,6 +113,10 @@ private const val RATE_MIN_LAUNCHES = 4
 private const val RATE_MIN_AGE_MILLIS = 3L * 24 * 60 * 60 * 1000 // 3 days since first launch
 private const val RATE_REPROMPT_MILLIS = 21L * 24 * 60 * 60 * 1000 // 3 weeks after a dismissal
 
+// The versionCode the what's-new dialog was last written for. Raise it together with the dialog's
+// text; releases that leave it alone show nothing to people who have already seen it.
+private const val WHATS_NEW_VERSION = 39
+
 private val Context.dataStore by preferencesDataStore(name = "metiq_settings")
 
 private object Keys {
@@ -121,9 +130,11 @@ private object Keys {
     val STARTUP_SCREEN = stringPreferencesKey("startup_screen")
     val BINAURAL_VOLUME = floatPreferencesKey("binaural_volume")
     val BINAURAL_BAND = stringPreferencesKey("binaural_band")
+    val VOLUME_DRAG_LEARNED = booleanPreferencesKey("volume_drag_learned")
     val TIMER_PRESETS = stringPreferencesKey("timer_presets")
     val CUSTOM_MIXES = stringPreferencesKey("custom_mixes")
     val LANGUAGE_TAG = stringPreferencesKey("language_tag")
+    val WHATS_NEW_SEEN = intPreferencesKey("whats_new_seen_version")
     val RATE_FIRST_LAUNCH = longPreferencesKey("rate_first_launch_millis")
     val RATE_LAUNCH_COUNT = intPreferencesKey("rate_launch_count")
     val RATE_LAST_PROMPT = longPreferencesKey("rate_last_prompt_millis")
@@ -132,9 +143,11 @@ private object Keys {
 class SettingsRepository(context: Context) {
     private val store = context.applicationContext.dataStore
 
-    val flow: Flow<Settings> = store.data.catch { e ->
+    private val preferences: Flow<Preferences> = store.data.catch { e ->
         if (e is IOException) emit(emptyPreferences()) else throw e
-    }.map { prefs -> prefs.toSettings() }
+    }
+
+    val flow: Flow<Settings> = preferences.map { prefs -> prefs.toSettings() }
 
     suspend fun setParticlesEnabled(enabled: Boolean) {
         store.edit { it[Keys.PARTICLES_ENABLED] = enabled }
@@ -179,6 +192,10 @@ class SettingsRepository(context: Context) {
         }
     }
 
+    suspend fun setVolumeDragLearned() {
+        store.edit { it[Keys.VOLUME_DRAG_LEARNED] = true }
+    }
+
     suspend fun setTimerPresetsSeconds(presets: List<Long>) {
         val capped = presets.take(MAX_TIMER_PRESETS).filter { it > 0L }
         store.edit { it[Keys.TIMER_PRESETS] = capped.joinToString(",") }
@@ -197,9 +214,7 @@ class SettingsRepository(context: Context) {
     }
 
     // Recomputed on every emission (each launch increment) against the wall clock.
-    val ratePromptVisible: Flow<Boolean> = store.data.catch { e ->
-        if (e is IOException) emit(emptyPreferences()) else throw e
-    }.map { prefs ->
+    val ratePromptVisible: Flow<Boolean> = preferences.map { prefs ->
         val now = System.currentTimeMillis()
         val firstLaunch = prefs[Keys.RATE_FIRST_LAUNCH] ?: now
         val launchCount = prefs[Keys.RATE_LAUNCH_COUNT] ?: 0
@@ -211,9 +226,21 @@ class SettingsRepository(context: Context) {
             (lastPrompt == 0L || now - lastPrompt >= RATE_REPROMPT_MILLIS)
     }
 
+    // False until the first launch is registered, which is also what marks a fresh install as seen.
+    val whatsNewVisible: Flow<Boolean> = preferences.map { prefs ->
+        (prefs[Keys.RATE_LAUNCH_COUNT] ?: 0) > 0 &&
+            (prefs[Keys.WHATS_NEW_SEEN] ?: 0) < WHATS_NEW_VERSION
+    }
+
+    suspend fun setWhatsNewSeen() {
+        store.edit { it[Keys.WHATS_NEW_SEEN] = WHATS_NEW_VERSION }
+    }
+
     suspend fun registerLaunch() {
         val now = System.currentTimeMillis()
         store.edit { prefs ->
+            // Nothing is new to someone who just installed the app.
+            if (prefs[Keys.RATE_LAUNCH_COUNT] == null) prefs[Keys.WHATS_NEW_SEEN] = WHATS_NEW_VERSION
             if (prefs[Keys.RATE_FIRST_LAUNCH] == null) prefs[Keys.RATE_FIRST_LAUNCH] = now
             prefs[Keys.RATE_LAUNCH_COUNT] = (prefs[Keys.RATE_LAUNCH_COUNT] ?: 0) + 1
         }
@@ -234,7 +261,12 @@ class SettingsRepository(context: Context) {
             ?.filter { it > 0L }?.take(MAX_TIMER_PRESETS)?.ifEmpty { null }
             ?: DEFAULT_SETTINGS.timerPresetsSeconds
         val languageTag = this[Keys.LANGUAGE_TAG]?.takeIf { it in SUPPORTED_LANGUAGE_TAGS }
+        // Mixes are ambient-only; v1.0 mixes could also hold noise and binaural layers.
         val customMixes = this[Keys.CUSTOM_MIXES]?.let(::decodeCustomMixes).orEmpty()
+            .mapNotNull { mix ->
+                mix.copy(layers = mix.layers.filterKeys { it in AMBIENT_IDS })
+                    .takeIf { it.layers.isNotEmpty() }
+            }
         val fadeSeconds = this[Keys.FADE_SECONDS]?.let(::clampFadeSeconds)
             ?: DEFAULT_SETTINGS.fadeSeconds
         val timerFadeSeconds = this[Keys.TIMER_FADE_SECONDS]?.let(::clampFadeSeconds)
@@ -264,6 +296,7 @@ class SettingsRepository(context: Context) {
             binauralVolume = binauralVolume,
             binauralBand = binauralBand,
             startupScreen = startupScreen,
+            volumeDragLearned = this[Keys.VOLUME_DRAG_LEARNED] ?: DEFAULT_SETTINGS.volumeDragLearned,
         )
     }
 }

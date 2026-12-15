@@ -41,7 +41,7 @@
     <string name="mix_bar">Crowded bar</string>
 
     <!-- Custom mixes -->
-    <string name="mix_save_chip">Save mix</string>
+    <string name="mix_save_cd">Save mix</string>
     <string name="mix_save_title">Save current mix</string>
     <string name="mix_save_name_hint">Name</string>
     <string name="mix_save_confirm">Save</string>
@@ -98,7 +98,6 @@
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_startup_screen_label">Startup screen</string>
-    <string name="settings_startup_screen_home">Home</string>
     <string name="settings_dynamic_colors_label">Dynamic colors</string>
     <string name="settings_dynamic_colors_description">Tint the app with colors from your wallpaper (Material You)</string>
     <string name="settings_particles_label">Background particles</string>
@@ -139,6 +138,10 @@
     <!-- Settings: about section -->
     <string name="settings_section_about">About</string>
     <string name="settings_about_version">Version</string>
+    <!-- Links to X profiles; %1$s is a name. The other two say what that person did for the app -->
+    <string name="settings_about_follow">Follow %1$s on X</string>
+    <string name="settings_about_development">Development</string>
+    <string name="settings_about_design">Design</string>
     <string name="settings_about_open_licenses">Open-source licenses</string>
 
     <!-- Licenses screen -->
@@ -154,24 +157,24 @@
     <string name="licenses_sounds_body" translatable="false">Birds: \"Birds\" by SoundReality, Pixabay Content License. https://pixabay.com/sound-effects/nature-birds-576540/\n\nCrickets: \"AMBIENCE NIGHT FIELD CRICKET 01\" by sengjinn, CC0 1.0. https://freesound.org/s/175020/\n\nFire: \"Fireplace with crackling sounds 2 min. RK\" by RonKoster2023, Pixabay Content License. https://pixabay.com/sound-effects/film-special-effects-fireplace-with-crackling-sounds-2-min-rk-178392/\n\nSea waves: \"Sea Waves\" by kokoreli777, Pixabay Content License. https://pixabay.com/sound-effects/nature-sea-waves-169411/\n\nStream: \"Water Stream\" by Pixabay user 26327991, Pixabay Content License. https://pixabay.com/sound-effects/water-stream-108384/\n\nTrain: \"Train Ambience 3\" by Fission9, CC0 1.0. https://freesound.org/s/491919/\n\nWind: \"Wind Blowing\" by SoundReality, Pixabay Content License. https://pixabay.com/sound-effects/nature-wind-blowing-457954/</string>
 
     <!-- Home: mix builder -->
-    <string name="mix_panel_empty_title">Your mix starts here</string>
-    <string name="mix_panel_empty_subtitle">No sounds selected</string>
-    <string name="mix_panel_quick_mixes">Quick mixes</string>
-    <string name="mix_panel_play_cd">Play</string>
-    <string name="mix_panel_open_cd">Open mix</string>
-    <string name="sheet_title_ambient">Ambient sounds</string>
-    <string name="sheet_count_in_mix">%1$d of %2$d in your mix</string>
     <string name="sheet_binaural_single">You can only pick one.</string>
     <string name="sheet_close_cd">Close</string>
     <string name="sound_level_percent" translatable="false">%1$d%%</string>
     <string name="mix_now_playing">Your mix</string>
-    <string name="mix_panel_pause_cd">Pause</string>
-    <plurals name="category_active_count">
-        <item quantity="one">%1$d on</item>
-        <item quantity="other">%1$d on</item>
-    </plurals>
-    <plurals name="mix_sheet_count">
-        <item quantity="one">%1$d sound in your mix</item>
-        <item quantity="other">%1$d sounds in your mix</item>
-    </plurals>
+
+    <!-- Help dialog (question mark on the Noise and Ambient tabs) and the hint shown after tapping an orb -->
+    <string name="help_cd">Help</string>
+    <string name="help_title">How it works</string>
+    <string name="help_tap">Tap an orb to play it, tap it again to stop it.</string>
+    <string name="help_volume">Drag a playing ambient or binaural orb up or down to set its volume. Noise colors always play at full volume.</string>
+    <string name="help_mix">Layer as many ambient sounds as you like, then keep the result with the bookmark button.</string>
+    <string name="help_settings">Noise too harsh? Turn up the warmth in settings. Fade times are there too.</string>
+    <string name="orb_drag_hint">Drag up or down for volume</string>
+    <string name="dialog_ok" translatable="false">OK</string>
+
+    <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->
+    <string name="whats_new_title">What\'s new</string>
+    <string name="whats_new_tabs">Noise, ambient and settings are tabs again. Binaural beats and the sleep timer are now buttons in the bottom right corner.</string>
+    <string name="whats_new_mixes">Mixes now hold ambient sounds only. Noise and binaural beats were dropped from the ones you had saved.</string>
+    <string name="whats_new_train">There\'s a new ambient sound: train.</string>
 </resources>

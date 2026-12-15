@@ -57,6 +57,7 @@ class MainActivity : AppCompatActivity() {
             setContent {
                 val settings by app.settings.flow.collectAsState(initial = initialSettings)
                 val ratePromptVisible by app.settings.ratePromptVisible.collectAsState(initial = false)
+                val whatsNewVisible by app.settings.whatsNewVisible.collectAsState(initial = false)
                 val scope = rememberCoroutineScope()
                 val repo = app.settings
                 val darkTheme = when (settings.themePreference) {
@@ -102,11 +103,14 @@ class MainActivity : AppCompatActivity() {
                             onStartupScreen = { scope.launch { repo.setStartupScreen(it) } },
                             onBinauralVolume = { scope.launch { repo.setBinauralVolume(it) } },
                             onBinauralBand = { scope.launch { repo.setBinauralBand(it) } },
+                            onVolumeDragLearned = { scope.launch { repo.setVolumeDragLearned() } },
                             onTimerPresets = { scope.launch { repo.setTimerPresetsSeconds(it) } },
                             onCustomMixes = { scope.launch { repo.setCustomMixes(it) } },
                             onLanguageTag = { scope.launch { repo.setLanguageTag(it) } },
                             ratePromptVisible = ratePromptVisible,
                             onRatePromptDismiss = { scope.launch { repo.snoozeRatePrompt() } },
+                            whatsNewVisible = whatsNewVisible,
+                            onWhatsNewDismiss = { scope.launch { repo.setWhatsNewSeen() } },
                         )
                     }
                 }

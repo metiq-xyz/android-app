@@ -10,7 +10,7 @@ Colored noise
 
 Ambient sounds
 • Sea waves, rain, fire crackling, birds chirping, café ambience, wind, crickets, a water stream, and a train.
-• Start from a quick mix, or blend sounds from any category into your own mix, set each level, and save it.
+• Start from a quick mix, or layer ambient sounds into your own mix, set each level, and save it.
 
 Binaural beats
 • Layer delta, theta, alpha, beta or gamma tones under any sound — headphones required.
@@ -18,9 +18,9 @@ Binaural beats
 
 Features
 • Four colored noises, nine ambient sounds and five binaural bands, looped seamlessly.
-• One mix for everything: colored noise, ambient sounds and binaural beats play together, with quick mixes to start from and your own saved mixes.
+• Play one noise color or layer several ambient sounds, with binaural beats on top of either.
 • Sleep timer with quick presets and custom hours/minutes/seconds.
-• Pick what opens at launch: home, or straight into noise, ambient or binaurals.
+• Pick what opens at launch: noise or ambient.
 • Light, dark or system theme, and eight app languages.
 • Optional dynamic colors (Material You): the app takes its palette from your wallpaper (Android 12+).
 • Media-session integration: control playback from your lock screen, notification, or Bluetooth headset.

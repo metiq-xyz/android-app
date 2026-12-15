@@ -35,7 +35,7 @@
     <string name="mix_bar">مكان مزدحم</string>
 
     <!-- Custom mixes -->
-    <string name="mix_save_chip">احفظ المزيج</string>
+    <string name="mix_save_cd">احفظ المزيج</string>
     <string name="mix_save_title">حفظ المزيج الحالي</string>
     <string name="mix_save_name_hint">الاسم</string>
     <string name="mix_save_confirm">حفظ</string>
@@ -88,7 +88,6 @@
     <string name="settings_theme_light">فاتح</string>
     <string name="settings_theme_dark">داكن</string>
     <string name="settings_startup_screen_label">شاشة البدء</string>
-    <string name="settings_startup_screen_home">الرئيسية</string>
     <string name="settings_dynamic_colors_label">الألوان الديناميكية</string>
     <string name="settings_dynamic_colors_description">قم بتلوين التطبيق بألوان من خلفية الجهاز (Material You)</string>
     <string name="settings_particles_label">جسيمات الخلفية</string>
@@ -121,6 +120,9 @@
     <!-- Settings: about section -->
     <string name="settings_section_about">عن التطبيق</string>
     <string name="settings_about_version">الإصدار</string>
+    <string name="settings_about_follow">تابع %1$s على X</string>
+    <string name="settings_about_development">التطوير</string>
+    <string name="settings_about_design">التصميم</string>
     <string name="settings_about_open_licenses">تراخيص مفتوحة المصدر</string>
 
     <!-- Licenses screen -->
@@ -128,31 +130,22 @@
     <string name="licenses_intro">يعتمد تطبيق Metiq على أعمال الآخرين. وترد تراخيصهم فيما يلي.</string>
 
     <!-- Home: mix builder -->
-    <string name="mix_panel_empty_title">مزيجك يبدأ من هنا</string>
-    <string name="mix_panel_empty_subtitle">لم يتم اختيار أي صوت</string>
-    <string name="mix_panel_quick_mixes">مزيجات سريعة</string>
-    <string name="mix_panel_play_cd">تشغيل</string>
-    <string name="mix_panel_open_cd">فتح المزيج</string>
-    <string name="sheet_title_ambient">أصوات محيطية</string>
-    <string name="sheet_count_in_mix">%1$d من %2$d في مزيجك</string>
     <string name="sheet_binaural_single">يمكنك اختيار واحد فقط.</string>
     <string name="sheet_close_cd">إغلاق</string>
     <string name="mix_now_playing">مزيجك</string>
-    <string name="mix_panel_pause_cd">إيقاف مؤقت</string>
-    <plurals name="category_active_count">
-        <item quantity="zero">مفعّل: %1$d</item>
-        <item quantity="one">مفعّل: %1$d</item>
-        <item quantity="two">مفعّل: %1$d</item>
-        <item quantity="few">مفعّل: %1$d</item>
-        <item quantity="many">مفعّل: %1$d</item>
-        <item quantity="other">مفعّل: %1$d</item>
-    </plurals>
-    <plurals name="mix_sheet_count">
-        <item quantity="zero">عدد الأصوات في مزيجك: %1$d</item>
-        <item quantity="one">عدد الأصوات في مزيجك: %1$d</item>
-        <item quantity="two">عدد الأصوات في مزيجك: %1$d</item>
-        <item quantity="few">عدد الأصوات في مزيجك: %1$d</item>
-        <item quantity="many">عدد الأصوات في مزيجك: %1$d</item>
-        <item quantity="other">عدد الأصوات في مزيجك: %1$d</item>
-    </plurals>
+
+    <!-- Help dialog (question mark on the Noise and Ambient tabs) and the hint above a just-tapped orb -->
+    <string name="help_cd">مساعدة</string>
+    <string name="help_title">كيف يعمل؟</string>
+    <string name="help_tap">اضغط على صوت لتشغيله، واضغط عليه مرة أخرى لإيقافه.</string>
+    <string name="help_volume">اسحب صوت الأجواء أو النغمات الثنائية أثناء تشغيله لأعلى أو لأسفل لضبط مستواه. ألوان الضوضاء تعمل دائماً بأعلى مستوى.</string>
+    <string name="help_mix">ادمج ما تشاء من أصوات الأجواء، ثم احتفظ بالنتيجة عبر زر الإشارة المرجعية.</string>
+    <string name="help_settings">هل الضوضاء حادة جداً؟ زد الدفء في الإعدادات. ستجد هناك أيضاً مدة التلاشي.</string>
+    <string name="orb_drag_hint">اسحب لأعلى أو لأسفل لضبط الصوت</string>
+
+    <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->
+    <string name="whats_new_title">ما الجديد</string>
+    <string name="whats_new_tabs">عادت الضوضاء والأجواء والإعدادات إلى علامات تبويب. النغمات الثنائية والمؤقت أصبحا زرين في الزاوية السفلية اليسرى.</string>
+    <string name="whats_new_mixes">المزيج يحتوي الآن على أصوات الأجواء فقط. أُزيلت الضوضاء والنغمات الثنائية مما حفظته سابقاً.</string>
+    <string name="whats_new_train">هناك صوت أجواء جديد: القطار.</string>
 </resources>

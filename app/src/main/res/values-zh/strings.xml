@@ -64,7 +64,6 @@
     <string name="settings_theme_light">亮</string>
     <string name="settings_theme_dark">暗</string>
     <string name="settings_startup_screen_label">启动画面</string>
-    <string name="settings_startup_screen_home">首页</string>
     <string name="settings_dynamic_colors_label">动态取色</string>
     <string name="settings_dynamic_colors_description">根据壁纸为应用着色（Material You）</string>
     <string name="settings_particles_label">背景粒子</string>
@@ -92,6 +91,9 @@
 
     <string name="settings_section_about">关于</string>
     <string name="settings_about_version">版本</string>
+    <string name="settings_about_follow">在 X 上关注 %1$s</string>
+    <string name="settings_about_development">开发</string>
+    <string name="settings_about_design">设计</string>
     <string name="settings_about_open_licenses">开源许可</string>
     <string name="licenses_title">开源许可</string>
     <string name="licenses_intro">Metiq建立在其他人的工作的基础之上。它们的许可如下。</string>
@@ -101,7 +103,7 @@
     <string name="mix_bar">拥挤的酒吧</string>
 
     <!-- Custom mixes -->
-    <string name="mix_save_chip">保存搭配</string>
+    <string name="mix_save_cd">保存搭配</string>
     <string name="mix_save_title">保存当前搭配</string>
     <string name="mix_save_name_hint">名称</string>
     <string name="mix_save_confirm">保存</string>
@@ -111,21 +113,22 @@
     <string name="dialog_cancel">取消</string>
 
     <!-- Home: mix builder -->
-    <string name="mix_panel_empty_title">你的搭配从这里开始</string>
-    <string name="mix_panel_empty_subtitle">未选择声音</string>
-    <string name="mix_panel_quick_mixes">快速搭配</string>
-    <string name="mix_panel_play_cd">播放</string>
-    <string name="mix_panel_open_cd">打开搭配</string>
-    <string name="sheet_title_ambient">环境音</string>
-    <string name="sheet_count_in_mix">已选 %1$d / %2$d</string>
     <string name="sheet_binaural_single">只能选择一个。</string>
     <string name="sheet_close_cd">关闭</string>
     <string name="mix_now_playing">你的搭配</string>
-    <string name="mix_panel_pause_cd">暂停</string>
-    <plurals name="category_active_count">
-        <item quantity="other">已开 %1$d</item>
-    </plurals>
-    <plurals name="mix_sheet_count">
-        <item quantity="other">搭配中有 %1$d 个声音</item>
-    </plurals>
+
+    <!-- Help dialog (question mark on the Noise and Ambient tabs) and the hint above a just-tapped orb -->
+    <string name="help_cd">帮助</string>
+    <string name="help_title">使用方法</string>
+    <string name="help_tap">点击声音即可播放，再次点击停止。</string>
+    <string name="help_volume">上下拖动正在播放的环境音或双耳差频即可调节音量。噪音颜色始终以最大音量播放。</string>
+    <string name="help_mix">环境音可以随意叠加，用书签按钮保存你的搭配。</string>
+    <string name="help_settings">噪音太刺耳？在设置里调高暖度。渐变时长也在那里设置。</string>
+    <string name="orb_drag_hint">上下拖动调节音量</string>
+
+    <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->
+    <string name="whats_new_title">新功能</string>
+    <string name="whats_new_tabs">噪音、环境音和设置重新变回标签页。双耳差频和计时现在是右下角的按钮。</string>
+    <string name="whats_new_mixes">搭配现在只包含环境音。你之前保存的搭配中，噪音和双耳差频已被移除。</string>
+    <string name="whats_new_train">新增环境音：火车。</string>
 </resources>

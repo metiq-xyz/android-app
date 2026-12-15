@@ -1,0 +1,7 @@
+• As abas voltaram: ruído, ambiente e configurações, com binaurais e temporizador como botões
+• Arraste um som ambiente ou binaural para cima ou para baixo para ajustar o volume
+• Ouça uma cor de ruído ou sobreponha sons ambientes; os binaurais se somam a ambos
+• As misturas agora contêm só sons ambientes. Ruído e binaurais removidos das salvas
+• Novo som ambiente: trem
+• As partículas de fundo voltaram
+• Corrigidos uma falha de áudio e o ruído branco pouco visível no tema claro

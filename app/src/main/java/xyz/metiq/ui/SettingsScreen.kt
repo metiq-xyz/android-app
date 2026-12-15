@@ -25,27 +25,21 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MenuDefaults
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -116,78 +110,8 @@ private fun themeLabelRes(preference: ThemePreference): Int = when (preference) 
 }
 
 private fun startupScreenLabelRes(screen: StartupScreen): Int = when (screen) {
-    StartupScreen.HOME -> R.string.settings_startup_screen_home
     StartupScreen.NOISE -> R.string.category_noise
     StartupScreen.AMBIENT -> R.string.category_ambient
-    StartupScreen.BINAURAL -> R.string.category_binaural
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun SettingsScreen(
-    settings: Settings,
-    onParticlesEnabled: (Boolean) -> Unit = {},
-    onDynamicColors: (Boolean) -> Unit = {},
-    onWarmth: (Float) -> Unit,
-    onWarmthPreview: (Float) -> Unit = {},
-    onFadeSeconds: (Float) -> Unit = {},
-    onTimerFadeSeconds: (Float) -> Unit = {},
-    onRequestAudioFocus: (Boolean) -> Unit = {},
-    onThemePreference: (ThemePreference) -> Unit = {},
-    onStartupScreen: (StartupScreen) -> Unit = {},
-    onTimerPresets: (List<Long>) -> Unit,
-    onLanguageTag: (String?) -> Unit,
-    onBack: () -> Unit,
-    onOpenLicenses: () -> Unit,
-) {
-    val tokens = LocalMetiqColors.current
-    Scaffold(
-        containerColor = tokens.background,
-        topBar = {
-            CenterAlignedTopAppBar(
-                title = {
-                    Text(
-                        stringResource(R.string.settings_title),
-                        style = TextStyle(
-                            fontFamily = Inter,
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = tokens.textPrimary,
-                        ),
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.settings_back_cd),
-                            tint = tokens.textPrimary,
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = tokens.background,
-                ),
-            )
-        },
-    ) { padding ->
-        SettingsContent(
-            settings = settings,
-            onParticlesEnabled = onParticlesEnabled,
-            onDynamicColors = onDynamicColors,
-            onWarmth = onWarmth,
-            onWarmthPreview = onWarmthPreview,
-            onFadeSeconds = onFadeSeconds,
-            onTimerFadeSeconds = onTimerFadeSeconds,
-            onRequestAudioFocus = onRequestAudioFocus,
-            onThemePreference = onThemePreference,
-            onStartupScreen = onStartupScreen,
-            onTimerPresets = onTimerPresets,
-            onLanguageTag = onLanguageTag,
-            onOpenLicenses = onOpenLicenses,
-            modifier = Modifier.padding(padding),
-        )
-    }
 }
 
 @Composable
@@ -303,6 +227,16 @@ fun SettingsContent(
         }
         Section(stringResource(R.string.settings_section_about)) {
             LabeledValue(stringResource(R.string.settings_about_version), version)
+            FollowRow(
+                name = DEVELOPER_NAME,
+                handle = DEVELOPER_X_HANDLE,
+                description = stringResource(R.string.settings_about_development),
+            )
+            FollowRow(
+                name = DESIGNER_NAME,
+                handle = DESIGNER_X_HANDLE,
+                description = stringResource(R.string.settings_about_design),
+            )
             LinkRow(
                 label = stringResource(R.string.settings_about_open_licenses),
                 onClick = onOpenLicenses,
@@ -772,6 +706,19 @@ private fun LinkRow(
     }
 }
 
+/** Opens an X profile. */
+@Composable
+private fun FollowRow(name: String, handle: String, description: String) {
+    val context = LocalContext.current
+    // Isolated, or right-to-left text moves a handle's @ and underscore to the wrong side.
+    val isolatedName = "\u2066$name\u2069"
+    LinkRow(
+        label = stringResource(R.string.settings_about_follow, isolatedName),
+        description = description,
+        onClick = { openXProfile(context, handle) },
+    )
+}
+
 @Composable
 private fun LabeledValue(label: String, value: String) {
     val tokens = LocalMetiqColors.current
@@ -798,14 +745,13 @@ private fun LabeledValue(label: String, value: String) {
 @Preview(name = "Settings · Dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Preview(name = "Settings · Light", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_NO)
 @Composable
-private fun SettingsScreenPreview() {
+private fun SettingsContentPreview() {
     MetiqTheme(darkTheme = isSystemInDarkTheme()) {
-        SettingsScreen(
+        SettingsContent(
             settings = DEFAULT_SETTINGS,
             onWarmth = {},
             onTimerPresets = {},
             onLanguageTag = {},
-            onBack = {},
             onOpenLicenses = {},
         )
     }

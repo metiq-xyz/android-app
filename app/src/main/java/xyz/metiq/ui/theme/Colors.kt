@@ -35,9 +35,6 @@ data class MetiqColorTokens(
     val ambientWind: Color,
     val ambientCrickets: Color,
     val ambientStream: Color,
-    val categoryNoise: Color,
-    val categoryAmbient: Color,
-    val categoryBinaural: Color,
 )
 
 object MetiqColors {
@@ -54,10 +51,6 @@ object MetiqColors {
     private val AmbientWind = Color(0xFF3AA6B9)
     private val AmbientCrickets = Color(0xFF8FAE3C)
     private val AmbientStream = Color(0xFF4FC3E8)
-
-    private val CategoryNoise = Color(0xFFCAE7F3)
-    private val CategoryAmbient = Color(0xFFDBF1B3)
-    private val CategoryBinaural = Color(0xFFABAAFE)
 
     private val BinauralDelta = Color(0xFF7B6CF6)
     private val BinauralTheta = Color(0xFF4C7BE8)
@@ -98,9 +91,6 @@ object MetiqColors {
         ambientWind = AmbientWind,
         ambientCrickets = AmbientCrickets,
         ambientStream = AmbientStream,
-        categoryNoise = CategoryNoise,
-        categoryAmbient = CategoryAmbient,
-        categoryBinaural = CategoryBinaural,
     )
 
     val Light = MetiqColorTokens(
@@ -136,8 +126,5 @@ object MetiqColors {
         ambientWind = AmbientWind,
         ambientCrickets = AmbientCrickets,
         ambientStream = AmbientStream,
-        categoryNoise = CategoryNoise,
-        categoryAmbient = CategoryAmbient,
-        categoryBinaural = CategoryBinaural,
     )
 }

@@ -1,0 +1,7 @@
+• Tabs are back: noise, ambient and settings, with binaural beats and the sleep timer as buttons
+• Drag an ambient or binaural orb up or down to set its volume
+• Play one noise color or layer ambient sounds; binaural beats go on top of either
+• Mixes now hold ambient sounds only. Noise and binaural beats were dropped from saved ones
+• New ambient sound: train
+• Background particles are back
+• Fixed an audio crash and white noise being hard to see in the light theme

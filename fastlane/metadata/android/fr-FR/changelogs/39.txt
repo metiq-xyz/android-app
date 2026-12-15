@@ -1,0 +1,7 @@
+• Retour des onglets : bruit, ambiance et paramètres ; binauraux et minuteur deviennent des boutons
+• Glissez un son d'ambiance ou binaural vers le haut ou le bas pour régler le volume
+• Une couleur de bruit ou plusieurs sons d'ambiance, avec ou sans binauraux
+• Les mix ne contiennent plus que des sons d'ambiance. Bruit et binauraux retirés des mix enregistrés
+• Nouveau son d'ambiance : train
+• Retour des particules
+• Corrigés : un plantage audio et le bruit blanc peu visible en thème clair

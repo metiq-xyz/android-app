@@ -1,0 +1,7 @@
+• Vuelven las pestañas: ruido, ambiente y ajustes, con binaurales y temporizador como botones
+• Arrastra arriba o abajo un sonido ambiental o binaural para ajustar su volumen
+• Un color de ruido o varios sonidos ambientales a la vez; los binaurales se suman a ambos
+• Las mezclas solo contienen sonidos ambientales; se quitó el resto de las guardadas
+• Nuevo sonido ambiental: tren
+• Vuelven las partículas de fondo
+• Corregidos un fallo de audio y el ruido blanco poco visible en el tema claro
