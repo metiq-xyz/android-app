@@ -49,6 +49,13 @@ Optional settings for a locale:
 
 The script refuses to run while a fastlane locale has no captions.
 
+## Uploading to Google Play
+
+Once the images and texts are on `main`, run the "Play Store listing" workflow
+from the Actions tab. It replaces the listing in every language with what's in
+`fastlane/metadata/android`, so don't edit the listing in Play Console: the next
+run would undo it.
+
 ## When the design changes
 
 `templates` holds the parts exported from Figma: the backgrounds with the logo

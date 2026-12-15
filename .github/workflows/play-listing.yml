@@ -1,0 +1,51 @@
+name: Play Store listing
+
+# Uploads the texts, screenshots and feature graphics in fastlane/metadata/android to the Play
+# Store listing, for every language. It never touches app releases or their release notes: the
+# Release workflow does those.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description:
+          "Dry run: check everything with Google Play, change nothing"
+        type: boolean
+        default: true
+
+concurrency:
+  group: play-listing
+
+jobs:
+  upload:
+    name: ${{ inputs.dry_run && 'Check listing' || 'Update listing' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+
+      - name: Install fastlane
+        run: gem install fastlane --version 2.243.0 --no-document
+
+      - name: Upload listing to Google Play
+        env:
+          LC_ALL: C.UTF-8
+          FASTLANE_SKIP_UPDATE_CHECK: "1"
+          FASTLANE_OPT_OUT_USAGE: "1"
+          SUPPLY_JSON_KEY_DATA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          SUPPLY_PACKAGE_NAME: xyz.metiq
+          SUPPLY_METADATA_PATH: fastlane/metadata/android
+          SUPPLY_SKIP_UPLOAD_APK: "true"
+          SUPPLY_SKIP_UPLOAD_AAB: "true"
+          SUPPLY_SKIP_UPLOAD_CHANGELOGS: "true"
+          # Only sends the images that changed.
+          SUPPLY_SYNC_IMAGE_UPLOAD: "true"
+          SUPPLY_VALIDATE_ONLY: ${{ inputs.dry_run }}
+        run: fastlane supply
