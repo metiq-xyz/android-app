@@ -2,7 +2,7 @@ name: Play Store listing
 
 # Uploads the texts, screenshots and feature graphics in fastlane/metadata/android to the Play
 # Store listing, for every language. It never touches app releases or their release notes: the
-# Release workflow does those.
+# Release workflow does those, and then runs this one for every tag.
 
 on:
   workflow_dispatch:
@@ -12,6 +12,14 @@ on:
           "Dry run: check everything with Google Play, change nothing"
         type: boolean
         default: true
+  workflow_call:
+    inputs:
+      dry_run:
+        type: boolean
+        default: false
+    secrets:
+      PLAY_SERVICE_ACCOUNT_JSON:
+        required: true
 
 concurrency:
   group: play-listing

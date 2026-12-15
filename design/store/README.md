@@ -51,10 +51,13 @@ The script refuses to run while a fastlane locale has no captions.
 
 ## Uploading to Google Play
 
-Once the images and texts are on `main`, run the "Play Store listing" workflow
-from the Actions tab. It replaces the listing in every language with what's in
-`fastlane/metadata/android`, so don't edit the listing in Play Console: the next
-run would undo it.
+Pushing a version tag does it, right after the app itself is uploaded. To update
+the listing without a release, run the "Play Store listing" workflow from the
+Actions tab with "Dry run" unticked.
+
+Either way the listing is replaced in every language with what's in
+`fastlane/metadata/android`, so don't edit it in Play Console: the next upload
+would undo it.
 
 ## When the design changes
 

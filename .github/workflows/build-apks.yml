@@ -149,3 +149,11 @@ jobs:
           releaseFiles: app/build/outputs/bundle/playRelease/app-play-release.aab
           track: production
           whatsNewDirectory: whatsnew
+
+  # After the app's upload and not next to it: Google Play drops one of two simultaneous edits.
+  listing:
+    name: Play Store listing
+    needs: gplay
+    uses: ./.github/workflows/play-listing.yml
+    secrets:
+      PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
