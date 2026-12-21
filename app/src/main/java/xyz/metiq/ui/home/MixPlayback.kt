@@ -29,8 +29,8 @@ import xyz.metiq.audio.PlaybackService
 
 private const val FALLBACK_BINAURAL_BAND = "alpha"
 
-// Noise has no volume control of its own, so it always plays in full. The ambient recordings are
-// about 6 dB louder, so starting them at half matches the two and leaves headroom for layering.
+// Noise starts in full. The ambient recordings are about 6 dB louder, so starting them at half
+// matches the two and leaves headroom for layering.
 private const val NOISE_LEVEL = 1f
 private const val DEFAULT_AMBIENT_LEVEL = 0.5f
 
@@ -77,28 +77,26 @@ internal class MixPlayback {
         }
     }
 
-    /**
-     * Mixes are ambient-only: applying one replaces the noise color and any other ambient
-     * layers, but leaves a running binaural band on top.
-     */
+    /** Replaces the whole mix (noise, ambient and binaural) with [mix]. */
     fun applyMix(mix: Map<String, Float>) {
-        val valid = mix.filter { (id, level) -> level > 0f && id in AMBIENT_IDS }
+        val valid = normalizeMix(mix)
         if (valid.isEmpty() || binder == null) return
-        if (!mixMatches(ambientLevels(), valid)) {
-            levels.keys.filter { it !in valid && it !in BINAURAL_BAND_IDS }
-                .forEach { remove(it, stopWhenEmpty = false) }
+        if (!mixMatches(levels, valid)) {
+            levels.keys.filter { it !in valid }.forEach { remove(it, stopWhenEmpty = false) }
             valid.forEach { (id, level) -> if (id in levels) setLevel(id, level) else add(id, level) }
         }
         ensurePlaying()
     }
 
-    /** The ambient part of the current playback, the only part a mix can hold. */
-    fun ambientLevels(): Map<String, Float> = levels.filterKeys { it in AMBIENT_IDS }
-
-    /** Stops every ambient layer; a binaural band keeps playing on its own. */
-    fun stopAmbient() {
-        levels.keys.filter { it in AMBIENT_IDS }.forEach { remove(it, stopWhenEmpty = false) }
-        stopIfEmpty()
+    fun togglePlayPause() {
+        val c = controller ?: return
+        if (levels.isEmpty()) return
+        if (c.playWhenReady) {
+            c.pause()
+            playing = false
+        } else {
+            ensurePlaying()
+        }
     }
 
     /** Removes every sound and stops playback. */
@@ -111,13 +109,11 @@ internal class MixPlayback {
 
     private fun add(id: String, level: Float) {
         val engine = binder?.engine ?: return
-        // Colored noise and ambient are exclusive: one noise color at a time, or any number
-        // of ambient layers. A binaural band can play on top of either.
-        when (id) {
-            in NOISE_IDS -> levels.keys.filter { it != id && (it in NOISE_IDS || it in AMBIENT_IDS) }
-            in AMBIENT_IDS -> levels.keys.filter { it in NOISE_IDS }
-            else -> emptyList()
-        }.forEach { remove(it, stopWhenEmpty = false) }
+        // One noise color at a time: picking another swaps it. Ambient layers freely, and a
+        // binaural band retunes the running one below.
+        if (id in NOISE_IDS) {
+            levels.keys.filter { it != id && it in NOISE_IDS }.forEach { remove(it, stopWhenEmpty = false) }
+        }
         when (id) {
             in NOISE_IDS -> engine.startLayer(id, "audio/noise/$id.ogg", level, warmthEligible = true)
             in AMBIENT_IDS -> engine.startLayer(id, "audio/ambient/$id.ogg", level)
@@ -279,22 +275,44 @@ internal fun rememberMixPlayback(
     return playback
 }
 
+/** Names of the playing sounds, in catalog order: noise color, ambient sounds, binaural band. */
+@Composable
+internal fun soundNames(levels: Map<String, Float>): List<String> = soundIds(levels).map { soundName(it) }
+
+/** The sound ids in [levels], in catalog order: noise color, ambient sounds, binaural band. */
+internal fun soundIds(levels: Map<String, Float>): List<String> =
+    (NOISE_COLORS.map { it.id } + AMBIENT_SOUNDS.map { it.id } + BINAURAL_BANDS.map { it.id })
+        .filter { it in levels }
+
+/** A sound's name as the mix shows it: "Pink noise", "Rain", "Alpha binaural". */
+@Composable
+internal fun soundName(id: String): String {
+    NOISE_COLORS.firstOrNull { it.id == id }?.let { return stringResource(it.noiseTitleRes) }
+    BINAURAL_BANDS.firstOrNull { it.id == id }?.let {
+        return stringResource(R.string.binaural_noti_label, stringResource(it.labelRes))
+    }
+    return AMBIENT_SOUNDS.firstOrNull { it.id == id }?.let { stringResource(it.labelRes) } ?: id
+}
+
 /**
- * Notification label: the noise color, or the ambient part (mix name, single sound or
- * "Your mix"), joined with the binaural band when one plays on top.
+ * Notification label: the matching mix name, else the noise color, the ambient part (single
+ * sound or "Your mix") and the binaural band, joined.
  */
 @Composable
 internal fun mixLabel(levels: Map<String, Float>, mixTitle: String?): String? {
+    if (levels.isEmpty()) return null
+    if (mixTitle != null) return mixTitle
     val noise = NOISE_COLORS.firstOrNull { it.id in levels }
     val ambient = AMBIENT_SOUNDS.filter { it.id in levels }
     val band = BINAURAL_BANDS.firstOrNull { it.id in levels }
-    val bed = when {
-        noise != null -> stringResource(noise.noiseTitleRes)
+    val ambientPart = when {
         ambient.isEmpty() -> null
-        mixTitle != null -> mixTitle
         ambient.size == 1 -> stringResource(ambient.first().labelRes)
         else -> stringResource(R.string.mix_now_playing)
     }
-    val binaural = band?.let { stringResource(R.string.binaural_noti_label, stringResource(it.labelRes)) }
-    return listOfNotNull(bed, binaural).joinToString(" + ").ifEmpty { null }
+    return listOfNotNull(
+        noise?.let { stringResource(it.noiseTitleRes) },
+        ambientPart,
+        band?.let { stringResource(R.string.binaural_noti_label, stringResource(it.labelRes)) },
+    ).joinToString(" + ").ifEmpty { null }
 }

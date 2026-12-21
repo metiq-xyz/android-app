@@ -112,17 +112,24 @@
     <string name="dialog_cancel">Annulla</string>
 
     <!-- Home: mix builder -->
-    <string name="sheet_binaural_single">Puoi sceglierne solo uno.</string>
     <string name="sheet_close_cd">Chiudi</string>
     <string name="mix_now_playing">Il tuo mix</string>
+    <string name="mix_panel_play_cd">Riproduci</string>
+    <string name="mix_panel_open_cd">Apri mix</string>
+    <string name="mix_panel_pause_cd">Pausa</string>
+    <string name="mix_panel_empty_title">Il tuo mix inizia qui</string>
+    <string name="mix_panel_empty_subtitle">Nessun suono selezionato</string>
+    <string name="mix_unsaved_title">Il tuo mix (non salvato)</string>
+    <string name="mixes_empty">Ancora nessun mix. Creane uno in Il tuo mix e salvalo.</string>
+    <string name="mixes_title">Mix</string>
+    <string name="mix_edit_cd">Modifica mix</string>
+    <string name="mix_options_cd">Opzioni mix</string>
+    <string name="mix_update_named">Aggiorna “%1$s”</string>
+    <string name="dock_collapse_cd">Chiudi</string>
 
-    <!-- Help dialog (question mark on the Noise and Ambient tabs) and the hint above a just-tapped orb -->
-    <string name="help_cd">Aiuto</string>
-    <string name="help_title">Come funziona</string>
+    <!-- Orb tips, used by the what's-new dialog and the hint above a just-tapped orb -->
     <string name="help_tap">Tocca un suono per riprodurlo, toccalo di nuovo per fermarlo.</string>
     <string name="help_volume">Trascina in su o in giù un suono ambientale o binaurale in riproduzione per regolarne il volume. I colori di rumore suonano sempre al massimo.</string>
-    <string name="help_mix">Combina tutti i suoni ambientali che vuoi, poi conserva il risultato con il pulsante segnalibro.</string>
-    <string name="help_settings">Rumore troppo aspro? Aumenta il calore nelle impostazioni. Lì trovi anche la durata della dissolvenza.</string>
     <string name="orb_drag_hint">Trascina su o giù per il volume</string>
 
     <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->

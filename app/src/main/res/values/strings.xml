@@ -157,18 +157,25 @@
     <string name="licenses_sounds_body" translatable="false">Birds: \"Birds\" by SoundReality, Pixabay Content License. https://pixabay.com/sound-effects/nature-birds-576540/\n\nCrickets: \"AMBIENCE NIGHT FIELD CRICKET 01\" by sengjinn, CC0 1.0. https://freesound.org/s/175020/\n\nFire: \"Fireplace with crackling sounds 2 min. RK\" by RonKoster2023, Pixabay Content License. https://pixabay.com/sound-effects/film-special-effects-fireplace-with-crackling-sounds-2-min-rk-178392/\n\nSea waves: \"Sea Waves\" by kokoreli777, Pixabay Content License. https://pixabay.com/sound-effects/nature-sea-waves-169411/\n\nStream: \"Water Stream\" by Pixabay user 26327991, Pixabay Content License. https://pixabay.com/sound-effects/water-stream-108384/\n\nTrain: \"Train Ambience 3\" by Fission9, CC0 1.0. https://freesound.org/s/491919/\n\nWind: \"Wind Blowing\" by SoundReality, Pixabay Content License. https://pixabay.com/sound-effects/nature-wind-blowing-457954/</string>
 
     <!-- Home: mix builder -->
-    <string name="sheet_binaural_single">You can only pick one.</string>
     <string name="sheet_close_cd">Close</string>
     <string name="sound_level_percent" translatable="false">%1$d%%</string>
     <string name="mix_now_playing">Your mix</string>
+    <string name="mix_panel_play_cd">Play</string>
+    <string name="mix_panel_open_cd">Open mix</string>
+    <string name="mix_panel_pause_cd">Pause</string>
+    <string name="mix_panel_empty_title">Your mix starts here</string>
+    <string name="mix_panel_empty_subtitle">No sounds selected</string>
+    <string name="mix_unsaved_title">Your mix (unsaved)</string>
+    <string name="mixes_empty">No mixes yet. Make one from Your mix and save it.</string>
+    <string name="mixes_title">Mixes</string>
+    <string name="mix_edit_cd">Edit mix</string>
+    <string name="mix_options_cd">Mix options</string>
+    <string name="mix_update_named">Update “%1$s”</string>
+    <string name="dock_collapse_cd">Close</string>
 
-    <!-- Help dialog (question mark on the Noise and Ambient tabs) and the hint shown after tapping an orb -->
-    <string name="help_cd">Help</string>
-    <string name="help_title">How it works</string>
+    <!-- Orb tips, used by the what's-new dialog and the hint shown after tapping an orb -->
     <string name="help_tap">Tap an orb to play it, tap it again to stop it.</string>
     <string name="help_volume">Drag a playing ambient or binaural orb up or down to set its volume. Noise colors always play at full volume.</string>
-    <string name="help_mix">Layer as many ambient sounds as you like, then keep the result with the bookmark button.</string>
-    <string name="help_settings">Noise too harsh? Turn up the warmth in settings. Fade times are there too.</string>
     <string name="orb_drag_hint">Drag up or down for volume</string>
     <string name="dialog_ok" translatable="false">OK</string>
 
