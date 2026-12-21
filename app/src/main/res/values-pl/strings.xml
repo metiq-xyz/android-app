@@ -112,17 +112,24 @@
     <string name="dialog_cancel">Anuluj</string>
 
     <!-- Home: mix builder -->
-    <string name="sheet_binaural_single">Możesz wybrać tylko jeden.</string>
     <string name="sheet_close_cd">Zamknij</string>
     <string name="mix_now_playing">Twój miks</string>
+    <string name="mix_panel_play_cd">Odtwórz</string>
+    <string name="mix_panel_open_cd">Otwórz miks</string>
+    <string name="mix_panel_pause_cd">Wstrzymaj</string>
+    <string name="mix_panel_empty_title">Tu zaczyna się Twój miks</string>
+    <string name="mix_panel_empty_subtitle">Nie wybrano dźwięków</string>
+    <string name="mix_unsaved_title">Twój miks (niezapisany)</string>
+    <string name="mixes_empty">Brak miksów. Utwórz go w sekcji „Twój miks” i zapisz.</string>
+    <string name="mixes_title">Miksy</string>
+    <string name="mix_edit_cd">Edytuj miks</string>
+    <string name="mix_options_cd">Opcje miksu</string>
+    <string name="mix_update_named">Aktualizuj „%1$s”</string>
+    <string name="dock_collapse_cd">Zamknij</string>
 
-    <!-- Help dialog (question mark on the Noise and Ambient tabs) and the hint above a just-tapped orb -->
-    <string name="help_cd">Pomoc</string>
-    <string name="help_title">Jak to działa</string>
+    <!-- Orb tips, used by the what's-new dialog and the hint above a just-tapped orb -->
     <string name="help_tap">Dotknij dźwięku, aby go odtworzyć, dotknij ponownie, aby zatrzymać.</string>
     <string name="help_volume">Przeciągnij grający dźwięk otoczenia lub binauralny w górę lub w dół, aby ustawić jego głośność. Kolory szumu zawsze grają z pełną głośnością.</string>
-    <string name="help_mix">Łącz dowolnie wiele dźwięków otoczenia, a wynik zachowaj przyciskiem zakładki.</string>
-    <string name="help_settings">Szum zbyt ostry? Zwiększ ciepło w ustawieniach. Tam ustawisz też długość przejścia.</string>
     <string name="orb_drag_hint">Przeciągnij w górę/dół: głośność</string>
 
     <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->

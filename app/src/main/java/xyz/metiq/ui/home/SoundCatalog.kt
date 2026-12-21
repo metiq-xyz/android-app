@@ -13,6 +13,7 @@ import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.material.icons.outlined.Waves
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import xyz.metiq.R
 import xyz.metiq.ui.theme.LocalMetiqColors
@@ -118,6 +119,34 @@ internal fun binauralAccentFor(id: String): Color {
         "beta" -> tokens.binauralBeta
         "gamma" -> tokens.binauralGamma
         else -> tokens.binauralAlpha
+    }
+}
+
+/** The color a playing sound shows in particles and the dock, matching its orb. */
+@Composable
+internal fun soundAccentFor(id: String): Color {
+    val tokens = LocalMetiqColors.current
+    return when {
+        id == "white" -> tokens.textPrimary
+        id in NOISE_IDS -> noiseColorFor(id)
+        id in BINAURAL_BAND_IDS -> lerp(binauralAccentFor(id), tokens.accentHighlight, 0.40f)
+        else -> lerp(ambientAccentFor(id), tokens.accentHighlight, 0.40f)
+    }
+}
+
+/**
+ * Keeps the sounds a mix can hold: known ids at a level above zero, with at most one noise color
+ * and one binaural band (v1.0 mixes could layer several noise colors).
+ */
+internal fun normalizeMix(layers: Map<String, Float>): Map<String, Float> {
+    val firstNoise = layers.keys.firstOrNull { it in NOISE_IDS }
+    val firstBand = layers.keys.firstOrNull { it in BINAURAL_BAND_IDS }
+    return layers.filter { (id, level) ->
+        level > 0f && when (id) {
+            in NOISE_IDS -> id == firstNoise
+            in BINAURAL_BAND_IDS -> id == firstBand
+            else -> id in AMBIENT_IDS
+        }
     }
 }
 

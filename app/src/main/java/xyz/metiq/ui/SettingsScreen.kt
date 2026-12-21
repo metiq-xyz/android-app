@@ -58,6 +58,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.content.res.Configuration
@@ -112,6 +113,8 @@ private fun themeLabelRes(preference: ThemePreference): Int = when (preference) 
 private fun startupScreenLabelRes(screen: StartupScreen): Int = when (screen) {
     StartupScreen.NOISE -> R.string.category_noise
     StartupScreen.AMBIENT -> R.string.category_ambient
+    StartupScreen.BINAURAL -> R.string.category_binaural
+    StartupScreen.MIXES -> R.string.mixes_title
 }
 
 @Composable
@@ -122,6 +125,7 @@ fun SettingsContent(
     onLanguageTag: (String?) -> Unit,
     onOpenLicenses: () -> Unit,
     modifier: Modifier = Modifier,
+    bottomPadding: Dp = 8.dp,
     onWarmthPreview: (Float) -> Unit = {},
     onFadeSeconds: (Float) -> Unit = {},
     onTimerFadeSeconds: (Float) -> Unit = {},
@@ -141,7 +145,7 @@ fun SettingsContent(
         modifier = modifier
             .imePadding()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 8.dp, vertical = 8.dp),
+            .padding(start = 8.dp, top = 8.dp, end = 8.dp, bottom = bottomPadding),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         Section(stringResource(R.string.settings_section_sound)) {

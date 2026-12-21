@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import xyz.metiq.audio.PcmStore
 import xyz.metiq.ui.home.HomeScreen
+import xyz.metiq.ui.home.PREMADE_MIXES
 import xyz.metiq.ui.theme.MetiqTheme
 
 private const val SPLASH_MAX_HOLD_MS = 2000L
@@ -80,6 +81,11 @@ class MainActivity : AppCompatActivity() {
                     createConfigurationContext(config)
                 }
                 val localizedConfig = localizedContext.resources.configuration
+                LaunchedEffect(Unit) {
+                    repo.seedPresets(
+                        PREMADE_MIXES.map { CustomMix(localizedContext.getString(it.labelRes), it.layers) },
+                    )
+                }
                 CompositionLocalProvider(
                     LocalContext provides localizedContext,
                     LocalConfiguration provides localizedConfig,

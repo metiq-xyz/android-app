@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import java.io.IOException
-import xyz.metiq.ui.home.AMBIENT_IDS
+import xyz.metiq.ui.home.normalizeMix
 
 data class CustomMix(
     val name: String,
@@ -25,14 +25,16 @@ data class CustomMix(
 
 enum class ThemePreference { SYSTEM, LIGHT, DARK }
 
-// Values from the v1.0 home screen (HOME, BINAURAL) no longer parse and fall back to NOISE.
-enum class StartupScreen { NOISE, AMBIENT }
+// The v1.0 home screen value (HOME) no longer parses and falls back to NOISE. MIXES opens the
+// Noise tab with the Mixes screen on top.
+enum class StartupScreen { NOISE, AMBIENT, BINAURAL, MIXES }
 
 data class Settings(
     val particlesEnabled: Boolean,
     val dynamicColorsEnabled: Boolean,
     val timerPresetsSeconds: List<Long>,
     val languageTag: String?,
+    // The user's mixes, starting with the ones Metiq ships with (seeded once, then theirs to edit).
     val customMixes: List<CustomMix>,
     val warmth: Float,
     val fadeSeconds: Float,
@@ -66,7 +68,7 @@ val DEFAULT_SETTINGS = Settings(
 )
 
 const val MAX_TIMER_PRESETS = 4
-const val MAX_CUSTOM_MIXES = 6
+const val MAX_CUSTOM_MIXES = 12
 const val MAX_CUSTOM_MIX_NAME_LENGTH = 24
 const val MAX_FADE_SECONDS = 30f
 
@@ -81,27 +83,30 @@ private fun encodeCustomMixes(mixes: List<CustomMix>): String =
     mixes.take(MAX_CUSTOM_MIXES).joinToString("\n") { mix ->
         val name = mix.name.replace('\n', ' ').replace('|', ' ')
             .trim().take(MAX_CUSTOM_MIX_NAME_LENGTH)
-        val layers = mix.layers.entries.joinToString(",") { (id, vol) ->
-            "$id:${vol.coerceIn(0f, 1f)}"
-        }
-        "$name|$layers"
+        "$name|${encodeLayers(mix.layers)}"
     }
 
 // Maps sound ids that once shipped but were later removed to their closest
 // current replacement, so old saved mixes keep playing something sensible.
 private val LEGACY_LAYER_IDS = mapOf("thunderstorm" to "rain")
 
+private fun encodeLayers(layers: Map<String, Float>): String =
+    layers.entries.joinToString(",") { (id, vol) -> "$id:${vol.coerceIn(0f, 1f)}" }
+
+private fun decodeLayers(encoded: String): Map<String, Float> =
+    encoded.split(',').mapNotNull { entry ->
+        val id = entry.substringBefore(':').takeIf { it.isNotBlank() }
+            ?.let { LEGACY_LAYER_IDS[it] ?: it }
+        val vol = entry.substringAfter(':', "").toFloatOrNull()
+        if (id != null && vol != null && vol > 0f) id to vol.coerceIn(0f, 1f) else null
+    }.toMap()
+
 private fun decodeCustomMixes(encoded: String): List<CustomMix> =
     encoded.lineSequence().mapNotNull { line ->
         val sep = line.indexOf('|')
         if (sep <= 0) return@mapNotNull null
         val name = line.substring(0, sep).trim()
-        val layers = line.substring(sep + 1).split(',').mapNotNull { entry ->
-            val id = entry.substringBefore(':').takeIf { it.isNotBlank() }
-                ?.let { LEGACY_LAYER_IDS[it] ?: it }
-            val vol = entry.substringAfter(':', "").toFloatOrNull()
-            if (id != null && vol != null && vol > 0f) id to vol.coerceIn(0f, 1f) else null
-        }.toMap()
+        val layers = decodeLayers(line.substring(sep + 1))
         if (name.isNotEmpty() && layers.isNotEmpty()) CustomMix(name, layers) else null
     }.take(MAX_CUSTOM_MIXES).toList()
 
@@ -133,6 +138,7 @@ private object Keys {
     val VOLUME_DRAG_LEARNED = booleanPreferencesKey("volume_drag_learned")
     val TIMER_PRESETS = stringPreferencesKey("timer_presets")
     val CUSTOM_MIXES = stringPreferencesKey("custom_mixes")
+    val PRESETS_SEEDED = booleanPreferencesKey("presets_seeded")
     val LANGUAGE_TAG = stringPreferencesKey("language_tag")
     val WHATS_NEW_SEEN = intPreferencesKey("whats_new_seen_version")
     val RATE_FIRST_LAUNCH = longPreferencesKey("rate_first_launch_millis")
@@ -205,6 +211,20 @@ class SettingsRepository(context: Context) {
         store.edit { it[Keys.CUSTOM_MIXES] = encodeCustomMixes(mixes) }
     }
 
+    /**
+     * Adds the mixes Metiq ships with to the user's own, once per install. [presets] carry names in
+     * the current language; one whose name is already taken is skipped.
+     */
+    suspend fun seedPresets(presets: List<CustomMix>) {
+        store.edit { prefs ->
+            if (prefs[Keys.PRESETS_SEEDED] == true) return@edit
+            val existing = prefs[Keys.CUSTOM_MIXES]?.let(::decodeCustomMixes).orEmpty()
+            val taken = existing.map { it.name.lowercase() }.toSet()
+            prefs[Keys.CUSTOM_MIXES] = encodeCustomMixes(existing + presets.filter { it.name.lowercase() !in taken })
+            prefs[Keys.PRESETS_SEEDED] = true
+        }
+    }
+
     suspend fun setLanguageTag(tag: String?) {
         store.edit {
             if (tag == null) it.remove(Keys.LANGUAGE_TAG)
@@ -261,10 +281,11 @@ class SettingsRepository(context: Context) {
             ?.filter { it > 0L }?.take(MAX_TIMER_PRESETS)?.ifEmpty { null }
             ?: DEFAULT_SETTINGS.timerPresetsSeconds
         val languageTag = this[Keys.LANGUAGE_TAG]?.takeIf { it in SUPPORTED_LANGUAGE_TAGS }
-        // Mixes are ambient-only; v1.0 mixes could also hold noise and binaural layers.
+        // v1.1 stored ambient-only mixes but filtered v1.0 ones only on read, so their noise and
+        // binaural layers come back here.
         val customMixes = this[Keys.CUSTOM_MIXES]?.let(::decodeCustomMixes).orEmpty()
             .mapNotNull { mix ->
-                mix.copy(layers = mix.layers.filterKeys { it in AMBIENT_IDS })
+                mix.copy(layers = normalizeMix(mix.layers))
                     .takeIf { it.layers.isNotEmpty() }
             }
         val fadeSeconds = this[Keys.FADE_SECONDS]?.let(::clampFadeSeconds)

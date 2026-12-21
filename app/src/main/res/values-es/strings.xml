@@ -112,17 +112,24 @@
     <string name="dialog_cancel">Cancelar</string>
 
     <!-- Home: mix builder -->
-    <string name="sheet_binaural_single">Solo puedes elegir uno.</string>
     <string name="sheet_close_cd">Cerrar</string>
     <string name="mix_now_playing">Tu mezcla</string>
+    <string name="mix_panel_play_cd">Reproducir</string>
+    <string name="mix_panel_open_cd">Abrir mezcla</string>
+    <string name="mix_panel_pause_cd">Pausar</string>
+    <string name="mix_panel_empty_title">Tu mezcla empieza aquí</string>
+    <string name="mix_panel_empty_subtitle">Ningún sonido seleccionado</string>
+    <string name="mix_unsaved_title">Tu mezcla (sin guardar)</string>
+    <string name="mixes_empty">Aún no hay mezclas. Crea una en Tu mezcla y guárdala.</string>
+    <string name="mixes_title">Mezclas</string>
+    <string name="mix_edit_cd">Editar mezcla</string>
+    <string name="mix_options_cd">Opciones de la mezcla</string>
+    <string name="mix_update_named">Actualizar “%1$s”</string>
+    <string name="dock_collapse_cd">Cerrar</string>
 
-    <!-- Help dialog (question mark on the Noise and Ambient tabs) and the hint above a just-tapped orb -->
-    <string name="help_cd">Ayuda</string>
-    <string name="help_title">Cómo funciona</string>
+    <!-- Orb tips, used by the what's-new dialog and the hint above a just-tapped orb -->
     <string name="help_tap">Toca un sonido para reproducirlo y tócalo de nuevo para detenerlo.</string>
     <string name="help_volume">Arrastra hacia arriba o abajo un sonido ambiental o binaural en reproducción para ajustar su volumen. Los colores de ruido siempre suenan al máximo.</string>
-    <string name="help_mix">Combina todos los sonidos ambientales que quieras y guarda el resultado con el botón del marcador.</string>
-    <string name="help_settings">¿Ruido demasiado áspero? Sube la calidez en ajustes. Allí también puedes cambiar la duración del fundido.</string>
     <string name="orb_drag_hint">Arrastra arriba o abajo para el volumen</string>
 
     <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->

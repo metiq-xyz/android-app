@@ -130,17 +130,24 @@
     <string name="licenses_intro">يعتمد تطبيق Metiq على أعمال الآخرين. وترد تراخيصهم فيما يلي.</string>
 
     <!-- Home: mix builder -->
-    <string name="sheet_binaural_single">يمكنك اختيار واحد فقط.</string>
     <string name="sheet_close_cd">إغلاق</string>
     <string name="mix_now_playing">مزيجك</string>
+    <string name="mix_panel_play_cd">تشغيل</string>
+    <string name="mix_panel_open_cd">فتح المزيج</string>
+    <string name="mix_panel_pause_cd">إيقاف مؤقت</string>
+    <string name="mix_panel_empty_title">مزيجك يبدأ من هنا</string>
+    <string name="mix_panel_empty_subtitle">لم يتم اختيار أي صوت</string>
+    <string name="mix_unsaved_title">مزيجك (غير محفوظ)</string>
+    <string name="mixes_empty">لا توجد مزيجات بعد. أنشئ واحدًا في قسم «مزيجك» واحفظه.</string>
+    <string name="mixes_title">المزائج</string>
+    <string name="mix_edit_cd">تعديل المزيج</string>
+    <string name="mix_options_cd">خيارات المزيج</string>
+    <string name="mix_update_named">تحديث “%1$s”</string>
+    <string name="dock_collapse_cd">إغلاق</string>
 
-    <!-- Help dialog (question mark on the Noise and Ambient tabs) and the hint above a just-tapped orb -->
-    <string name="help_cd">مساعدة</string>
-    <string name="help_title">كيف يعمل؟</string>
+    <!-- Orb tips, used by the what's-new dialog and the hint above a just-tapped orb -->
     <string name="help_tap">اضغط على صوت لتشغيله، واضغط عليه مرة أخرى لإيقافه.</string>
     <string name="help_volume">اسحب صوت الأجواء أو النغمات الثنائية أثناء تشغيله لأعلى أو لأسفل لضبط مستواه. ألوان الضوضاء تعمل دائماً بأعلى مستوى.</string>
-    <string name="help_mix">ادمج ما تشاء من أصوات الأجواء، ثم احتفظ بالنتيجة عبر زر الإشارة المرجعية.</string>
-    <string name="help_settings">هل الضوضاء حادة جداً؟ زد الدفء في الإعدادات. ستجد هناك أيضاً مدة التلاشي.</string>
     <string name="orb_drag_hint">اسحب لأعلى أو لأسفل لضبط الصوت</string>
 
     <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->

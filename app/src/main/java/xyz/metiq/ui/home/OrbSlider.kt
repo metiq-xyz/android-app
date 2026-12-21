@@ -133,17 +133,19 @@ private const val DRAG_HINT_FADE_MS = 200
 // Less than this can be a sloppy tap or an attempt to scroll, so the hint comes back.
 private const val MIN_LEARNED_DRAG = 0.05f
 
-/**
- * The noise colors as a 2x2 grid of orbs. Only one plays at a time, always at full level, so
- * they only toggle: the phone's volume does the rest.
- */
+/** The noise colors as a 2x2 grid of orbs. One plays at a time: picking another swaps it. */
 @Composable
 internal fun NoiseOrbGrid(
     levels: Map<String, Float>,
     onToggle: (String) -> Unit,
+    onLevel: (String, Float) -> Unit,
+    onLevelSettled: (String) -> Unit,
+    dragLearned: Boolean,
+    onDragLearned: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val tokens = LocalMetiqColors.current
+    val dragHint = rememberDragHint()
     OrbGrid(
         items = NOISE_COLORS,
         perRow = 2,
@@ -153,7 +155,18 @@ internal fun NoiseOrbGrid(
             label = stringResource(noise.labelRes),
             orbColor = noiseColorFor(noise.id),
             level = levels[noise.id],
-            onToggle = { onToggle(noise.id) },
+            onToggle = {
+                dragHint.onTap(noise.id, picks = noise.id !in levels)
+                onToggle(noise.id)
+            },
+            onLevel = { onLevel(noise.id, it) },
+            onLevelSettled = { onLevelSettled(noise.id) },
+            showDragHint = !dragLearned && dragHint.orbId == noise.id,
+            onDragLearned = {
+                // Saving that takes a moment, and the hint would flash back until then.
+                dragHint.clear()
+                if (!dragLearned) onDragLearned()
+            },
             boxSize = boxSize,
             modifier = cellModifier,
             orbBorder = if (noise.id == "white") tokens.subtleFill else null,
@@ -248,6 +261,58 @@ internal fun BinauralOrbGrid(
         ) { tint ->
             BandGlyph(glyph = band.glyph, color = tint)
         }
+    }
+}
+
+/**
+ * The sounds of one mix, for the mix editor: each orb drags its volume. A sound dragged or tapped
+ * off stays in the grid, so it can be tapped back on.
+ */
+@Composable
+internal fun MixOrbGrid(
+    ids: List<String>,
+    levels: Map<String, Float>,
+    onToggle: (String) -> Unit,
+    onLevel: (String, Float) -> Unit,
+    onLevelSettled: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val tokens = LocalMetiqColors.current
+    OrbGrid(items = ids, modifier = modifier) { id, boxSize, cellModifier ->
+        val noise = NOISE_COLORS.firstOrNull { it.id == id }
+        val sound = AMBIENT_SOUNDS.firstOrNull { it.id == id }
+        val band = BINAURAL_BANDS.firstOrNull { it.id == id }
+        OrbSlider(
+            label = soundName(id),
+            orbColor = when {
+                noise != null -> noiseColorFor(id)
+                band != null -> lerp(binauralAccentFor(id), tokens.accentHighlight, 0.40f)
+                else -> lerp(ambientAccentFor(id), tokens.accentHighlight, 0.40f)
+            },
+            level = levels[id],
+            onToggle = { onToggle(id) },
+            onLevel = { onLevel(id, it) },
+            onLevelSettled = { onLevelSettled(id) },
+            boxSize = boxSize,
+            modifier = cellModifier,
+            orbBorder = if (id == "white") tokens.subtleFill else null,
+            icon = if (noise == null) {
+                { tint -> MixOrbIcon(sound, band, tint) }
+            } else {
+                null
+            },
+        )
+    }
+}
+
+@Composable
+private fun MixOrbIcon(sound: AmbientSound?, band: BinauralBand?, tint: Color) {
+    val iconModifier = Modifier.size(ORB_ICON_SIZE)
+    when {
+        band != null -> BandGlyph(glyph = band.glyph, color = tint)
+        sound?.iconVector != null -> Icon(sound.iconVector, contentDescription = null, tint = tint, modifier = iconModifier)
+        sound?.iconResId != null ->
+            Icon(painterResource(sound.iconResId), contentDescription = null, tint = tint, modifier = iconModifier)
     }
 }
 
@@ -666,7 +731,7 @@ private fun TouchThroughPopup(
 }
 
 @Composable
-private fun percentLabel(level: Float): String =
+internal fun percentLabel(level: Float): String =
     stringResource(R.string.sound_level_percent, (level * 100).roundToInt())
 
 private fun contrastRatio(a: Color, b: Color): Float {

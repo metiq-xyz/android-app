@@ -112,17 +112,24 @@
     <string name="dialog_cancel">Annuler</string>
 
     <!-- Home: mix builder -->
-    <string name="sheet_binaural_single">Vous ne pouvez en choisir qu\'un.</string>
     <string name="sheet_close_cd">Fermer</string>
     <string name="mix_now_playing">Votre mix</string>
+    <string name="mix_panel_play_cd">Lire</string>
+    <string name="mix_panel_open_cd">Ouvrir le mix</string>
+    <string name="mix_panel_pause_cd">Pause</string>
+    <string name="mix_panel_empty_title">Votre mix commence ici</string>
+    <string name="mix_panel_empty_subtitle">Aucun son sélectionné</string>
+    <string name="mix_unsaved_title">Votre mix (non enregistré)</string>
+    <string name="mixes_empty">Aucun mix pour l’instant. Créez-en un dans Votre mix et enregistrez-le.</string>
+    <string name="mixes_title">Mix</string>
+    <string name="mix_edit_cd">Modifier le mix</string>
+    <string name="mix_options_cd">Options du mix</string>
+    <string name="mix_update_named">Mettre à jour « %1$s »</string>
+    <string name="dock_collapse_cd">Fermer</string>
 
-    <!-- Help dialog (question mark on the Noise and Ambient tabs) and the hint above a just-tapped orb -->
-    <string name="help_cd">Aide</string>
-    <string name="help_title">Comment ça marche</string>
+    <!-- Orb tips, used by the what's-new dialog and the hint above a just-tapped orb -->
     <string name="help_tap">Touchez un son pour le lire, touchez-le à nouveau pour l\'arrêter.</string>
     <string name="help_volume">Glissez vers le haut ou le bas un son d\'ambiance ou binaural en cours de lecture pour régler son volume. Les couleurs de bruit sont toujours au volume maximal.</string>
-    <string name="help_mix">Superposez autant de sons d\'ambiance que vous voulez, puis gardez le résultat avec le bouton marque-page.</string>
-    <string name="help_settings">Bruit trop dur ? Augmentez la chaleur dans les paramètres. La durée du fondu s\'y règle aussi.</string>
     <string name="orb_drag_hint">Glissez haut ou bas pour le volume</string>
 
     <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->

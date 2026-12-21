@@ -113,17 +113,24 @@
     <string name="dialog_cancel">取消</string>
 
     <!-- Home: mix builder -->
-    <string name="sheet_binaural_single">只能选择一个。</string>
     <string name="sheet_close_cd">关闭</string>
     <string name="mix_now_playing">你的搭配</string>
+    <string name="mix_panel_play_cd">播放</string>
+    <string name="mix_panel_open_cd">打开搭配</string>
+    <string name="mix_panel_pause_cd">暂停</string>
+    <string name="mix_panel_empty_title">你的搭配从这里开始</string>
+    <string name="mix_panel_empty_subtitle">未选择声音</string>
+    <string name="mix_unsaved_title">你的搭配（未保存）</string>
+    <string name="mixes_empty">还没有搭配。在“你的搭配”中创建并保存一个。</string>
+    <string name="mixes_title">搭配</string>
+    <string name="mix_edit_cd">编辑搭配</string>
+    <string name="mix_options_cd">搭配选项</string>
+    <string name="mix_update_named">更新“%1$s”</string>
+    <string name="dock_collapse_cd">关闭</string>
 
-    <!-- Help dialog (question mark on the Noise and Ambient tabs) and the hint above a just-tapped orb -->
-    <string name="help_cd">帮助</string>
-    <string name="help_title">使用方法</string>
+    <!-- Orb tips, used by the what's-new dialog and the hint above a just-tapped orb -->
     <string name="help_tap">点击声音即可播放，再次点击停止。</string>
     <string name="help_volume">上下拖动正在播放的环境音或双耳差频即可调节音量。噪音颜色始终以最大音量播放。</string>
-    <string name="help_mix">环境音可以随意叠加，用书签按钮保存你的搭配。</string>
-    <string name="help_settings">噪音太刺耳？在设置里调高暖度。渐变时长也在那里设置。</string>
     <string name="orb_drag_hint">上下拖动调节音量</string>
 
     <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->

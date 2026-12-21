@@ -9,7 +9,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BookmarkAdd
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SwipeVertical
 import androidx.compose.material.icons.outlined.Tab
 import androidx.compose.material.icons.outlined.TouchApp
@@ -25,16 +24,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import xyz.metiq.R
 import xyz.metiq.ui.theme.Inter
-
-/** How the sounds work, opened from the question mark on the Noise and Ambient tabs. */
-@Composable
-internal fun HelpDialog(onDismiss: () -> Unit) {
-    TipsDialog(title = stringResource(R.string.help_title), onDismiss = onDismiss) {
-        OrbTips()
-        Tip(Icons.Outlined.BookmarkAdd, stringResource(R.string.help_mix))
-        Tip(Icons.Outlined.Settings, stringResource(R.string.help_settings))
-    }
-}
 
 /** What changed in this version, shown once after an update. */
 @Composable
