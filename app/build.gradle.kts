@@ -70,6 +70,7 @@ android {
         }
         debug {
             isMinifyEnabled = false
+            applicationIdSuffix = ".prototype"
         }
     }
 

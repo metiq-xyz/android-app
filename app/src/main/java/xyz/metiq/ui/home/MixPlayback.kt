@@ -13,7 +13,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -22,20 +21,20 @@ import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
+import java.io.File
+import xyz.metiq.CustomSounds
 import xyz.metiq.DEFAULT_SETTINGS
 import xyz.metiq.R
-import xyz.metiq.audio.BINAURAL_ID
 import xyz.metiq.audio.PlaybackService
-
-private const val FALLBACK_BINAURAL_BAND = "alpha"
 
 // Noise starts in full. The ambient recordings are about 6 dB louder, so starting them at half
 // matches the two and leaves headroom for layering.
 private const val NOISE_LEVEL = 1f
+private const val SECOND_NOISE_LEVEL = 0.5f
 private const val DEFAULT_AMBIENT_LEVEL = 0.5f
 
 @Stable
-internal class MixPlayback {
+internal class MixPlayback(private val customFile: (String) -> File) {
     val levels = mutableStateMapOf<String, Float>()
 
     var binder by mutableStateOf<PlaybackService.EngineBinder?>(null)
@@ -53,20 +52,23 @@ internal class MixPlayback {
         if (id in levels) {
             if (playing) remove(id) else ensurePlaying()
         } else {
-            val level = when (id) {
-                in BINAURAL_BAND_IDS ->
-                    levels.entries.firstOrNull { it.key in BINAURAL_BAND_IDS }?.value ?: binauralDefaultVolume
-
+            val level = when {
+                id in BINAURAL_BAND_IDS -> binauralDefaultVolume
+                // A second noise at full level on top of the first would jump in loudness.
+                id in NOISE_IDS && levels.keys.any { it in NOISE_IDS } -> SECOND_NOISE_LEVEL
                 else -> defaultLevel(id)
             }
             add(id, level)
         }
     }
 
+    /** Takes a sound out of the mix, playing or paused. */
+    fun drop(id: String) = remove(id)
+
     fun setLevel(id: String, level: Float) {
         if (id !in levels) return
         levels[id] = level
-        binder?.engine?.setLayerVolume(engineId(id), level)
+        binder?.engine?.setLayerVolume(id, level)
     }
 
     fun settleLevel(id: String) {
@@ -109,28 +111,16 @@ internal class MixPlayback {
 
     private fun add(id: String, level: Float) {
         val engine = binder?.engine ?: return
-        // One noise color at a time: picking another swaps it. Ambient layers freely, and a
-        // binaural band retunes the running one below.
-        if (id in NOISE_IDS) {
-            levels.keys.filter { it != id && it in NOISE_IDS }.forEach { remove(it, stopWhenEmpty = false) }
-        }
         when (id) {
             in NOISE_IDS -> engine.startLayer(id, "audio/noise/$id.ogg", level, warmthEligible = true)
             in AMBIENT_IDS -> engine.startLayer(id, "audio/ambient/$id.ogg", level)
             in BINAURAL_BAND_IDS -> {
                 val band = BINAURAL_BANDS.first { it.id == id }
-                val current = levels.keys.firstOrNull { it in BINAURAL_BAND_IDS }
-                engine.setBinaural(BINAURAL_CARRIER_HZ, band.beatHz)
-                if (current != null) {
-                    // Retune the running synth instead of restarting it.
-                    levels.remove(current)
-                    engine.setLayerVolume(BINAURAL_ID, level)
-                } else {
-                    engine.startBinaural(level)
-                }
+                engine.startBinaural(id, band.carrierHz, band.beatHz, level)
                 onBinauralBand(id)
             }
 
+            in CUSTOM_IDS -> engine.startFileLayer(id, customFile(id), level)
             else -> return
         }
         levels[id] = level
@@ -139,7 +129,7 @@ internal class MixPlayback {
 
     private fun remove(id: String, stopWhenEmpty: Boolean = true) {
         levels.remove(id) ?: return
-        binder?.engine?.stopLayer(engineId(id))
+        binder?.engine?.stopLayer(id)
         if (stopWhenEmpty) stopIfEmpty()
     }
 
@@ -156,17 +146,11 @@ internal class MixPlayback {
         playing = true
     }
 
-    internal fun attach(bound: PlaybackService.EngineBinder, savedBand: String?) {
+    internal fun attach(bound: PlaybackService.EngineBinder) {
         binder = bound
         val engine = bound.engine
         val ids = engine.activeLayerIds()
-        ids.filter { it in NOISE_IDS || it in AMBIENT_IDS }.forEach { id ->
-            if (id !in levels) levels[id] = engine.layerVolume(id) ?: defaultLevel(id)
-        }
-        if (BINAURAL_ID in ids && levels.keys.none { it in BINAURAL_BAND_IDS }) {
-            val band = savedBand?.takeIf { it in BINAURAL_BAND_IDS } ?: FALLBACK_BINAURAL_BAND
-            levels[band] = engine.layerVolume(BINAURAL_ID) ?: binauralDefaultVolume
-        }
+        ids.filter { it !in levels }.forEach { levels[it] = engine.layerVolume(it) ?: defaultLevel(it) }
     }
 
     internal fun detach() {
@@ -197,19 +181,17 @@ internal class MixPlayback {
 
     private fun defaultLevel(id: String): Float = if (id in NOISE_IDS) NOISE_LEVEL else DEFAULT_AMBIENT_LEVEL
 
-    private fun engineId(id: String): String = if (id in BINAURAL_BAND_IDS) BINAURAL_ID else id
 }
 
 @Composable
 internal fun rememberMixPlayback(
-    savedBinauralBand: String?,
     binauralVolume: Float,
     onBinauralBand: (String) -> Unit,
     onBinauralVolume: (Float) -> Unit,
 ): MixPlayback {
     val context = LocalContext.current
-    val playback = remember { MixPlayback() }
-    val latestSavedBand by rememberUpdatedState(savedBinauralBand)
+    val appContext = context.applicationContext ?: context
+    val playback = remember { MixPlayback { CustomSounds.file(appContext, it) } }
     SideEffect {
         playback.binauralDefaultVolume = binauralVolume
         playback.onBinauralBand = onBinauralBand
@@ -255,7 +237,7 @@ internal fun rememberMixPlayback(
 
         val conn = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName?, b: IBinder?) {
-                playback.attach(b as PlaybackService.EngineBinder, latestSavedBand)
+                playback.attach(b as PlaybackService.EngineBinder)
                 connectController()
             }
 
@@ -281,12 +263,13 @@ internal fun soundNames(levels: Map<String, Float>): List<String> = soundIds(lev
 
 /** The sound ids in [levels], in catalog order: noise color, ambient sounds, binaural band. */
 internal fun soundIds(levels: Map<String, Float>): List<String> =
-    (NOISE_COLORS.map { it.id } + AMBIENT_SOUNDS.map { it.id } + BINAURAL_BANDS.map { it.id })
+    (NOISE_COLORS.map { it.id } + AMBIENT_SOUNDS.map { it.id } + BINAURAL_BANDS.map { it.id } + CUSTOM_IDS)
         .filter { it in levels }
 
 /** A sound's name as the mix shows it: "Pink noise", "Rain", "Alpha binaural". */
 @Composable
 internal fun soundName(id: String): String {
+    CustomSounds.sounds.firstOrNull { it.id == id }?.let { return it.name }
     NOISE_COLORS.firstOrNull { it.id == id }?.let { return stringResource(it.noiseTitleRes) }
     BINAURAL_BANDS.firstOrNull { it.id == id }?.let {
         return stringResource(R.string.binaural_noti_label, stringResource(it.labelRes))
@@ -302,17 +285,6 @@ internal fun soundName(id: String): String {
 internal fun mixLabel(levels: Map<String, Float>, mixTitle: String?): String? {
     if (levels.isEmpty()) return null
     if (mixTitle != null) return mixTitle
-    val noise = NOISE_COLORS.firstOrNull { it.id in levels }
-    val ambient = AMBIENT_SOUNDS.filter { it.id in levels }
-    val band = BINAURAL_BANDS.firstOrNull { it.id in levels }
-    val ambientPart = when {
-        ambient.isEmpty() -> null
-        ambient.size == 1 -> stringResource(ambient.first().labelRes)
-        else -> stringResource(R.string.mix_now_playing)
-    }
-    return listOfNotNull(
-        noise?.let { stringResource(it.noiseTitleRes) },
-        ambientPart,
-        band?.let { stringResource(R.string.binaural_noti_label, stringResource(it.labelRes)) },
-    ).joinToString(" + ").ifEmpty { null }
+    val names = soundNames(levels)
+    return if (names.size > 3) stringResource(R.string.mix_now_playing) else names.joinToString(" + ")
 }

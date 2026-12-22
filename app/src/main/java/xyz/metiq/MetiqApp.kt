@@ -16,6 +16,7 @@ class MetiqApp : Application() {
         super.onCreate()
         settings = SettingsRepository(this)
         PcmStore.preloadAll(this)
+        CustomSounds.load(this)
         CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate).launch {
             val snapshot = settings.flow.first()
             applyLanguageTag(snapshot.languageTag)
