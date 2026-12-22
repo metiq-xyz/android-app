@@ -1,5 +1,6 @@
 package xyz.metiq
 
+import androidx.activity.compose.LocalActivityResultRegistryOwner
 import android.content.res.Configuration
 import android.os.Bundle
 import android.os.LocaleList
@@ -88,6 +89,8 @@ class MainActivity : AppCompatActivity() {
                 }
                 CompositionLocalProvider(
                     LocalContext provides localizedContext,
+                    // The localized context hides the activity that file pickers report back to.
+                    LocalActivityResultRegistryOwner provides this@MainActivity,
                     LocalConfiguration provides localizedConfig,
                     LocalLayoutDirection provides
                         if (localizedConfig.layoutDirection == View.LAYOUT_DIRECTION_RTL) {

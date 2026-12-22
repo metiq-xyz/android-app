@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
+import xyz.metiq.CustomSounds
 import xyz.metiq.R
 import xyz.metiq.ui.theme.LocalMetiqColors
 import kotlin.math.abs
@@ -38,6 +39,7 @@ internal data class BinauralBand(
     @param:StringRes val feelRes: Int,
     val glyph: String,
     val beatHz: Float,
+    val carrierHz: Float,
 )
 
 internal data class MixPreset(
@@ -67,16 +69,22 @@ internal val AMBIENT_SOUNDS = listOf(
 )
 internal val AMBIENT_IDS = AMBIENT_SOUNDS.map { it.id }.toSet()
 
-internal const val BINAURAL_CARRIER_HZ = 216f
-
+// Bands can play together, so each has its own carrier: on a shared one their tones would blend
+// into a single wobble. All are multiples of 54 Hz, which keeps them in tune with each other.
 internal val BINAURAL_BANDS = listOf(
-    BinauralBand("delta", R.string.binaural_delta, R.string.binaural_delta_feel, "δ", 2f),
-    BinauralBand("theta", R.string.binaural_theta, R.string.binaural_theta_feel, "θ", 6f),
-    BinauralBand("alpha", R.string.binaural_alpha, R.string.binaural_alpha_feel, "α", 10f),
-    BinauralBand("beta", R.string.binaural_beta, R.string.binaural_beta_feel, "β", 18f),
-    BinauralBand("gamma", R.string.binaural_gamma, R.string.binaural_gamma_feel, "γ", 40f),
+    BinauralBand("delta", R.string.binaural_delta, R.string.binaural_delta_feel, "δ", 2f, 108f),
+    BinauralBand("theta", R.string.binaural_theta, R.string.binaural_theta_feel, "θ", 6f, 162f),
+    BinauralBand("alpha", R.string.binaural_alpha, R.string.binaural_alpha_feel, "α", 10f, 216f),
+    BinauralBand("beta", R.string.binaural_beta, R.string.binaural_beta_feel, "β", 18f, 324f),
+    BinauralBand("gamma", R.string.binaural_gamma, R.string.binaural_gamma_feel, "γ", 40f, 432f),
 )
 internal val BINAURAL_BAND_IDS = BINAURAL_BANDS.map { it.id }.toSet()
+
+/** The ids of the user's own sounds, as of now. */
+internal val CUSTOM_IDS: List<String>
+    get() = CustomSounds.sounds.map { it.id }
+
+internal val CUSTOM_ACCENT = Color(0xFFF7BDD3)
 
 internal val PREMADE_MIXES = listOf(
     MixPreset("cabin", R.string.mix_cabin, mapOf("fire" to 0.8f, "rain" to 0.45f)),
@@ -128,25 +136,18 @@ internal fun soundAccentFor(id: String): Color {
     val tokens = LocalMetiqColors.current
     return when {
         id == "white" -> tokens.textPrimary
+        id.startsWith(CustomSounds.ID_PREFIX) -> CUSTOM_ACCENT
         id in NOISE_IDS -> noiseColorFor(id)
         id in BINAURAL_BAND_IDS -> lerp(binauralAccentFor(id), tokens.accentHighlight, 0.40f)
         else -> lerp(ambientAccentFor(id), tokens.accentHighlight, 0.40f)
     }
 }
 
-/**
- * Keeps the sounds a mix can hold: known ids at a level above zero, with at most one noise color
- * and one binaural band (v1.0 mixes could layer several noise colors).
- */
+/** Keeps the sounds a mix can hold: known ids at a level above zero. */
 internal fun normalizeMix(layers: Map<String, Float>): Map<String, Float> {
-    val firstNoise = layers.keys.firstOrNull { it in NOISE_IDS }
-    val firstBand = layers.keys.firstOrNull { it in BINAURAL_BAND_IDS }
+    val custom = CUSTOM_IDS
     return layers.filter { (id, level) ->
-        level > 0f && when (id) {
-            in NOISE_IDS -> id == firstNoise
-            in BINAURAL_BAND_IDS -> id == firstBand
-            else -> id in AMBIENT_IDS
-        }
+        level > 0f && (id in NOISE_IDS || id in AMBIENT_IDS || id in BINAURAL_BAND_IDS || id in custom)
     }
 }
 

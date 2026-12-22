@@ -8,6 +8,7 @@ import android.os.Process
 import android.util.Log
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -16,6 +17,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.PI
 import kotlin.math.cos
@@ -31,10 +33,7 @@ private const val BUFFER_BLOCKS = 16
 private const val WARMTH_GLIDE = 0.2f
 private const val SYNTH_SAMPLE_RATE = 48000
 private const val SYNTH_BLOCK_FRAMES = 1024
-private const val SYNTH_GLIDE = 0.08
 private const val SYNTH_AMPLITUDE = 0.5
-
-const val BINAURAL_ID = "binaural"
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AudioEngine(private val context: Context) {
@@ -58,12 +57,6 @@ class AudioEngine(private val context: Context) {
 
     @Volatile
     private var warmth: Float = 0f
-
-    @Volatile
-    private var carrierHz: Float = 216f
-
-    @Volatile
-    private var beatHz: Float = 10f
 
     @Volatile
     private var fadeMillis: Long = 0L
@@ -118,6 +111,81 @@ class AudioEngine(private val context: Context) {
         job.invokeOnCompletion { startJobs.remove(id, job) }
         startJobs[id] = job
     }
+
+    /** Loops the audio file at [file], decoding it as it plays. */
+    fun startFileLayer(id: String, file: File, volume: Float = 1f) {
+        if (layers.containsKey(id) || startJobs.containsKey(id)) return
+        val job = feederScope.launch {
+            var loop: FileLoop? = null
+            var track: AudioTrack? = null
+            var handedOver = false
+            try {
+                loop = FileLoop(file)
+                // The first samples settle the format, which can differ from what the file claims.
+                var first: ShortArray? = null
+                while (isActive && first == null) first = loop.next()
+                if (first == null) return@launch
+                val minBuf = AudioTrack.getMinBufferSize(
+                    loop.sampleRate, loop.channelMask, AudioFormat.ENCODING_PCM_16BIT,
+                )
+                val desired = NOISE_BLOCK_FRAMES * loop.channelCount * 2 * BUFFER_BLOCKS
+                track = buildTrack(loop.sampleRate, loop.channelMask, maxOf(minBuf, desired), stream = true)
+                track.setVolume(0f)
+                if (!isActive) return@launch
+                val layer = Layer(track, volume, warmthEligible = false, feeder = launchFileFeeder(track, loop, first))
+                handedOver = true
+                layer.fadeFactor = 0f
+                layers[id] = layer
+                rampIn(layer)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                Log.w(TAG, "Could not play file layer $id", e)
+            } finally {
+                if (!handedOver) {
+                    loop?.close()
+                    track?.release()
+                }
+            }
+        }
+        job.invokeOnCompletion { startJobs.remove(id, job) }
+        startJobs[id] = job
+    }
+
+    // ATOMIC, so the finally block that frees the decoder runs even when cancelled straight away.
+    private fun launchFileFeeder(track: AudioTrack, loop: FileLoop, first: ShortArray): Job =
+        feederScope.launch(start = CoroutineStart.ATOMIC) {
+            val previousPriority = Process.getThreadPriority(Process.myTid())
+            Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
+            var started = false
+            var samples: ShortArray? = first
+            try {
+                while (isActive) {
+                    val chunk = samples ?: loop.next()
+                    samples = null
+                    if (chunk == null) continue
+                    var off = 0
+                    while (off < chunk.size && isActive) {
+                        val n = track.write(chunk, off, chunk.size - off, AudioTrack.WRITE_BLOCKING)
+                        if (n < 0) return@launch
+                        off += n
+                        if (!started && off > 0) {
+                            track.play()
+                            started = true
+                        }
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                Log.w(TAG, "File layer stopped", e)
+            } finally {
+                Process.setThreadPriority(previousPriority)
+                loop.close()
+                runCatching { track.stop() }
+                runCatching { track.release() }
+            }
+        }
 
     private fun rampIn(l: Layer): Job {
         l.fadeJob?.cancel()
@@ -263,13 +331,8 @@ class AudioEngine(private val context: Context) {
         timerFadeMillis = ms.coerceIn(0L, MAX_FADE_MILLIS)
     }
 
-    fun setBinaural(carrierHz: Float, beatHz: Float) {
-        this.carrierHz = carrierHz.coerceIn(20f, 1500f)
-        this.beatHz = beatHz.coerceIn(0f, 50f)
-    }
-
-    fun startBinaural(volume: Float = 1f) {
-        val id = BINAURAL_ID
+    /** Plays one binaural band. Each has its own synth, so several can play together. */
+    fun startBinaural(id: String, carrierHz: Float, beatHz: Float, volume: Float = 1f) {
         if (layers.containsKey(id) || startJobs.containsKey(id)) return
         val job = feederScope.launch {
             val track = try {
@@ -284,7 +347,7 @@ class AudioEngine(private val context: Context) {
                 runCatching { track.release() }
                 return@launch
             }
-            val feeder = launchSynthFeeder(track)
+            val feeder = launchSynthFeeder(track, carrierHz, beatHz)
             val layer = Layer(track, volume, warmthEligible = false, feeder = feeder)
             layer.fadeFactor = 0f
             layers[id] = layer
@@ -306,7 +369,7 @@ class AudioEngine(private val context: Context) {
         return t
     }
 
-    private fun launchSynthFeeder(track: AudioTrack): Job =
+    private fun launchSynthFeeder(track: AudioTrack, carrierHz: Float, beatHz: Float): Job =
         feederScope.launch {
             val sr = SYNTH_SAMPLE_RATE
             val block = SYNTH_BLOCK_FRAMES
@@ -316,17 +379,13 @@ class AudioEngine(private val context: Context) {
             val twoPi = 2.0 * PI
             var phaseL = 0.0
             var phaseR = 0.0
-            var curCarrier = carrierHz.toDouble()
-            var curBeat = beatHz.toDouble()
+            val incL = twoPi * carrierHz / sr
+            val incR = twoPi * (carrierHz + beatHz) / sr
             var started = false
             val previousPriority = Process.getThreadPriority(Process.myTid())
             Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
             try {
                 while (isActive) {
-                    curCarrier += (carrierHz - curCarrier) * SYNTH_GLIDE
-                    curBeat += (beatHz - curBeat) * SYNTH_GLIDE
-                    val incL = twoPi * curCarrier / sr
-                    val incR = twoPi * (curCarrier + curBeat) / sr
                     for (f in 0 until block) {
                         buf[f * 2] = (sin(phaseL) * amp).toInt().toShort()
                         buf[f * 2 + 1] = (sin(phaseR) * amp).toInt().toShort()
