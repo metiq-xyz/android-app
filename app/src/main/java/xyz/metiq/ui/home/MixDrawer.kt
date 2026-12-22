@@ -292,7 +292,8 @@ private fun DrawerTab(
     onClick: () -> Unit,
 ) {
     val tokens = LocalMetiqColors.current
-    val color = if (selected) tokens.textPrimary else tokens.textSecondary
+    // Also bright when it has sounds on; the open tab stands out by its background and bold label.
+    val color = if (selected || count > 0) tokens.textPrimary else tokens.textSecondary
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(14.dp))
