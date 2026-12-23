@@ -4,7 +4,6 @@
     <string name="category_noise">Rumore</string>
     <string name="category_ambient">Ambiente</string>
 
-    <string name="ambient_off">Spento</string>
     <string name="ambient_seawaves">Onde del mare</string>
     <string name="ambient_rain">Pioggia</string>
     <string name="ambient_fire">Crepitio del fuoco</string>
@@ -17,7 +16,6 @@
 
     <string name="category_binaural">Binaurali</string>
     <string name="binaural_noti_label">%1$s binaurale</string>
-    <string name="binaural_headphone_notice">Usa le cuffie: ogni orecchio riceve un tono diverso perché l\'effetto funzioni.</string>
     <string name="binaural_delta_feel">Sonno profondo</string>
     <string name="binaural_theta_feel">Meditazione</string>
     <string name="binaural_alpha_feel">Relax</string>
@@ -112,7 +110,6 @@
     <string name="dialog_cancel">Annulla</string>
 
     <!-- Home: mix builder -->
-    <string name="sheet_close_cd">Chiudi</string>
     <string name="mix_now_playing">Il tuo mix</string>
     <string name="mix_panel_play_cd">Riproduci</string>
     <string name="mix_panel_open_cd">Apri mix</string>
@@ -120,21 +117,58 @@
     <string name="mix_panel_empty_title">Il tuo mix inizia qui</string>
     <string name="mix_panel_empty_subtitle">Nessun suono selezionato</string>
     <string name="mix_unsaved_title">Il tuo mix (non salvato)</string>
-    <string name="mixes_empty">Ancora nessun mix. Creane uno in Il tuo mix e salvalo.</string>
     <string name="mixes_title">Mix</string>
-    <string name="mix_edit_cd">Modifica mix</string>
-    <string name="mix_options_cd">Opzioni mix</string>
-    <string name="mix_update_named">Aggiorna “%1$s”</string>
-    <string name="dock_collapse_cd">Chiudi</string>
+    <string name="mix_update">Aggiorna</string>
+    <string name="mix_update_title">Aggiornare il mix?</string>
+    <string name="mix_update_message">“%1$s” verrà sovrascritto con i suoni e i volumi attuali.</string>
 
     <!-- Orb tips, used by the what's-new dialog and the hint above a just-tapped orb -->
-    <string name="help_tap">Tocca un suono per riprodurlo, toccalo di nuovo per fermarlo.</string>
-    <string name="help_volume">Trascina in su o in giù un suono ambientale o binaurale in riproduzione per regolarne il volume. I colori di rumore suonano sempre al massimo.</string>
-    <string name="orb_drag_hint">Trascina su o giù per il volume</string>
 
     <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->
     <string name="whats_new_title">Novità</string>
-    <string name="whats_new_tabs">Rumore, ambiente e impostazioni sono di nuovo schede. I binaurali e il timer ora sono pulsanti nell\'angolo in basso a destra.</string>
-    <string name="whats_new_mixes">Ora i mix contengono solo suoni ambientali. Rumore e binaurali sono stati tolti da quelli che avevi salvato.</string>
-    <string name="whats_new_train">C\'è un nuovo suono ambientale: il treno.</string>
+    <string name="home_title">Crea il tuo mix</string>
+    <string name="home_subtitle">Combina suoni diversi tra loro</string>
+    <string name="sound_off">Spento</string>
+    <string name="sound_add">Aggiungi</string>
+    <string name="category_custom">Personali</string>
+    <string name="section_in_mix">Nel mix</string>
+    <string name="section_hint">Aggiungine quanti ne vuoi</string>
+    <string name="section_hint_binaural">Aggiungine quanti ne vuoi · servono le cuffie</string>
+    <string name="section_hint_custom">I tuoi file audio, in loop. Restano su questo dispositivo.</string>
+    <string name="mix_clear_all">Svuota</string>
+    <string name="mix_undo">Annulla</string>
+    <string name="mix_empty_hint">Il tuo mix è vuoto. Scegli una categoria qui sopra per aggiungere suoni.</string>
+    <string name="mix_saved">Salvato</string>
+    <string name="mix_save_as_new">Salva come nuovo</string>
+    <string name="mix_delete_named_cd">Elimina %1$s</string>
+    <string name="custom_add_files">Aggiungi file audio</string>
+    <string name="custom_adding">Aggiunta in corso…</string>
+    <string name="custom_default_name">Il mio suono</string>
+    <string name="custom_remove_title">Rimuovere “%1$s”?</string>
+    <string name="custom_remove_message">Verrà tolto anche dai mix salvati. Il file originale non viene toccato.</string>
+    <string name="custom_remove_confirm">Rimuovi</string>
+    <plurals name="sounds_on">
+        <item quantity="one">%1$d attivo</item>
+        <item quantity="many">%1$d attivi</item>
+        <item quantity="other">%1$d attivi</item>
+    </plurals>
+    <plurals name="mix_sound_count">
+        <item quantity="one">%1$d suono</item>
+        <item quantity="many">%1$d suoni</item>
+        <item quantity="other">%1$d suoni</item>
+    </plurals>
+    <plurals name="custom_add_failed">
+        <item quantity="one">%1$d file non aggiunto perché non può essere riprodotto</item>
+        <item quantity="many">%1$d file non aggiunti perché non possono essere riprodotti</item>
+        <item quantity="other">%1$d file non aggiunti perché non possono essere riprodotti</item>
+    </plurals>
+    <string name="startup_home">Home</string>
+    <string name="whats_new_home">La schermata principale con i cerchi è tornata, più curata di prima: rumore, ambiente, binaurali e ora anche i tuoi suoni. Tocca un cerchio per vedere i suoi suoni.</string>
+    <string name="whats_new_mix">Tutto può nuovamente essere riprodotto insieme. Aggiungi quanti suoni vuoi e regola il volume di ognuno.</string>
+    <string name="whats_new_custom">Puoi aggiungere i tuoi file audio. Vanno in loop come gli altri suoni e restano su questo dispositivo.</string>
+    <string name="whats_new_saved">I tuoi mix sono nella schermata principale. Toccane uno per riprodurlo, toccalo di nuovo per fermarlo.</string>
+    <string name="custom_name_title">Dai un nome al suono</string>
+    <string name="custom_rename">Rinomina</string>
+    <string name="custom_rename_title">Rinomina suono</string>
+    <string name="custom_options_cd">Opzioni per %1$s</string>
 </resources>

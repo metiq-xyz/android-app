@@ -4,7 +4,6 @@
     <string name="category_noise">噪音</string>
     <string name="category_ambient">环境音</string>
 
-    <string name="ambient_off">关</string>
     <string name="ambient_seawaves">海浪</string>
     <string name="ambient_rain">雨</string>
     <string name="ambient_fire">火焰</string>
@@ -18,7 +17,6 @@
     <!-- Button label: -->
     <string name="category_binaural">双耳差频</string>
     <string name="binaural_noti_label">%1$s双耳差频</string>
-    <string name="binaural_headphone_notice">请佩戴耳机：要产生双耳差频效果，每只耳朵需要听到不同的音调。</string>
     <string name="binaural_delta_feel">深睡</string>
     <string name="binaural_theta_feel">冥想</string>
     <string name="binaural_alpha_feel">放松</string>
@@ -113,7 +111,6 @@
     <string name="dialog_cancel">取消</string>
 
     <!-- Home: mix builder -->
-    <string name="sheet_close_cd">关闭</string>
     <string name="mix_now_playing">你的搭配</string>
     <string name="mix_panel_play_cd">播放</string>
     <string name="mix_panel_open_cd">打开搭配</string>
@@ -121,21 +118,52 @@
     <string name="mix_panel_empty_title">你的搭配从这里开始</string>
     <string name="mix_panel_empty_subtitle">未选择声音</string>
     <string name="mix_unsaved_title">你的搭配（未保存）</string>
-    <string name="mixes_empty">还没有搭配。在“你的搭配”中创建并保存一个。</string>
     <string name="mixes_title">搭配</string>
-    <string name="mix_edit_cd">编辑搭配</string>
-    <string name="mix_options_cd">搭配选项</string>
-    <string name="mix_update_named">更新“%1$s”</string>
-    <string name="dock_collapse_cd">关闭</string>
+    <string name="mix_update">更新</string>
+    <string name="mix_update_title">更新此搭配？</string>
+    <string name="mix_update_message">“%1$s” 将被当前的声音和音量覆盖。</string>
 
     <!-- Orb tips, used by the what's-new dialog and the hint above a just-tapped orb -->
-    <string name="help_tap">点击声音即可播放，再次点击停止。</string>
-    <string name="help_volume">上下拖动正在播放的环境音或双耳差频即可调节音量。噪音颜色始终以最大音量播放。</string>
-    <string name="orb_drag_hint">上下拖动调节音量</string>
 
     <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->
     <string name="whats_new_title">新功能</string>
-    <string name="whats_new_tabs">噪音、环境音和设置重新变回标签页。双耳差频和计时现在是右下角的按钮。</string>
-    <string name="whats_new_mixes">搭配现在只包含环境音。你之前保存的搭配中，噪音和双耳差频已被移除。</string>
-    <string name="whats_new_train">新增环境音：火车。</string>
+    <string name="home_title">创建你的搭配</string>
+    <string name="home_subtitle">将不同的声音叠加在一起</string>
+    <string name="sound_off">关闭</string>
+    <string name="sound_add">添加</string>
+    <string name="category_custom">自定义</string>
+    <string name="section_in_mix">搭配中</string>
+    <string name="section_hint">想加多少就加多少</string>
+    <string name="section_hint_binaural">想加多少就加多少 · 需要佩戴耳机</string>
+    <string name="section_hint_custom">你自己的音频文件，循环播放，仅保存在此设备上。</string>
+    <string name="mix_clear_all">全部清除</string>
+    <string name="mix_undo">撤销</string>
+    <string name="mix_empty_hint">你的搭配是空的。在上方选择一个类别来添加声音。</string>
+    <string name="mix_saved">已保存</string>
+    <string name="mix_save_as_new">另存为新搭配</string>
+    <string name="mix_delete_named_cd">删除%1$s</string>
+    <string name="custom_add_files">添加音频文件</string>
+    <string name="custom_adding">正在添加…</string>
+    <string name="custom_default_name">我的声音</string>
+    <string name="custom_remove_title">移除“%1$s”？</string>
+    <string name="custom_remove_message">它也会从你保存的搭配中移除。原始文件不受影响。</string>
+    <string name="custom_remove_confirm">移除</string>
+    <plurals name="sounds_on">
+        <item quantity="other">%1$d 个开启</item>
+    </plurals>
+    <plurals name="mix_sound_count">
+        <item quantity="other">%1$d 个声音</item>
+    </plurals>
+    <plurals name="custom_add_failed">
+        <item quantity="other">%1$d 个文件无法播放，未添加</item>
+    </plurals>
+    <string name="startup_home">主页</string>
+    <string name="whats_new_home">圆圈主页回来了，而且比以前更精致：噪音、环境音、双耳差频，现在还有你自己的声音。点击圆圈即可查看其中的声音。</string>
+    <string name="whats_new_mix">现在所有声音都可以同时播放。想加多少就加多少，并单独调节每个声音的音量。</string>
+    <string name="whats_new_custom">你可以添加自己的音频文件。它们会像其他声音一样循环播放，并且仅保存在此设备上。</string>
+    <string name="whats_new_saved">你的搭配就在主页上。点击即可播放，再次点击停止。</string>
+    <string name="custom_name_title">为声音命名</string>
+    <string name="custom_rename">重命名</string>
+    <string name="custom_rename_title">重命名声音</string>
+    <string name="custom_options_cd">%1$s的选项</string>
 </resources>

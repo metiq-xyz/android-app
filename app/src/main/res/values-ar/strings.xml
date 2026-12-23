@@ -6,7 +6,6 @@
     <string name="category_ambient">الأجواء</string>
 
     <!-- Ambient mixer -->
-    <string name="ambient_off">متوقف</string>
     <string name="ambient_seawaves">أمواج البحر</string>
     <string name="ambient_rain">المطر</string>
     <string name="ambient_fire">فرقعة النار</string>
@@ -22,7 +21,6 @@
     <string name="category_binaural">النغمات الثنائية</string>
     <!-- Notification suffix when a binaural beat plays; %1$s is the band's Greek letter -->
     <string name="binaural_noti_label">%1$s نغمة ثنائية</string>
-    <string name="binaural_headphone_notice">استخدم سماعات الرأس: تحتاج كل أُذن إلى نغمة خاصة بها لكي يعمل التأثير.</string>
     <string name="binaural_delta_feel">النوم العميق</string>
     <string name="binaural_theta_feel">التأمل</string>
     <string name="binaural_alpha_feel">الاسترخاء</string>
@@ -130,7 +128,6 @@
     <string name="licenses_intro">يعتمد تطبيق Metiq على أعمال الآخرين. وترد تراخيصهم فيما يلي.</string>
 
     <!-- Home: mix builder -->
-    <string name="sheet_close_cd">إغلاق</string>
     <string name="mix_now_playing">مزيجك</string>
     <string name="mix_panel_play_cd">تشغيل</string>
     <string name="mix_panel_open_cd">فتح المزيج</string>
@@ -138,21 +135,67 @@
     <string name="mix_panel_empty_title">مزيجك يبدأ من هنا</string>
     <string name="mix_panel_empty_subtitle">لم يتم اختيار أي صوت</string>
     <string name="mix_unsaved_title">مزيجك (غير محفوظ)</string>
-    <string name="mixes_empty">لا توجد مزيجات بعد. أنشئ واحدًا في قسم «مزيجك» واحفظه.</string>
     <string name="mixes_title">المزائج</string>
-    <string name="mix_edit_cd">تعديل المزيج</string>
-    <string name="mix_options_cd">خيارات المزيج</string>
-    <string name="mix_update_named">تحديث “%1$s”</string>
-    <string name="dock_collapse_cd">إغلاق</string>
+    <string name="mix_update">تحديث</string>
+    <string name="mix_update_title">تحديث المزيج؟</string>
+    <string name="mix_update_message">سيتم استبدال “%1$s” بالأصوات ومستويات الصوت الحالية.</string>
 
     <!-- Orb tips, used by the what's-new dialog and the hint above a just-tapped orb -->
-    <string name="help_tap">اضغط على صوت لتشغيله، واضغط عليه مرة أخرى لإيقافه.</string>
-    <string name="help_volume">اسحب صوت الأجواء أو النغمات الثنائية أثناء تشغيله لأعلى أو لأسفل لضبط مستواه. ألوان الضوضاء تعمل دائماً بأعلى مستوى.</string>
-    <string name="orb_drag_hint">اسحب لأعلى أو لأسفل لضبط الصوت</string>
 
     <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->
     <string name="whats_new_title">ما الجديد</string>
-    <string name="whats_new_tabs">عادت الضوضاء والأجواء والإعدادات إلى علامات تبويب. النغمات الثنائية والمؤقت أصبحا زرين في الزاوية السفلية اليسرى.</string>
-    <string name="whats_new_mixes">المزيج يحتوي الآن على أصوات الأجواء فقط. أُزيلت الضوضاء والنغمات الثنائية مما حفظته سابقاً.</string>
-    <string name="whats_new_train">هناك صوت أجواء جديد: القطار.</string>
+    <string name="home_title">أنشئ مزيجك</string>
+    <string name="home_subtitle">ادمج أصواتًا مختلفة معًا</string>
+    <string name="sound_off">متوقف</string>
+    <string name="sound_add">إضافة</string>
+    <string name="category_custom">مخصص</string>
+    <string name="section_in_mix">في المزيج</string>
+    <string name="section_hint">أضف ما تشاء من الأصوات</string>
+    <string name="section_hint_binaural">أضف ما تشاء من الأصوات · يتطلب سماعات رأس</string>
+    <string name="section_hint_custom">ملفاتك الصوتية الخاصة، بتشغيل متكرر. تبقى على هذا الجهاز.</string>
+    <string name="mix_clear_all">مسح الكل</string>
+    <string name="mix_undo">تراجع</string>
+    <string name="mix_empty_hint">مزيجك فارغ. اختر فئة من الأعلى لإضافة أصوات.</string>
+    <string name="mix_saved">محفوظ</string>
+    <string name="mix_save_as_new">حفظ كمزيج جديد</string>
+    <string name="mix_delete_named_cd">حذف %1$s</string>
+    <string name="custom_add_files">إضافة ملفات صوتية</string>
+    <string name="custom_adding">جارٍ الإضافة…</string>
+    <string name="custom_default_name">صوتي</string>
+    <string name="custom_remove_title">إزالة “%1$s”؟</string>
+    <string name="custom_remove_message">سيُزال أيضًا من مزائجك المحفوظة. لن يتأثر الملف الأصلي.</string>
+    <string name="custom_remove_confirm">إزالة</string>
+    <plurals name="sounds_on">
+        <item quantity="zero">%1$d مفعّل</item>
+        <item quantity="one">%1$d مفعّل</item>
+        <item quantity="two">%1$d مفعّل</item>
+        <item quantity="few">%1$d مفعّل</item>
+        <item quantity="many">%1$d مفعّل</item>
+        <item quantity="other">%1$d مفعّل</item>
+    </plurals>
+    <plurals name="mix_sound_count">
+        <item quantity="zero">%1$d صوت</item>
+        <item quantity="one">صوت واحد</item>
+        <item quantity="two">صوتان</item>
+        <item quantity="few">%1$d أصوات</item>
+        <item quantity="many">%1$d صوتًا</item>
+        <item quantity="other">%1$d صوت</item>
+    </plurals>
+    <plurals name="custom_add_failed">
+        <item quantity="zero">تعذّر تشغيل %1$d ملف، فلم تتم إضافته</item>
+        <item quantity="one">تعذّر تشغيل ملف واحد، فلم تتم إضافته</item>
+        <item quantity="two">تعذّر تشغيل ملفين، فلم تتم إضافتهما</item>
+        <item quantity="few">تعذّر تشغيل %1$d ملفات، فلم تتم إضافتها</item>
+        <item quantity="many">تعذّر تشغيل %1$d ملفًا، فلم تتم إضافتها</item>
+        <item quantity="other">تعذّر تشغيل %1$d ملف، فلم تتم إضافتها</item>
+    </plurals>
+    <string name="startup_home">الرئيسية</string>
+    <string name="whats_new_home">عادت الشاشة الرئيسية ذات الدوائر، بتصميم أكثر إتقانًا من قبل: الضوضاء والأجواء والنغمات الثنائية، والآن أصواتك الخاصة أيضًا. اضغط على دائرة لعرض أصواتها.</string>
+    <string name="whats_new_mix">يمكن الآن تشغيل كل شيء معًا. أضف ما تشاء من الأصوات واضبط مستوى كل منها.</string>
+    <string name="whats_new_custom">يمكنك إضافة ملفاتك الصوتية الخاصة. تتكرر مثل باقي الأصوات وتبقى على هذا الجهاز.</string>
+    <string name="whats_new_saved">مزائجك موجودة في الشاشة الرئيسية. اضغط على مزيج لتشغيله، واضغط عليه مرة أخرى لإيقافه.</string>
+    <string name="custom_name_title">سمِّ صوتك</string>
+    <string name="custom_rename">إعادة تسمية</string>
+    <string name="custom_rename_title">إعادة تسمية الصوت</string>
+    <string name="custom_options_cd">خيارات %1$s</string>
 </resources>

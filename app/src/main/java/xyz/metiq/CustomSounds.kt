@@ -5,11 +5,11 @@ import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.compose.runtime.mutableStateListOf
 import androidx.core.content.edit
+import java.io.File
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import xyz.metiq.audio.FileLoop
-import java.io.File
-import java.util.UUID
 
 data class CustomSound(val id: String, val name: String)
 
@@ -19,7 +19,7 @@ data class CustomSound(val id: String, val name: String)
  */
 object CustomSounds {
     const val ID_PREFIX = "custom_"
-    private const val MAX_NAME_LENGTH = 40
+    const val MAX_NAME_LENGTH = 40
 
     val sounds = mutableStateListOf<CustomSound>()
 
@@ -61,6 +61,13 @@ object CustomSounds {
         return sound
     }
 
+    fun rename(context: Context, id: String, name: String) {
+        val index = sounds.indexOfFirst { it.id == id }
+        if (index < 0) return
+        sounds[index] = sounds[index].copy(name = name)
+        persist(context)
+    }
+
     fun remove(context: Context, id: String) {
         sounds.removeAll { it.id == id }
         persist(context)
@@ -71,6 +78,6 @@ object CustomSounds {
         val name = context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
             ?.use { if (it.moveToFirst()) it.getString(0) else null }
         return name?.substringBeforeLast('.')?.replace('_', ' ')?.trim()?.take(MAX_NAME_LENGTH)
-            ?.ifEmpty { null } ?: "My sound"
+            ?.ifEmpty { null } ?: context.getString(R.string.custom_default_name)
     }
 }

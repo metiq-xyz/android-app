@@ -84,8 +84,6 @@ internal val BINAURAL_BAND_IDS = BINAURAL_BANDS.map { it.id }.toSet()
 internal val CUSTOM_IDS: List<String>
     get() = CustomSounds.sounds.map { it.id }
 
-internal val CUSTOM_ACCENT = Color(0xFFF7BDD3)
-
 internal val PREMADE_MIXES = listOf(
     MixPreset("cabin", R.string.mix_cabin, mapOf("fire" to 0.8f, "rain" to 0.45f)),
     MixPreset("beach", R.string.mix_beach, mapOf("seawaves" to 0.7f, "birds" to 0.5f)),
@@ -130,13 +128,13 @@ internal fun binauralAccentFor(id: String): Color {
     }
 }
 
-/** The color a playing sound shows in particles and the dock, matching its orb. */
+/** The color a playing sound shows in the particles and on its slider, matching its icon. */
 @Composable
 internal fun soundAccentFor(id: String): Color {
     val tokens = LocalMetiqColors.current
     return when {
         id == "white" -> tokens.textPrimary
-        id.startsWith(CustomSounds.ID_PREFIX) -> CUSTOM_ACCENT
+        id.startsWith(CustomSounds.ID_PREFIX) -> tokens.typeCustom
         id in NOISE_IDS -> noiseColorFor(id)
         id in BINAURAL_BAND_IDS -> lerp(binauralAccentFor(id), tokens.accentHighlight, 0.40f)
         else -> lerp(ambientAccentFor(id), tokens.accentHighlight, 0.40f)

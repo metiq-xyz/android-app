@@ -4,7 +4,6 @@
     <string name="category_noise">Bruit</string>
     <string name="category_ambient">Ambiance</string>
 
-    <string name="ambient_off">Inactif</string>
     <string name="ambient_seawaves">Vagues de la mer</string>
     <string name="ambient_rain">Pluie</string>
     <string name="ambient_fire">Crépitement du feu</string>
@@ -17,7 +16,6 @@
 
     <string name="category_binaural">Binauraux</string>
     <string name="binaural_noti_label">%1$s binaural</string>
-    <string name="binaural_headphone_notice">Utilise un casque: chaque oreille reçoit un ton différent pour que l\'effet fonctionne.</string>
     <string name="binaural_delta_feel">Sommeil profond</string>
     <string name="binaural_theta_feel">Méditation</string>
     <string name="binaural_alpha_feel">Relaxation</string>
@@ -112,7 +110,6 @@
     <string name="dialog_cancel">Annuler</string>
 
     <!-- Home: mix builder -->
-    <string name="sheet_close_cd">Fermer</string>
     <string name="mix_now_playing">Votre mix</string>
     <string name="mix_panel_play_cd">Lire</string>
     <string name="mix_panel_open_cd">Ouvrir le mix</string>
@@ -120,21 +117,58 @@
     <string name="mix_panel_empty_title">Votre mix commence ici</string>
     <string name="mix_panel_empty_subtitle">Aucun son sélectionné</string>
     <string name="mix_unsaved_title">Votre mix (non enregistré)</string>
-    <string name="mixes_empty">Aucun mix pour l’instant. Créez-en un dans Votre mix et enregistrez-le.</string>
     <string name="mixes_title">Mix</string>
-    <string name="mix_edit_cd">Modifier le mix</string>
-    <string name="mix_options_cd">Options du mix</string>
-    <string name="mix_update_named">Mettre à jour « %1$s »</string>
-    <string name="dock_collapse_cd">Fermer</string>
+    <string name="mix_update">Mettre à jour</string>
+    <string name="mix_update_title">Mettre à jour le mix ?</string>
+    <string name="mix_update_message">« %1$s » sera remplacé par les sons et volumes actuels.</string>
 
     <!-- Orb tips, used by the what's-new dialog and the hint above a just-tapped orb -->
-    <string name="help_tap">Touchez un son pour le lire, touchez-le à nouveau pour l\'arrêter.</string>
-    <string name="help_volume">Glissez vers le haut ou le bas un son d\'ambiance ou binaural en cours de lecture pour régler son volume. Les couleurs de bruit sont toujours au volume maximal.</string>
-    <string name="orb_drag_hint">Glissez haut ou bas pour le volume</string>
 
     <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->
     <string name="whats_new_title">Nouveautés</string>
-    <string name="whats_new_tabs">Bruit, ambiance et paramètres sont de nouveau des onglets. Les sons binauraux et le minuteur sont maintenant des boutons en bas à droite.</string>
-    <string name="whats_new_mixes">Les mix ne contiennent plus que des sons d\'ambiance. Le bruit et les sons binauraux ont été retirés de ceux que vous aviez enregistrés.</string>
-    <string name="whats_new_train">Il y a un nouveau son d\'ambiance : le train.</string>
+    <string name="home_title">Créez votre mix</string>
+    <string name="home_subtitle">Superposez différents sons</string>
+    <string name="sound_off">Arrêt</string>
+    <string name="sound_add">Ajouter</string>
+    <string name="category_custom">Perso</string>
+    <string name="section_in_mix">Mix actuel</string>
+    <string name="section_hint">Ajoutez-en autant que vous voulez</string>
+    <string name="section_hint_binaural">Ajoutez-en autant que vous voulez · casque nécessaire</string>
+    <string name="section_hint_custom">Vos propres fichiers audio, en boucle. Ils restent sur cet appareil.</string>
+    <string name="mix_clear_all">Tout effacer</string>
+    <string name="mix_undo">Rétablir</string>
+    <string name="mix_empty_hint">Votre mix est vide. Choisissez une catégorie ci-dessus pour ajouter des sons.</string>
+    <string name="mix_saved">Enregistré</string>
+    <string name="mix_save_as_new">Enregistrer sous</string>
+    <string name="mix_delete_named_cd">Supprimer %1$s</string>
+    <string name="custom_add_files">Ajouter des fichiers audio</string>
+    <string name="custom_adding">Ajout en cours…</string>
+    <string name="custom_default_name">Mon son</string>
+    <string name="custom_remove_title">Retirer « %1$s » ?</string>
+    <string name="custom_remove_message">Il sera aussi retiré de vos mix enregistrés. Le fichier d\'origine n\'est pas modifié.</string>
+    <string name="custom_remove_confirm">Retirer</string>
+    <plurals name="sounds_on">
+        <item quantity="one">%1$d actif</item>
+        <item quantity="many">%1$d actifs</item>
+        <item quantity="other">%1$d actifs</item>
+    </plurals>
+    <plurals name="mix_sound_count">
+        <item quantity="one">%1$d son</item>
+        <item quantity="many">%1$d sons</item>
+        <item quantity="other">%1$d sons</item>
+    </plurals>
+    <plurals name="custom_add_failed">
+        <item quantity="one">%1$d fichier illisible n\'a pas été ajouté</item>
+        <item quantity="many">%1$d fichiers illisibles n\'ont pas été ajoutés</item>
+        <item quantity="other">%1$d fichiers illisibles n\'ont pas été ajoutés</item>
+    </plurals>
+    <string name="startup_home">Accueil</string>
+    <string name="whats_new_home">L\'écran d\'accueil avec les cercles est de retour, plus soigné qu\'avant : bruit, ambiance, binauraux et maintenant vos propres sons. Touchez un cercle pour voir ses sons.</string>
+    <string name="whats_new_mix">Tout peut désormais jouer ensemble. Ajoutez autant de sons que vous voulez et réglez le volume de chacun.</string>
+    <string name="whats_new_custom">Vous pouvez ajouter vos propres fichiers audio. Ils tournent en boucle comme les autres sons et restent sur cet appareil.</string>
+    <string name="whats_new_saved">Vos mix sont sur l\'écran d\'accueil. Touchez-en un pour le lire, touchez-le à nouveau pour l\'arrêter.</string>
+    <string name="custom_name_title">Nommez votre son</string>
+    <string name="custom_rename">Renommer</string>
+    <string name="custom_rename_title">Renommer le son</string>
+    <string name="custom_options_cd">Options pour %1$s</string>
 </resources>
