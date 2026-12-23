@@ -18,6 +18,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -30,15 +31,13 @@ import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -52,6 +51,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -60,7 +60,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import xyz.metiq.BuildConfig
 import xyz.metiq.CustomMix
 import xyz.metiq.CustomSound
 import xyz.metiq.CustomSounds
@@ -69,13 +71,19 @@ import xyz.metiq.R
 import xyz.metiq.Settings
 import xyz.metiq.StartupScreen
 import xyz.metiq.ThemePreference
+import xyz.metiq.ui.FEEDBACK_URL
 import xyz.metiq.ui.LicensesScreen
+import xyz.metiq.ui.SUPPORT_URL
 import xyz.metiq.ui.SettingsContent
 import xyz.metiq.ui.components.ParticleField
+import xyz.metiq.ui.components.RatePromptDialog
+import xyz.metiq.ui.openStoreRating
+import xyz.metiq.ui.openUrl
 import xyz.metiq.ui.theme.LocalMetiqColors
 
 private const val PARTICLE_FADE_MS = 400
 private const val PARTICLE_TOTAL = 90
+private const val RATE_PROMPT_DELAY_MS = 1500L
 internal val TAB_CARD_MARGIN: Dp = 8.dp
 
 @Composable
@@ -91,7 +99,6 @@ fun HomeScreen(
     onStartupScreen: (StartupScreen) -> Unit,
     onBinauralVolume: (Float) -> Unit,
     onBinauralBand: (String?) -> Unit,
-    onVolumeDragLearned: () -> Unit,
     onTimerPresets: (List<Long>) -> Unit,
     onCustomMixes: (List<CustomMix>) -> Unit,
     onLanguageTag: (String?) -> Unit,
@@ -104,11 +111,22 @@ fun HomeScreen(
     var showSettings by rememberSaveable { mutableStateOf(false) }
     var showLicenses by remember { mutableStateOf(false) }
     var showSaveMixDialog by remember { mutableStateOf(false) }
+    var pendingMixUpdate by remember { mutableStateOf<CustomMix?>(null) }
     var pendingMixDelete by remember { mutableStateOf<CustomMix?>(null) }
     var showTimer by rememberSaveable { mutableStateOf(false) }
-    var showDrawer by rememberSaveable { mutableStateOf(false) }
-    // Null is the drawer's "In mix" tab.
-    var drawerTab by rememberSaveable { mutableStateOf<SoundType?>(null) }
+    val startupType = when (settings.startupScreen) {
+        StartupScreen.HOME -> null
+        StartupScreen.NOISE -> SoundType.NOISE
+        StartupScreen.AMBIENT -> SoundType.AMBIENT
+        StartupScreen.BINAURAL -> SoundType.BINAURAL
+        StartupScreen.CUSTOM -> SoundType.CUSTOM
+    }
+    // Only the values at launch count: changing the setting doesn't open the drawer.
+    var showDrawer by rememberSaveable { mutableStateOf(startupType != null) }
+    // The section the drawer opens on. Null is "In mix".
+    var drawerTab by rememberSaveable { mutableStateOf(startupType) }
+    // One dialog per launch is enough: after what's new, the rate prompt waits for the next one.
+    var whatsNewDismissed by rememberSaveable { mutableStateOf(false) }
     var baseName by remember { mutableStateOf<String?>(null) }
     val playback = rememberMixPlayback(
         binauralVolume = settings.binauralVolume,
@@ -164,6 +182,9 @@ fun HomeScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var adding by remember { mutableStateOf(false) }
+    // Sounds just added, waiting for a name one after the other.
+    var unnamedSounds by remember { mutableStateOf(emptyList<CustomSound>()) }
+    var pendingSoundRename by remember { mutableStateOf<CustomSound?>(null) }
     var pendingSoundDelete by remember { mutableStateOf<CustomSound?>(null) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         if (uris.isEmpty()) return@rememberLauncherForActivityResult
@@ -173,9 +194,10 @@ fun HomeScreen(
             adding = false
             // What was just picked starts playing, like tapping any other sound.
             added.filterNotNull().forEach { playback.toggle(it.id) }
+            unnamedSounds = unnamedSounds + added.filterNotNull()
             val failed = added.count { it == null }
             if (failed > 0) {
-                val message = if (failed == 1) "1 file couldn't be played, so it wasn't added" else "$failed files couldn't be played, so they weren't added"
+                val message = context.resources.getQuantityString(R.plurals.custom_add_failed, failed, failed)
                 Toast.makeText(context, message, Toast.LENGTH_LONG).show()
             }
         }
@@ -184,6 +206,18 @@ fun HomeScreen(
     fun openDrawer(tab: SoundType?) {
         drawerTab = tab
         showDrawer = true
+    }
+
+    // The rate prompt only comes up once the bare home screen has been left alone for a moment.
+    val homeIdle = !showDrawer && !showTimer && !showSettings && !showLicenses && !showSaveMixDialog &&
+            pendingMixUpdate == null && pendingMixDelete == null && unnamedSounds.isEmpty() && pendingSoundRename == null && pendingSoundDelete == null
+    var ratePromptReady by remember { mutableStateOf(false) }
+    LaunchedEffect(homeIdle) {
+        ratePromptReady = false
+        if (homeIdle) {
+            delay(RATE_PROMPT_DELAY_MS)
+            ratePromptReady = true
+        }
     }
 
     BackHandler(enabled = showSettings) { showSettings = false }
@@ -221,18 +255,18 @@ fun HomeScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        ProtoText("Create your mix", 22, FontWeight.SemiBold)
+                        ProtoText(stringResource(R.string.home_title), 22, FontWeight.SemiBold)
                         Spacer(Modifier.height(4.dp))
-                        ProtoText("Layer different sounds together", 14, color = tokens.textSecondary)
+                        ProtoText(stringResource(R.string.home_subtitle), 14, color = tokens.textSecondary)
                         Spacer(Modifier.height(24.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
-                            TypeCircle(SoundType.NOISE, Color(0xFFCBE8F5), levels) { openDrawer(SoundType.NOISE) }
-                            TypeCircle(SoundType.AMBIENT, ON_GREEN, levels) { openDrawer(SoundType.AMBIENT) }
+                            TypeCircle(SoundType.NOISE, tokens.typeNoise, levels) { openDrawer(SoundType.NOISE) }
+                            TypeCircle(SoundType.AMBIENT, tokens.typeAmbient, levels) { openDrawer(SoundType.AMBIENT) }
                         }
                         Spacer(Modifier.height(16.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
-                            TypeCircle(SoundType.BINAURAL, Color(0xFFDCD0FA), levels) { openDrawer(SoundType.BINAURAL) }
-                            TypeCircle(SoundType.CUSTOM, CUSTOM_ACCENT, levels) { openDrawer(SoundType.CUSTOM) }
+                            TypeCircle(SoundType.BINAURAL, tokens.typeBinaural, levels) { openDrawer(SoundType.BINAURAL) }
+                            TypeCircle(SoundType.CUSTOM, tokens.typeCustom, levels) { openDrawer(SoundType.CUSTOM) }
                         }
                     }
                 }
@@ -247,9 +281,13 @@ fun HomeScreen(
                     mixes = settings.customMixes,
                     activeName = activeMix?.name,
                     onOpen = { openDrawer(null) },
-                    onApply = {
-                        playback.applyMix(it.layers)
-                        baseName = it.name
+                    onToggle = {
+                        if (it.name == activeMix?.name) {
+                            playback.clear()
+                        } else {
+                            playback.applyMix(it.layers)
+                            baseName = it.name
+                        }
                     },
                     onDelete = { pendingMixDelete = it },
                 )
@@ -258,31 +296,50 @@ fun HomeScreen(
 
         if (showDrawer) {
             MixDrawer(
-                tab = drawerTab,
-                onTab = { drawerTab = it },
+                initialTab = drawerTab,
                 playback = playback,
                 mixTitle = activeMix?.name,
                 saveEnabled = !mixEmpty && activeMix == null && settings.customMixes.size < MAX_CUSTOM_MIXES,
                 onSave = { showSaveMixDialog = true },
-                updateName = baseMix?.name?.takeIf { activeMix == null && !mixEmpty },
-                onUpdate = {
-                    val snapshot = normalizeMix(levels)
-                    // Updating is saving too, so the mix moves to the front.
-                    baseMix?.let { base ->
-                        onCustomMixes(listOf(base.copy(layers = snapshot)) + settings.customMixes.filterNot { it.name == base.name })
-                    }
-                },
+                updateShown = baseMix != null && !mixEmpty,
+                updateEnabled = activeMix == null,
+                onUpdate = { pendingMixUpdate = baseMix },
                 onAddFiles = { picker.launch(arrayOf("audio/*")) },
                 adding = adding,
+                onRenameSound = { pendingSoundRename = it },
                 onDeleteSound = { pendingSoundDelete = it },
                 onDismiss = { showDrawer = false },
+            )
+        }
+        unnamedSounds.firstOrNull()?.let { sound ->
+            key(sound.id) {
+                SoundNameDialog(
+                    currentName = sound.name,
+                    new = true,
+                    onDismiss = { unnamedSounds = unnamedSounds - sound },
+                    onSave = {
+                        CustomSounds.rename(context, sound.id, it)
+                        unnamedSounds = unnamedSounds - sound
+                    },
+                )
+            }
+        }
+        pendingSoundRename?.let { sound ->
+            SoundNameDialog(
+                currentName = sound.name,
+                new = false,
+                onDismiss = { pendingSoundRename = null },
+                onSave = {
+                    CustomSounds.rename(context, sound.id, it)
+                    pendingSoundRename = null
+                },
             )
         }
         pendingSoundDelete?.let { sound ->
             AlertDialog(
                 onDismissRequest = { pendingSoundDelete = null },
-                title = { ProtoText("Remove “${sound.name}”?", 20) },
-                text = { ProtoText("It's also taken out of your saved mixes. The original file isn't touched.", 14) },
+                title = { ProtoText(stringResource(R.string.custom_remove_title, sound.name), 20) },
+                text = { ProtoText(stringResource(R.string.custom_remove_message), 14) },
                 confirmButton = {
                     TextButton(onClick = {
                         playback.drop(sound.id)
@@ -293,7 +350,7 @@ fun HomeScreen(
                             )
                         }
                         pendingSoundDelete = null
-                    }) { ProtoText("Remove", 14) }
+                    }) { ProtoText(stringResource(R.string.custom_remove_confirm), 14) }
                 },
                 dismissButton = {
                     TextButton(onClick = { pendingSoundDelete = null }) { ProtoText(stringResource(R.string.dialog_cancel), 14) }
@@ -317,6 +374,21 @@ fun HomeScreen(
                 },
             )
         }
+        pendingMixUpdate?.let { mix ->
+            UpdateMixDialog(
+                mixName = mix.name,
+                onDismiss = { pendingMixUpdate = null },
+                onConfirm = {
+                    // The sleep timer can empty the mix while the dialog is open.
+                    val snapshot = normalizeMix(levels)
+                    if (snapshot.isNotEmpty()) {
+                        // Updating is saving too, so the mix moves to the front.
+                        onCustomMixes(listOf(mix.copy(layers = snapshot)) + settings.customMixes.filterNot { it.name == mix.name })
+                    }
+                    pendingMixUpdate = null
+                },
+            )
+        }
         pendingMixDelete?.let { mix ->
             DeleteMixDialog(
                 mixName = mix.name,
@@ -335,7 +407,7 @@ fun HomeScreen(
             Column(Modifier.fillMaxSize().background(tokens.background).systemBarsPadding()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = { showSettings = false }) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Back", tint = tokens.textPrimary)
+                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.settings_back_cd), tint = tokens.textPrimary)
                     }
                     ProtoText(stringResource(R.string.settings_title), 20, FontWeight.SemiBold)
                 }
@@ -364,6 +436,24 @@ fun HomeScreen(
         ) {
             LicensesScreen(onBack = { showLicenses = false })
         }
+        if (whatsNewVisible && !whatsNewDismissed) {
+            WhatsNewDialog(
+                onDismiss = {
+                    whatsNewDismissed = true
+                    onWhatsNewDismiss()
+                },
+            )
+        } else if (ratePromptVisible && ratePromptReady && homeIdle && !whatsNewDismissed) {
+            RatePromptDialog(
+                showFeedback = BuildConfig.SHOW_FEEDBACK_CTA,
+                message = stringResource(R.string.rate_prompt_message, BuildConfig.STORE_NAME),
+                rateLabel = stringResource(R.string.rate_prompt_cta),
+                onRate = { openStoreRating(context) },
+                onFeedback = { openUrl(context, FEEDBACK_URL) },
+                onDonate = { openUrl(context, SUPPORT_URL) },
+                onDismiss = onRatePromptDismiss,
+            )
+        }
     }
 }
 
@@ -389,7 +479,7 @@ private fun TypeCircle(type: SoundType, onColor: Color, levels: Map<String, Floa
                 Icon(
                     type.icon,
                     contentDescription = type.label(),
-                    tint = if (on) Color(0xFF17181C) else tokens.textPrimary,
+                    tint = if (on) tokens.onType else tokens.textPrimary,
                     modifier = Modifier.size(34.dp),
                 )
             }
@@ -400,7 +490,16 @@ private fun TypeCircle(type: SoundType, onColor: Color, levels: Map<String, Floa
                     .border(2.dp, tokens.foreground, CircleShape)
                     .padding(horizontal = 12.dp, vertical = 5.dp),
             ) {
-                ProtoText(if (on) "$count on" else if (type.ids.isEmpty()) "Add" else "Off", 12, FontWeight.Medium, if (on) Color(0xFF17181C) else tokens.textSecondary)
+                ProtoText(
+                    when {
+                        on -> pluralStringResource(R.plurals.sounds_on, count, count)
+                        type.ids.isEmpty() -> stringResource(R.string.sound_add)
+                        else -> stringResource(R.string.sound_off)
+                    },
+                    12,
+                    FontWeight.Medium,
+                    if (on) tokens.onType else tokens.textSecondary,
+                )
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -433,7 +532,7 @@ private fun MixCardPanel(
     mixes: List<CustomMix>,
     activeName: String?,
     onOpen: () -> Unit,
-    onApply: (CustomMix) -> Unit,
+    onToggle: (CustomMix) -> Unit,
     onDelete: (CustomMix) -> Unit,
 ) {
     val tokens = LocalMetiqColors.current
@@ -456,14 +555,14 @@ private fun MixCardPanel(
                     .size(48.dp)
                     .alpha(if (hasSounds) 1f else tokens.disabledAlpha)
                     .clip(CircleShape)
-                    .background(ON_GREEN)
+                    .background(tokens.typeAmbient)
                     .clickable(enabled = hasSounds, role = Role.Button, onClick = playback::togglePlayPause),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     if (showPause) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                     stringResource(if (showPause) R.string.mix_panel_pause_cd else R.string.mix_panel_play_cd),
-                    tint = Color(0xFF17181C),
+                    tint = tokens.onType,
                     modifier = Modifier.size(28.dp),
                 )
             }
@@ -497,7 +596,7 @@ private fun MixCardPanel(
                     val color = if (active) tokens.background else tokens.textPrimary
                     Row(
                         modifier = Modifier
-                            .height(48.dp)
+                            .height(36.dp)
                             .clip(CircleShape)
                             .background(if (active) tokens.textPrimary else tokens.foreground),
                         verticalAlignment = Alignment.CenterVertically,
@@ -505,15 +604,20 @@ private fun MixCardPanel(
                         Box(
                             modifier = Modifier
                                 .fillMaxHeight()
-                                .clickable(role = Role.Button) { onApply(mix) }
-                                .padding(start = 16.dp, end = 6.dp),
+                                .toggleable(value = active, role = Role.Switch) { onToggle(mix) }
+                                .padding(start = 14.dp, end = 4.dp),
                             contentAlignment = Alignment.Center,
                         ) { ProtoText(mix.name, 14, FontWeight.Medium, color, maxLines = 1) }
-                        // Its own full-size target, so reaching for the name doesn't hit it.
-                        IconButton(onClick = { onDelete(mix) }) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .width(40.dp)
+                                .clickable(role = Role.Button) { onDelete(mix) },
+                            contentAlignment = Alignment.Center,
+                        ) {
                             Icon(
                                 Icons.Outlined.Delete,
-                                "Delete ${mix.name}",
+                                stringResource(R.string.mix_delete_named_cd, mix.name),
                                 tint = color.copy(alpha = 0.6f),
                                 modifier = Modifier.size(18.dp),
                             )
@@ -525,16 +629,9 @@ private fun MixCardPanel(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TimerDrawer(timer: SleepTimerState, presetsSeconds: List<Long>, onDismiss: () -> Unit) {
-    val tokens = LocalMetiqColors.current
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = tokens.foreground,
-        contentColor = tokens.textPrimary,
-    ) {
+    MetiqSheet(onDismiss) {
         Column(
             modifier = Modifier.fillMaxWidth().imePadding().padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),

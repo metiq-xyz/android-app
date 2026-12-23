@@ -4,7 +4,6 @@
     <string name="category_noise">Ruído</string>
     <string name="category_ambient">Ambiente</string>
 
-    <string name="ambient_off">Inativo</string>
     <string name="ambient_seawaves">Ondas do mar</string>
     <string name="ambient_rain">Chuva</string>
     <string name="ambient_fire">Crepitar do fogo</string>
@@ -17,7 +16,6 @@
 
     <string name="category_binaural">Binaurais</string>
     <string name="binaural_noti_label">%1$s binaural</string>
-    <string name="binaural_headphone_notice">Use fones de ouvido: cada ouvido precisa do seu próprio tom para o efeito funcionar.</string>
     <string name="binaural_delta_feel">Sono profundo</string>
     <string name="binaural_theta_feel">Meditação</string>
     <string name="binaural_alpha_feel">Relaxamento</string>
@@ -112,7 +110,6 @@
     <string name="dialog_cancel">Cancelar</string>
 
     <!-- Home: mix builder -->
-    <string name="sheet_close_cd">Fechar</string>
     <string name="mix_now_playing">Sua mistura</string>
     <string name="mix_panel_play_cd">Reproduzir</string>
     <string name="mix_panel_open_cd">Abrir mistura</string>
@@ -120,21 +117,58 @@
     <string name="mix_panel_empty_title">Sua mistura começa aqui</string>
     <string name="mix_panel_empty_subtitle">Nenhum som selecionado</string>
     <string name="mix_unsaved_title">Sua mistura (não salva)</string>
-    <string name="mixes_empty">Ainda não há misturas. Crie uma em Sua mistura e salve-a.</string>
     <string name="mixes_title">Misturas</string>
-    <string name="mix_edit_cd">Editar mistura</string>
-    <string name="mix_options_cd">Opções da mistura</string>
-    <string name="mix_update_named">Atualizar “%1$s”</string>
-    <string name="dock_collapse_cd">Fechar</string>
+    <string name="mix_update">Atualizar</string>
+    <string name="mix_update_title">Atualizar a mistura?</string>
+    <string name="mix_update_message">“%1$s” será substituída pelos sons e volumes atuais.</string>
 
     <!-- Orb tips, used by the what's-new dialog and the hint above a just-tapped orb -->
-    <string name="help_tap">Toque num som para reproduzi-lo e toque novamente para pará-lo.</string>
-    <string name="help_volume">Arraste para cima ou para baixo um som ambiente ou binaural em reprodução para ajustar o volume. As cores de ruído tocam sempre no volume máximo.</string>
-    <string name="orb_drag_hint">Arraste para cima ou baixo: volume</string>
 
     <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->
     <string name="whats_new_title">Novidades</string>
-    <string name="whats_new_tabs">Ruído, ambiente e configurações voltaram a ser abas. Os binaurais e o temporizador agora são botões no canto inferior direito.</string>
-    <string name="whats_new_mixes">Agora as misturas contêm só sons ambientes. O ruído e os binaurais foram removidos das que você tinha salvado.</string>
-    <string name="whats_new_train">Há um novo som ambiente: o trem.</string>
+    <string name="home_title">Crie sua mistura</string>
+    <string name="home_subtitle">Combine sons diferentes</string>
+    <string name="sound_off">Inativo</string>
+    <string name="sound_add">Adicionar</string>
+    <string name="category_custom">Pessoais</string>
+    <string name="section_in_mix">Na mistura</string>
+    <string name="section_hint">Adicione quantos quiser</string>
+    <string name="section_hint_binaural">Adicione quantos quiser · requer fones de ouvido</string>
+    <string name="section_hint_custom">Seus próprios arquivos de áudio, em loop. Eles ficam neste dispositivo.</string>
+    <string name="mix_clear_all">Limpar tudo</string>
+    <string name="mix_undo">Desfazer</string>
+    <string name="mix_empty_hint">Sua mistura está vazia. Escolha uma categoria acima para adicionar sons.</string>
+    <string name="mix_saved">Salva</string>
+    <string name="mix_save_as_new">Salvar como nova</string>
+    <string name="mix_delete_named_cd">Excluir %1$s</string>
+    <string name="custom_add_files">Adicionar arquivos de áudio</string>
+    <string name="custom_adding">Adicionando…</string>
+    <string name="custom_default_name">Meu som</string>
+    <string name="custom_remove_title">Remover “%1$s”?</string>
+    <string name="custom_remove_message">Ele também sai das suas misturas salvas. O arquivo original não é alterado.</string>
+    <string name="custom_remove_confirm">Remover</string>
+    <plurals name="sounds_on">
+        <item quantity="one">%1$d ativo</item>
+        <item quantity="many">%1$d ativos</item>
+        <item quantity="other">%1$d ativos</item>
+    </plurals>
+    <plurals name="mix_sound_count">
+        <item quantity="one">%1$d som</item>
+        <item quantity="many">%1$d sons</item>
+        <item quantity="other">%1$d sons</item>
+    </plurals>
+    <plurals name="custom_add_failed">
+        <item quantity="one">%1$d arquivo não foi adicionado porque não pode ser reproduzido</item>
+        <item quantity="many">%1$d arquivos não foram adicionados porque não podem ser reproduzidos</item>
+        <item quantity="other">%1$d arquivos não foram adicionados porque não podem ser reproduzidos</item>
+    </plurals>
+    <string name="startup_home">Início</string>
+    <string name="whats_new_home">A tela inicial com círculos está de volta, mais caprichada do que antes: ruído, ambiente, binaurais e agora também seus próprios sons. Toque em um círculo para ver os sons.</string>
+    <string name="whats_new_mix">Agora tudo pode tocar junto. Adicione quantos sons quiser e ajuste o volume de cada um.</string>
+    <string name="whats_new_custom">Você pode adicionar seus próprios arquivos de áudio. Eles tocam em loop como os outros sons e ficam neste dispositivo.</string>
+    <string name="whats_new_saved">Suas misturas estão na tela inicial. Toque em uma para reproduzi-la e toque de novo para pará-la.</string>
+    <string name="custom_name_title">Dê um nome ao som</string>
+    <string name="custom_rename">Renomear</string>
+    <string name="custom_rename_title">Renomear som</string>
+    <string name="custom_options_cd">Opções de %1$s</string>
 </resources>

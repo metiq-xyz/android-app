@@ -27,7 +27,8 @@ enum class ThemePreference { SYSTEM, LIGHT, DARK }
 
 // The v1.0 home screen value (HOME) no longer parses and falls back to NOISE. MIXES opens the
 // Noise tab with the Mixes screen on top.
-enum class StartupScreen { NOISE, AMBIENT, BINAURAL, MIXES }
+/** What the app opens on: the plain home screen, or home with the drawer up on one kind of sound. */
+enum class StartupScreen { HOME, NOISE, AMBIENT, BINAURAL, CUSTOM }
 
 data class Settings(
     val particlesEnabled: Boolean,
@@ -45,7 +46,6 @@ data class Settings(
     val binauralBand: String?,
     val startupScreen: StartupScreen,
     // Once they've dragged an orb to change its volume, the hint about it never shows again.
-    val volumeDragLearned: Boolean,
 )
 
 val DEFAULT_SETTINGS = Settings(
@@ -63,8 +63,7 @@ val DEFAULT_SETTINGS = Settings(
     themePreference = ThemePreference.SYSTEM,
     binauralVolume = 0.5f,
     binauralBand = null,
-    startupScreen = StartupScreen.NOISE,
-    volumeDragLearned = false,
+    startupScreen = StartupScreen.HOME,
 )
 
 const val MAX_TIMER_PRESETS = 4
@@ -120,7 +119,7 @@ private const val RATE_REPROMPT_MILLIS = 21L * 24 * 60 * 60 * 1000 // 3 weeks af
 
 // The versionCode the what's-new dialog was last written for. Raise it together with the dialog's
 // text; releases that leave it alone show nothing to people who have already seen it.
-private const val WHATS_NEW_VERSION = 39
+private const val WHATS_NEW_VERSION = 40
 
 private val Context.dataStore by preferencesDataStore(name = "metiq_settings")
 
@@ -135,7 +134,6 @@ private object Keys {
     val STARTUP_SCREEN = stringPreferencesKey("startup_screen")
     val BINAURAL_VOLUME = floatPreferencesKey("binaural_volume")
     val BINAURAL_BAND = stringPreferencesKey("binaural_band")
-    val VOLUME_DRAG_LEARNED = booleanPreferencesKey("volume_drag_learned")
     val TIMER_PRESETS = stringPreferencesKey("timer_presets")
     val CUSTOM_MIXES = stringPreferencesKey("custom_mixes")
     val PRESETS_SEEDED = booleanPreferencesKey("presets_seeded")
@@ -196,10 +194,6 @@ class SettingsRepository(context: Context) {
             if (band == null) it.remove(Keys.BINAURAL_BAND)
             else it[Keys.BINAURAL_BAND] = band
         }
-    }
-
-    suspend fun setVolumeDragLearned() {
-        store.edit { it[Keys.VOLUME_DRAG_LEARNED] = true }
     }
 
     suspend fun setTimerPresetsSeconds(presets: List<Long>) {
@@ -317,7 +311,6 @@ class SettingsRepository(context: Context) {
             binauralVolume = binauralVolume,
             binauralBand = binauralBand,
             startupScreen = startupScreen,
-            volumeDragLearned = this[Keys.VOLUME_DRAG_LEARNED] ?: DEFAULT_SETTINGS.volumeDragLearned,
         )
     }
 }

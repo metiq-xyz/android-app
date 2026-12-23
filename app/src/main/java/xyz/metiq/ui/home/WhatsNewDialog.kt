@@ -8,11 +8,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.BookmarkAdd
-import androidx.compose.material.icons.outlined.SwipeVertical
-import androidx.compose.material.icons.outlined.Tab
-import androidx.compose.material.icons.outlined.TouchApp
-import androidx.compose.material.icons.outlined.Train
+import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.MusicNote
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -29,10 +28,10 @@ import xyz.metiq.ui.theme.Inter
 @Composable
 internal fun WhatsNewDialog(onDismiss: () -> Unit) {
     TipsDialog(title = stringResource(R.string.whats_new_title), onDismiss = onDismiss) {
-        Tip(Icons.Outlined.Tab, stringResource(R.string.whats_new_tabs))
-        OrbTips()
-        Tip(Icons.Outlined.BookmarkAdd, stringResource(R.string.whats_new_mixes))
-        Tip(Icons.Outlined.Train, stringResource(R.string.whats_new_train))
+        Tip(Icons.Outlined.GridView, stringResource(R.string.whats_new_home))
+        Tip(Icons.Outlined.Tune, stringResource(R.string.whats_new_mix))
+        Tip(Icons.Outlined.MusicNote, stringResource(R.string.whats_new_custom))
+        Tip(Icons.Outlined.BookmarkBorder, stringResource(R.string.whats_new_saved))
     }
 }
 
@@ -58,13 +57,6 @@ private fun TipsDialog(
             }
         },
     )
-}
-
-/** The two things an orb does: tap to play, drag for volume. */
-@Composable
-private fun OrbTips() {
-    Tip(Icons.Outlined.TouchApp, stringResource(R.string.help_tap))
-    Tip(Icons.Outlined.SwipeVertical, stringResource(R.string.help_volume))
 }
 
 @Composable

@@ -7,7 +7,6 @@
     <string name="category_ambient">Ambient</string>
 
     <!-- Ambient mixer -->
-    <string name="ambient_off">Off</string>
     <string name="ambient_seawaves">Sea waves</string>
     <string name="ambient_rain">Rain</string>
     <string name="ambient_fire">Fire crackling</string>
@@ -23,7 +22,6 @@
     <string name="category_binaural">Binaurals</string>
     <!-- Notification suffix when a binaural beat plays; %1$s is the band's Greek letter -->
     <string name="binaural_noti_label">%1$s binaural</string>
-    <string name="binaural_headphone_notice">Use headphones: each ear needs its own tone for the effect to work.</string>
     <string name="binaural_delta" translatable="false">Delta</string>
     <string name="binaural_theta" translatable="false">Theta</string>
     <string name="binaural_alpha" translatable="false">Alpha</string>
@@ -157,7 +155,6 @@
     <string name="licenses_sounds_body" translatable="false">Birds: \"Birds\" by SoundReality, Pixabay Content License. https://pixabay.com/sound-effects/nature-birds-576540/\n\nCrickets: \"AMBIENCE NIGHT FIELD CRICKET 01\" by sengjinn, CC0 1.0. https://freesound.org/s/175020/\n\nFire: \"Fireplace with crackling sounds 2 min. RK\" by RonKoster2023, Pixabay Content License. https://pixabay.com/sound-effects/film-special-effects-fireplace-with-crackling-sounds-2-min-rk-178392/\n\nSea waves: \"Sea Waves\" by kokoreli777, Pixabay Content License. https://pixabay.com/sound-effects/nature-sea-waves-169411/\n\nStream: \"Water Stream\" by Pixabay user 26327991, Pixabay Content License. https://pixabay.com/sound-effects/water-stream-108384/\n\nTrain: \"Train Ambience 3\" by Fission9, CC0 1.0. https://freesound.org/s/491919/\n\nWind: \"Wind Blowing\" by SoundReality, Pixabay Content License. https://pixabay.com/sound-effects/nature-wind-blowing-457954/</string>
 
     <!-- Home: mix builder -->
-    <string name="sheet_close_cd">Close</string>
     <string name="sound_level_percent" translatable="false">%1$d%%</string>
     <string name="mix_now_playing">Your mix</string>
     <string name="mix_panel_play_cd">Play</string>
@@ -166,22 +163,56 @@
     <string name="mix_panel_empty_title">Your mix starts here</string>
     <string name="mix_panel_empty_subtitle">No sounds selected</string>
     <string name="mix_unsaved_title">Your mix (unsaved)</string>
-    <string name="mixes_empty">No mixes yet. Make one from Your mix and save it.</string>
     <string name="mixes_title">Mixes</string>
-    <string name="mix_edit_cd">Edit mix</string>
-    <string name="mix_options_cd">Mix options</string>
-    <string name="mix_update_named">Update “%1$s”</string>
-    <string name="dock_collapse_cd">Close</string>
+    <string name="mix_update">Update</string>
+    <string name="mix_update_title">Update mix?</string>
+    <string name="mix_update_message">“%1$s” will be overwritten with the current sounds and volumes.</string>
 
     <!-- Orb tips, used by the what's-new dialog and the hint shown after tapping an orb -->
-    <string name="help_tap">Tap an orb to play it, tap it again to stop it.</string>
-    <string name="help_volume">Drag a playing ambient or binaural orb up or down to set its volume. Noise colors always play at full volume.</string>
-    <string name="orb_drag_hint">Drag up or down for volume</string>
     <string name="dialog_ok" translatable="false">OK</string>
 
     <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->
     <string name="whats_new_title">What\'s new</string>
-    <string name="whats_new_tabs">Noise, ambient and settings are tabs again. Binaural beats and the sleep timer are now buttons in the bottom right corner.</string>
-    <string name="whats_new_mixes">Mixes now hold ambient sounds only. Noise and binaural beats were dropped from the ones you had saved.</string>
-    <string name="whats_new_train">There\'s a new ambient sound: train.</string>
+    <string name="home_title">Create your mix</string>
+    <string name="home_subtitle">Layer different sounds together</string>
+    <string name="sound_off">Off</string>
+    <string name="sound_add">Add</string>
+    <string name="category_custom">Custom</string>
+    <string name="section_in_mix">In mix</string>
+    <string name="section_hint">Add as many as you like</string>
+    <string name="section_hint_binaural">Add as many as you like · needs headphones</string>
+    <string name="section_hint_custom">Your own audio files, looped. They stay on this device.</string>
+    <string name="mix_clear_all">Clear all</string>
+    <string name="mix_undo">Undo</string>
+    <string name="mix_empty_hint">Your mix is empty. Pick a type above to add sounds.</string>
+    <string name="mix_saved">Saved</string>
+    <string name="mix_save_as_new">Save as new</string>
+    <string name="mix_delete_named_cd">Delete %1$s</string>
+    <string name="custom_add_files">Add audio files</string>
+    <string name="custom_adding">Adding…</string>
+    <string name="custom_default_name">My sound</string>
+    <string name="custom_remove_title">Remove “%1$s”?</string>
+    <string name="custom_remove_message">It\'s also taken out of your saved mixes. The original file isn\'t touched.</string>
+    <string name="custom_remove_confirm">Remove</string>
+    <plurals name="sounds_on">
+        <item quantity="one">%1$d on</item>
+        <item quantity="other">%1$d on</item>
+    </plurals>
+    <plurals name="mix_sound_count">
+        <item quantity="one">%1$d sound</item>
+        <item quantity="other">%1$d sounds</item>
+    </plurals>
+    <plurals name="custom_add_failed">
+        <item quantity="one">%1$d file couldn\'t be played, so it wasn\'t added</item>
+        <item quantity="other">%1$d files couldn\'t be played, so they weren\'t added</item>
+    </plurals>
+    <string name="startup_home">Home</string>
+    <string name="whats_new_home">The orb home screen is back, more polished than before: noise, ambient, binaurals and now your own sounds too. Tap an orb to see its sounds.</string>
+    <string name="whats_new_mix">Everything can play together now. Add as many sounds as you like and set the volume of each one.</string>
+    <string name="whats_new_custom">You can add your own audio files. They loop like any other sound and stay on this device.</string>
+    <string name="whats_new_saved">Your mixes are on the home screen. Tap one to play it, tap it again to stop it.</string>
+    <string name="custom_name_title">Name your sound</string>
+    <string name="custom_rename">Rename</string>
+    <string name="custom_rename_title">Rename sound</string>
+    <string name="custom_options_cd">Options for %1$s</string>
 </resources>

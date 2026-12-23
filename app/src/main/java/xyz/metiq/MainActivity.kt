@@ -112,7 +112,6 @@ class MainActivity : AppCompatActivity() {
                             onStartupScreen = { scope.launch { repo.setStartupScreen(it) } },
                             onBinauralVolume = { scope.launch { repo.setBinauralVolume(it) } },
                             onBinauralBand = { scope.launch { repo.setBinauralBand(it) } },
-                            onVolumeDragLearned = { scope.launch { repo.setVolumeDragLearned() } },
                             onTimerPresets = { scope.launch { repo.setTimerPresetsSeconds(it) } },
                             onCustomMixes = { scope.launch { repo.setCustomMixes(it) } },
                             onLanguageTag = { scope.launch { repo.setLanguageTag(it) } },

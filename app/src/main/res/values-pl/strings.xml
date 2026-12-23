@@ -4,7 +4,6 @@
     <string name="category_noise">Szum</string>
     <string name="category_ambient">Otoczenie</string>
 
-    <string name="ambient_off">Wyłączony</string>
     <string name="ambient_seawaves">Fale morskie</string>
     <string name="ambient_rain">Deszcz</string>
     <string name="ambient_fire">Trzask ognia</string>
@@ -17,7 +16,6 @@
 
     <string name="category_binaural">Binauralne</string>
     <string name="binaural_noti_label">%1$s binauralne</string>
-    <string name="binaural_headphone_notice">Użyj słuchawek: aby efekt zadziałał, każde ucho musi odbierać osobny ton.</string>
     <string name="binaural_delta_feel">Głęboki sen</string>
     <string name="binaural_theta_feel">Medytacja</string>
     <string name="binaural_alpha_feel">Relaks</string>
@@ -112,7 +110,6 @@
     <string name="dialog_cancel">Anuluj</string>
 
     <!-- Home: mix builder -->
-    <string name="sheet_close_cd">Zamknij</string>
     <string name="mix_now_playing">Twój miks</string>
     <string name="mix_panel_play_cd">Odtwórz</string>
     <string name="mix_panel_open_cd">Otwórz miks</string>
@@ -120,21 +117,61 @@
     <string name="mix_panel_empty_title">Tu zaczyna się Twój miks</string>
     <string name="mix_panel_empty_subtitle">Nie wybrano dźwięków</string>
     <string name="mix_unsaved_title">Twój miks (niezapisany)</string>
-    <string name="mixes_empty">Brak miksów. Utwórz go w sekcji „Twój miks” i zapisz.</string>
     <string name="mixes_title">Miksy</string>
-    <string name="mix_edit_cd">Edytuj miks</string>
-    <string name="mix_options_cd">Opcje miksu</string>
-    <string name="mix_update_named">Aktualizuj „%1$s”</string>
-    <string name="dock_collapse_cd">Zamknij</string>
+    <string name="mix_update">Aktualizuj</string>
+    <string name="mix_update_title">Zaktualizować miks?</string>
+    <string name="mix_update_message">„%1$s” zostanie nadpisany bieżącymi dźwiękami i głośnością.</string>
 
     <!-- Orb tips, used by the what's-new dialog and the hint above a just-tapped orb -->
-    <string name="help_tap">Dotknij dźwięku, aby go odtworzyć, dotknij ponownie, aby zatrzymać.</string>
-    <string name="help_volume">Przeciągnij grający dźwięk otoczenia lub binauralny w górę lub w dół, aby ustawić jego głośność. Kolory szumu zawsze grają z pełną głośnością.</string>
-    <string name="orb_drag_hint">Przeciągnij w górę/dół: głośność</string>
 
     <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->
     <string name="whats_new_title">Co nowego</string>
-    <string name="whats_new_tabs">Szum, otoczenie i ustawienia to znów osobne karty. Dźwięki binauralne i minutnik to teraz przyciski w prawym dolnym rogu.</string>
-    <string name="whats_new_mixes">Miksy zawierają teraz tylko dźwięki otoczenia. Szum i dźwięki binauralne zostały usunięte z zapisanych wcześniej miksów.</string>
-    <string name="whats_new_train">Jest nowy dźwięk otoczenia: pociąg.</string>
+    <string name="home_title">Stwórz swój miks</string>
+    <string name="home_subtitle">Połącz ze sobą różne dźwięki</string>
+    <string name="sound_off">Wył.</string>
+    <string name="sound_add">Dodaj</string>
+    <string name="category_custom">Własne</string>
+    <string name="section_in_mix">W miksie</string>
+    <string name="section_hint">Dodaj, ile chcesz</string>
+    <string name="section_hint_binaural">Dodaj, ile chcesz · wymaga słuchawek</string>
+    <string name="section_hint_custom">Twoje własne pliki audio, zapętlone. Pozostają na tym urządzeniu.</string>
+    <string name="mix_clear_all">Wyczyść</string>
+    <string name="mix_undo">Cofnij</string>
+    <string name="mix_empty_hint">Twój miks jest pusty. Wybierz kategorię powyżej, aby dodać dźwięki.</string>
+    <string name="mix_saved">Zapisano</string>
+    <string name="mix_save_as_new">Zapisz jako nowy</string>
+    <string name="mix_delete_named_cd">Usuń %1$s</string>
+    <string name="custom_add_files">Dodaj pliki audio</string>
+    <string name="custom_adding">Dodawanie…</string>
+    <string name="custom_default_name">Mój dźwięk</string>
+    <string name="custom_remove_title">Usunąć „%1$s”?</string>
+    <string name="custom_remove_message">Zniknie też z zapisanych miksów. Oryginalny plik pozostanie bez zmian.</string>
+    <string name="custom_remove_confirm">Usuń</string>
+    <plurals name="sounds_on">
+        <item quantity="one">%1$d wł.</item>
+        <item quantity="few">%1$d wł.</item>
+        <item quantity="many">%1$d wł.</item>
+        <item quantity="other">%1$d wł.</item>
+    </plurals>
+    <plurals name="mix_sound_count">
+        <item quantity="one">%1$d dźwięk</item>
+        <item quantity="few">%1$d dźwięki</item>
+        <item quantity="many">%1$d dźwięków</item>
+        <item quantity="other">%1$d dźwięku</item>
+    </plurals>
+    <plurals name="custom_add_failed">
+        <item quantity="one">Nie dodano %1$d pliku, bo nie można go odtworzyć</item>
+        <item quantity="few">Nie dodano %1$d plików, bo nie można ich odtworzyć</item>
+        <item quantity="many">Nie dodano %1$d plików, bo nie można ich odtworzyć</item>
+        <item quantity="other">Nie dodano %1$d pliku, bo nie można ich odtworzyć</item>
+    </plurals>
+    <string name="startup_home">Ekran główny</string>
+    <string name="whats_new_home">Wraca ekran główny z kółkami, bardziej dopracowany niż wcześniej: szum, otoczenie, dźwięki binauralne, a teraz także Twoje własne. Dotknij kółka, aby zobaczyć jego dźwięki.</string>
+    <string name="whats_new_mix">Teraz wszystko może grać razem. Dodaj dowolną liczbę dźwięków i ustaw głośność każdego z nich.</string>
+    <string name="whats_new_custom">Możesz dodać własne pliki audio. Są zapętlane jak inne dźwięki i pozostają na tym urządzeniu.</string>
+    <string name="whats_new_saved">Twoje miksy są na ekranie głównym. Dotknij miksu, aby go odtworzyć, dotknij ponownie, aby go zatrzymać.</string>
+    <string name="custom_name_title">Nazwij swój dźwięk</string>
+    <string name="custom_rename">Zmień nazwę</string>
+    <string name="custom_rename_title">Zmień nazwę dźwięku</string>
+    <string name="custom_options_cd">Opcje: %1$s</string>
 </resources>
