@@ -4,6 +4,7 @@ import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -380,8 +381,8 @@ private fun ToggleRow(
                 checkedThumbColor = tokens.background,
                 checkedTrackColor = tokens.textPrimary,
                 uncheckedThumbColor = tokens.textSecondary,
-                uncheckedTrackColor = tokens.background,
-                uncheckedBorderColor = Color.Transparent,
+                uncheckedTrackColor = Color.Transparent,
+                uncheckedBorderColor = tokens.raised,
             ),
         )
     }
@@ -493,8 +494,7 @@ private fun FadeNumberRow(
                 modifier = Modifier
                     .width(64.dp)
                     .height(40.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(tokens.background)
+                    .border(1.dp, tokens.raised, RoundedCornerShape(16.dp))
                     .padding(horizontal = 12.dp),
                 contentAlignment = Alignment.CenterStart,
             ) {
@@ -627,8 +627,7 @@ private fun TimerPresetsEditor(
                     modifier = Modifier
                         .weight(1f)
                         .height(40.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(tokens.background)
+                        .border(1.dp, tokens.raised, RoundedCornerShape(16.dp))
                         .padding(horizontal = 12.dp),
                     contentAlignment = Alignment.CenterStart,
                 ) {

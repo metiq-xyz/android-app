@@ -486,9 +486,9 @@ private fun TypeCircle(type: SoundType, onColor: Color, levels: Map<String, Floa
             Box(
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(if (on) onColor else tokens.background)
+                    .background(if (on) onColor else tokens.foreground)
                     .border(2.dp, tokens.foreground, CircleShape)
-                    .padding(horizontal = 12.dp, vertical = 5.dp),
+                    .padding(horizontal = if (on) 12.dp else 5.dp, vertical = 5.dp),
             ) {
                 ProtoText(
                     when {
@@ -514,7 +514,7 @@ private fun TimerPill(remainingSeconds: Long?, enabled: Boolean, onClick: () -> 
         modifier = modifier
             .alpha(if (enabled) 1f else tokens.disabledAlpha)
             .clip(CircleShape)
-            .background(tokens.background)
+            .background(tokens.raised)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .heightIn(min = 48.dp)
             .padding(horizontal = 14.dp),
@@ -546,7 +546,7 @@ private fun MixCardPanel(
             .fillMaxWidth()
             .padding(start = 12.dp, end = 12.dp, bottom = 12.dp)
             .clip(RoundedCornerShape(24.dp))
-            .background(tokens.background)
+            .background(tokens.raised)
             .padding(vertical = 14.dp),
     ) {
         Row(Modifier.padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -598,7 +598,7 @@ private fun MixCardPanel(
                         modifier = Modifier
                             .height(36.dp)
                             .clip(CircleShape)
-                            .background(if (active) tokens.textPrimary else tokens.foreground),
+                            .background(if (active) tokens.textPrimary else tokens.subtleFill),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Box(
