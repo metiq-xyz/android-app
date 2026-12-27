@@ -135,8 +135,8 @@ private fun RatePromptCard(
         Spacer(Modifier.height(24.dp))
         DialogButton(
             label = stringResource(R.string.rate_prompt_donate_cta),
-            background = tokens.textPrimary,
-            foreground = tokens.foreground,
+            background = tokens.accent,
+            foreground = tokens.onAccent,
             onClick = onDonate,
             modifier = Modifier.fillMaxWidth(),
         )

@@ -248,13 +248,13 @@ internal fun TimerStartStopButton(state: SleepTimerState, modifier: Modifier = M
             .height(48.dp)
             .alpha(buttonAlpha)
             .clip(RoundedCornerShape(100.dp))
-            .background(tokens.textPrimary)
+            .background(tokens.accent)
             .clickable(enabled = enabled, onClick = state::toggleRunning),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = stringResource(if (running) R.string.timer_stop else R.string.timer_start),
-            color = tokens.foreground,
+            color = tokens.onAccent,
             style = TextStyle(fontFamily = Inter, fontSize = 16.sp, fontWeight = FontWeight.SemiBold),
         )
     }

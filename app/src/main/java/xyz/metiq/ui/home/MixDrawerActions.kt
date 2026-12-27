@@ -83,8 +83,8 @@ internal fun MixDrawerActions(
 @Composable
 private fun SaveButton(label: String, enabled: Boolean, onClick: () -> Unit) {
     val tokens = LocalMetiqColors.current
-    val container = animatedColor(if (enabled) tokens.textPrimary else tokens.background)
-    val content = animatedColor(if (enabled) tokens.background else tokens.textSecondary)
+    val container = animatedColor(if (enabled) tokens.accent else tokens.background)
+    val content = animatedColor(if (enabled) tokens.onAccent else tokens.textSecondary)
     Button(
         onClick = onClick,
         enabled = enabled,

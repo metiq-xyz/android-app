@@ -361,10 +361,10 @@ private fun DrawerTab(
                         .align(Alignment.TopEnd)
                         .widthIn(min = 16.dp)
                         .clip(CircleShape)
-                        .background(tokens.typeAmbient)
+                        .background(tokens.brand)
                         .padding(horizontal = 4.dp),
                     contentAlignment = Alignment.Center,
-                ) { ProtoText("%d".format(LocalConfiguration.current.locales[0], count), 11, FontWeight.SemiBold, tokens.onType) }
+                ) { ProtoText("%d".format(LocalConfiguration.current.locales[0], count), 11, FontWeight.SemiBold, tokens.onBrand) }
             }
         }
         ProtoText(label, 11, if (selected) FontWeight.SemiBold else null, color, maxLines = 1)
@@ -525,11 +525,11 @@ private fun StatusPill(progress: () -> Float, modifier: Modifier) {
         val p = progress()
         val ring = 2.dp.toPx()
         drawCircle(tokens.foreground)
-        drawCircle(lerp(tokens.background, tokens.typeAmbient, p), radius = size.minDimension / 2 - ring)
+        drawCircle(lerp(tokens.background, tokens.brand, p), radius = size.minDimension / 2 - ring)
         // Both icons are two strokes on a 24-unit grid, so each stroke moves from one to the other.
         val unit = 12.dp.toPx() / 24f
         val origin = center - Offset(12f, 12f) * unit
-        val color = lerp(tokens.textPrimary, tokens.onType, p)
+        val color = lerp(tokens.textPrimary, tokens.onBrand, p)
         fun stroke(plusStart: Offset, plusEnd: Offset, checkStart: Offset, checkEnd: Offset) = drawLine(
             color = color,
             start = origin + lerp(plusStart, checkStart, p) * unit,

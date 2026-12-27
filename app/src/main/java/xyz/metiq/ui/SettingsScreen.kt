@@ -261,7 +261,7 @@ private fun Section(title: String, content: @Composable () -> Unit) {
     ) {
         Text(
             text = title,
-            color = tokens.textPrimary,
+            color = tokens.accent,
             modifier = Modifier.padding(horizontal = SECTION_HORIZONTAL_PADDING, vertical = 12.dp),
             style = TextStyle(
                 fontFamily = Inter,
@@ -378,8 +378,8 @@ private fun ToggleRow(
             checked = checked,
             onCheckedChange = onToggle,
             colors = SwitchDefaults.colors(
-                checkedThumbColor = tokens.background,
-                checkedTrackColor = tokens.textPrimary,
+                checkedThumbColor = tokens.onAccent,
+                checkedTrackColor = tokens.accent,
                 uncheckedThumbColor = tokens.textSecondary,
                 uncheckedTrackColor = Color.Transparent,
                 uncheckedBorderColor = tokens.raised,
@@ -462,14 +462,10 @@ private fun FadeNumberRow(
 ) {
     val tokens = LocalMetiqColors.current
     val focusManager = LocalFocusManager.current
-    // Buffer resets whenever the committed value changes (incl. clamping on commit).
-    var text by remember(seconds) { mutableStateOf(formatFadeSeconds(seconds)) }
-    val commit: () -> Unit = {
-        focusManager.clearFocus()
-        val parsed = clampFadeSeconds(text.toFloatOrNull() ?: seconds)
-        text = formatFadeSeconds(parsed)
-        if (parsed != seconds) onCommit(parsed)
-    }
+    var text by remember { mutableStateOf(formatFadeSeconds(seconds)) }
+    var focused by remember { mutableStateOf(false) }
+    // While typing, the text is the user's: it only follows the saved (clamped) value afterwards.
+    LaunchedEffect(seconds, focused) { if (!focused) text = formatFadeSeconds(seconds) }
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -506,13 +502,15 @@ private fun FadeNumberRow(
                             txt.count { it == '.' } <= 1
                         ) {
                             text = txt
+                            // Saved as it's typed: the app can be closed without leaving the field.
+                            txt.toFloatOrNull()?.let { onCommit(clampFadeSeconds(it)) }
                         }
                     },
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Decimal,
                         imeAction = ImeAction.Done,
                     ),
-                    keyboardActions = KeyboardActions(onDone = { commit() }),
+                    keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
                     singleLine = true,
                     textStyle = TextStyle(
                         fontFamily = Inter,
@@ -520,7 +518,7 @@ private fun FadeNumberRow(
                         color = tokens.textPrimary,
                     ),
                     cursorBrush = SolidColor(tokens.textPrimary),
-                    modifier = Modifier.onFocusChanged { if (!it.isFocused) commit() },
+                    modifier = Modifier.onFocusChanged { focused = it.isFocused },
                 )
             }
             Spacer(Modifier.width(8.dp))
@@ -543,7 +541,7 @@ private fun ThinSlider(
     val tokens = LocalMetiqColors.current
     val inactive = tokens.subtleFill
     val activeFill = tokens.sliderActiveFill
-    val thumbColor = tokens.textPrimary
+    val thumbColor = tokens.accent
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -662,13 +660,13 @@ private fun TimerPresetsEditor(
         Box(
             modifier = Modifier
                 .clip(RoundedCornerShape(100.dp))
-                .background(tokens.textPrimary)
+                .background(tokens.accent)
                 .clickable { commit() }
                 .padding(horizontal = 16.dp, vertical = 8.dp),
         ) {
             Text(
                 text = stringResource(R.string.settings_timer_save),
-                color = tokens.foreground,
+                color = tokens.onAccent,
                 style = TextStyle(
                     fontFamily = Inter,
                     fontSize = 15.sp,

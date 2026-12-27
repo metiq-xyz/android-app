@@ -89,10 +89,10 @@ private fun encodeCustomMixes(mixes: List<CustomMix>): String =
 // current replacement, so old saved mixes keep playing something sensible.
 private val LEGACY_LAYER_IDS = mapOf("thunderstorm" to "rain")
 
-private fun encodeLayers(layers: Map<String, Float>): String =
+internal fun encodeLayers(layers: Map<String, Float>): String =
     layers.entries.joinToString(",") { (id, vol) -> "$id:${vol.coerceIn(0f, 1f)}" }
 
-private fun decodeLayers(encoded: String): Map<String, Float> =
+internal fun decodeLayers(encoded: String): Map<String, Float> =
     encoded.split(',').mapNotNull { entry ->
         val id = entry.substringBefore(':').takeIf { it.isNotBlank() }
             ?.let { LEGACY_LAYER_IDS[it] ?: it }

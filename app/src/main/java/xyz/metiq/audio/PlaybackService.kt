@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import xyz.metiq.R
+import xyz.metiq.SavedSession
 
 @OptIn(markerClass = [UnstableApi::class])
 class PlaybackService : MediaSessionService() {
@@ -39,11 +40,26 @@ class PlaybackService : MediaSessionService() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var timerJob: Job? = null
     private val timerRemainingSeconds = MutableStateFlow<Long?>(null)
+    private lateinit var savedSession: SavedSession
+
+    // Set while the app is being swiped away: everything stops, but what was on stays saved.
+    private var closing = false
 
     inner class EngineBinder : Binder() {
         val engine: AudioEngine get() = this@PlaybackService.engine
         val timerRemainingSeconds: StateFlow<Long?>
             get() = this@PlaybackService.timerRemainingSeconds
+
+        /** The mix to come back to when nothing is loaded. */
+        val savedMix: Map<String, Float> get() = savedSession.mix
+        fun saveMix(mix: Map<String, Float>) {
+            if (!closing) savedSession.mix = mix
+        }
+
+        /** Tells the service that the app is open (again). */
+        fun onAppAttached() {
+            closing = false
+        }
         fun setActiveLabel(label: String?) {
             this@PlaybackService.player.setActiveLabel(label)
         }
@@ -102,6 +118,12 @@ class PlaybackService : MediaSessionService() {
             .build()
 
         PcmStore.preloadAll(this)
+
+        savedSession = SavedSession(this)
+        savedSession.timerEndMillis?.let { end ->
+            // Rounded up, like the countdown itself. One that ended in the meantime is just cleared.
+            startSleepTimer((end - System.currentTimeMillis() + 999L) / 1000L)
+        }
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session
@@ -112,6 +134,7 @@ class PlaybackService : MediaSessionService() {
     }
 
     override fun onTaskRemoved(rootIntent: Intent?) {
+        closing = true
         hardStop()
         super.onTaskRemoved(rootIntent)
         stopSelf()
@@ -133,9 +156,11 @@ class PlaybackService : MediaSessionService() {
         timerJob?.cancel()
         if (seconds <= 0L) {
             timerRemainingSeconds.value = null
+            savedSession.timerEndMillis = null
             return
         }
         timerRemainingSeconds.value = seconds
+        savedSession.timerEndMillis = System.currentTimeMillis() + seconds * 1000L
         timerJob = serviceScope.launch {
             val deadline = SystemClock.elapsedRealtime() + seconds * 1000L
             while (true) {
@@ -148,6 +173,7 @@ class PlaybackService : MediaSessionService() {
             player.setActiveLabel(null)
             player.stop()
             timerRemainingSeconds.value = null
+            savedSession.timerEndMillis = null
         }
     }
 
@@ -155,6 +181,7 @@ class PlaybackService : MediaSessionService() {
         timerJob?.cancel()
         timerJob = null
         timerRemainingSeconds.value = null
+        if (!closing) savedSession.timerEndMillis = null
     }
 
     private fun hardStop() {

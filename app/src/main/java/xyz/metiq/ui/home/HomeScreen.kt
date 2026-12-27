@@ -43,6 +43,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -61,6 +62,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import xyz.metiq.BuildConfig
 import xyz.metiq.CustomMix
@@ -84,6 +86,9 @@ import xyz.metiq.ui.theme.LocalMetiqColors
 private const val PARTICLE_FADE_MS = 400
 private const val PARTICLE_TOTAL = 90
 private const val RATE_PROMPT_DELAY_MS = 1500L
+
+/** Dragging a level changes the mix many times a second; only where it lands is saved. */
+private const val SAVE_MIX_DELAY_MS = 200L
 internal val TAB_CARD_MARGIN: Dp = 8.dp
 
 @Composable
@@ -145,6 +150,14 @@ fun HomeScreen(
         // clears the levels from the resulting idle state.
         b.timerRemainingSeconds.collect { remaining ->
             if (remaining != null) timer.syncFromService(remaining) else if (timer.running) timer.reset()
+        }
+    }
+
+    LaunchedEffect(binder) {
+        val b = binder ?: return@LaunchedEffect
+        snapshotFlow { playback.levels.toMap() }.collectLatest { mix ->
+            delay(SAVE_MIX_DELAY_MS)
+            b.saveMix(mix)
         }
     }
 
@@ -555,14 +568,14 @@ private fun MixCardPanel(
                     .size(48.dp)
                     .alpha(if (hasSounds) 1f else tokens.disabledAlpha)
                     .clip(CircleShape)
-                    .background(tokens.typeAmbient)
+                    .background(tokens.brand)
                     .clickable(enabled = hasSounds, role = Role.Button, onClick = playback::togglePlayPause),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     if (showPause) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                     stringResource(if (showPause) R.string.mix_panel_pause_cd else R.string.mix_panel_play_cd),
-                    tint = tokens.onType,
+                    tint = tokens.onBrand,
                     modifier = Modifier.size(28.dp),
                 )
             }
@@ -593,12 +606,12 @@ private fun MixCardPanel(
             ) {
                 mixes.forEach { mix ->
                     val active = mix.name == activeName
-                    val color = if (active) tokens.background else tokens.textPrimary
+                    val color = if (active) tokens.onAccent else tokens.textPrimary
                     Row(
                         modifier = Modifier
                             .height(36.dp)
                             .clip(CircleShape)
-                            .background(if (active) tokens.textPrimary else tokens.subtleFill),
+                            .background(if (active) tokens.accent else tokens.subtleFill),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Box(

@@ -110,21 +110,27 @@ internal class MixPlayback(private val customFile: (String) -> File) {
     }
 
     private fun add(id: String, level: Float) {
-        val engine = binder?.engine ?: return
+        if (!load(id, level)) return
+        levels[id] = level
+        if (id in BINAURAL_BAND_IDS) onBinauralBand(id)
+        ensurePlaying()
+    }
+
+    /** Gets a sound going in the engine, which ignores the ones it already has. */
+    private fun load(id: String, level: Float): Boolean {
+        val engine = binder?.engine ?: return false
         when (id) {
             in NOISE_IDS -> engine.startLayer(id, "audio/noise/$id.ogg", level, warmthEligible = true)
             in AMBIENT_IDS -> engine.startLayer(id, "audio/ambient/$id.ogg", level)
             in BINAURAL_BAND_IDS -> {
                 val band = BINAURAL_BANDS.first { it.id == id }
                 engine.startBinaural(id, band.carrierHz, band.beatHz, level)
-                onBinauralBand(id)
             }
 
             in CUSTOM_IDS -> engine.startFileLayer(id, customFile(id), level)
-            else -> return
+            else -> return false
         }
-        levels[id] = level
-        ensurePlaying()
+        return true
     }
 
     private fun remove(id: String, stopWhenEmpty: Boolean = true) {
@@ -141,6 +147,8 @@ internal class MixPlayback(private val customFile: (String) -> File) {
 
     private fun ensurePlaying() {
         val c = controller ?: return
+        // A restored mix isn't in the engine until it's first played.
+        levels.forEach { (id, level) -> load(id, level) }
         binder?.requestAudioFocusNow()
         if (!c.playWhenReady) c.play()
         playing = true
@@ -151,6 +159,9 @@ internal class MixPlayback(private val customFile: (String) -> File) {
         val engine = bound.engine
         val ids = engine.activeLayerIds()
         ids.filter { it !in levels }.forEach { levels[it] = engine.layerVolume(it) ?: defaultLevel(it) }
+        // Nothing loaded: bring back the last mix, paused so that opening the app never makes a sound.
+        if (levels.isEmpty()) levels.putAll(normalizeMix(bound.savedMix))
+        bound.onAppAttached()
     }
 
     internal fun detach() {

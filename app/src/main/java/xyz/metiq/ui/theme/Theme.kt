@@ -40,7 +40,11 @@ private fun MetiqColorTokens.withDynamic(
     textSecondary = scheme.onSurface.copy(alpha = 0.50f),
     divider = scheme.onSurface.copy(alpha = 0.08f),
     subtleFill = scheme.onSurface.copy(alpha = 0.12f),
-    sliderActiveFill = scheme.onSurface.copy(alpha = 0.55f),
+    sliderActiveFill = scheme.primary.copy(alpha = 0.55f),
+    accent = scheme.primary,
+    onAccent = scheme.onPrimary,
+    brand = scheme.primary,
+    onBrand = scheme.onPrimary,
     logo = scheme.primary,
 )
 
