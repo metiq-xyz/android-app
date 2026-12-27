@@ -35,6 +35,7 @@ private fun MetiqColorTokens.withDynamic(
     background = if (darkTheme) scheme.surfaceContainerLowest else scheme.surfaceContainerHighest,
     foreground = if (darkTheme) scheme.surfaceContainer else scheme.surfaceContainerLow,
     cellBackground = scheme.surfaceContainerHigh,
+    raised = scheme.surfaceContainerHighest,
     textPrimary = scheme.onSurface,
     textSecondary = scheme.onSurface.copy(alpha = 0.50f),
     divider = scheme.onSurface.copy(alpha = 0.08f),
