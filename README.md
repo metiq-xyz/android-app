@@ -32,8 +32,8 @@
 # Metiq
 
 A no-nonsense noise app for focus, sleep, study, and relaxation. Colored noise
-(white, pink, brown, grey), natural ambient sounds you can layer into your own
-mixes, and binaural beats — with a sleep timer. Designed around two
+(white, pink, brown, grey), natural ambient sounds, binaural beats, and your own
+audio files, all mixable together — with a sleep timer. Designed around two
 non-negotiables: simplicity and battery efficiency.
 
 ## What it does
@@ -41,8 +41,10 @@ non-negotiables: simplicity and battery efficiency.
 - **Colored noise playback** — pre-rendered, seamless loops at -22 LUFS so every
   color sounds equally loud.
 - **Ambient sounds and mixes** — sea waves, rain, fire, birds, café, wind,
-  crickets, a water stream, and a train. Layer them at independent levels, start
-  from a quick mix, or save your own.
+  crickets, a water stream, and a train. Layer them with noise and binaural beats
+  at independent levels, start from a ready-made mix, or save your own.
+- **Your own sounds** — add your audio files and mix them with everything else.
+  They loop, and never leave your device.
 - **Binaural beats** — layer brainwave tones (Delta through Gamma) over any
   noise or ambient sound to nudge toward sleep, relaxation, or focus. Headphones
   needed.

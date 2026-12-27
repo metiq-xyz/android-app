@@ -1,0 +1,7 @@
+• L'écran d'accueil avec les cercles est de retour, plus soigné qu'avant
+• Mixez tout : bruit, sons d'ambiance et binauraux jouent ensemble
+• Ajoutez vos fichiers audio : ils tournent en boucle et restent sur l'appareil
+• Vos mix enregistrés à portée de main sur l'accueil
+• Le mix et le minuteur reviennent après la fermeture de l'app
+• Couleurs dynamiques aussi sur les boutons et interrupteurs
+• Corrigé : les fondus n'étaient pas toujours enregistrés

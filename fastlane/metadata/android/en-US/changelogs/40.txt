@@ -1,0 +1,7 @@
+• The orb home screen is back, more polished than before
+• Mix everything: noise, ambient sounds and binaural beats all play together
+• Add your own audio files. They loop and stay on your device
+• Saved mixes are one tap away on the home screen
+• Your mix and sleep timer come back after closing the app
+• Dynamic colors now reach buttons and switches
+• Fixed fade settings not always being saved

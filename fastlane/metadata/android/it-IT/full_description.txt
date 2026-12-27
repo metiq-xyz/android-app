@@ -10,17 +10,20 @@ Rumore colorato
 
 Suoni ambient
 • Onde del mare, pioggia, crepitio del fuoco, cinguettio di uccelli, atmosfera da caffè, vento, grilli, un ruscello e un treno.
-• Parti da un mix rapido oppure sovrapponi suoni ambientali nel tuo mix, regola ogni livello e salvalo.
+• Parti da un mix già pronto oppure sovrapponi i suoni nel tuo, regola ogni livello e salvalo.
 
 Battiti binaurali
 • Sovrapponi toni delta, theta, alpha, beta o gamma a qualsiasi suono — servono le cuffie.
 • Ogni banda favorisce uno stato mentale diverso: sonno profondo, meditazione, relax, concentrazione, prontezza.
 
+I tuoi suoni
+• Aggiungi i tuoi file audio e mixali con tutto il resto. Vanno in loop e non lasciano mai il dispositivo.
+
 Funzionalità
 • Quattro rumori colorati, nove suoni ambientali e cinque bande binaurali, in loop senza interruzioni.
-• Ascolta un colore di rumore o sovrapponi più suoni ambientali, con i battiti binaurali in aggiunta a entrambi.
+• Mixa tutto: colori di rumore, suoni ambientali, battiti binaurali e i tuoi file, tutti insieme.
 • Timer di spegnimento con preset rapidi e ore/minuti/secondi personalizzati.
-• Scegli cosa si apre all'avvio: rumore o ambiente.
+• Scegli cosa si apre all'avvio: la schermata principale o il tuo tipo di suono preferito.
 • Tema chiaro, scuro o di sistema e otto lingue disponibili.
 • Colori dinamici opzionali (Material You): l'app si colora in base allo sfondo del dispositivo (Android 12+).
 • Integrazione con la sessione multimediale: controlla la riproduzione da schermata di blocco, notifica o cuffie Bluetooth.

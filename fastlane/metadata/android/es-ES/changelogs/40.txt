@@ -1,0 +1,7 @@
+• Vuelve la pantalla de inicio con círculos, más pulida que antes
+• Mézclalo todo: ruido, sonidos ambientales y binaurales suenan a la vez
+• Añade tus archivos de audio: se repiten en bucle y no salen del dispositivo
+• Tus mezclas guardadas, a un toque en la pantalla de inicio
+• La mezcla y el temporizador vuelven tras cerrar la app
+• Los colores dinámicos llegan a botones e interruptores
+• Corregidos los fundidos que a veces no se guardaban

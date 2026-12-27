@@ -10,17 +10,20 @@ Ruído colorido
 
 Sons ambientes
 • Ondas do mar, chuva, fogo crepitando, pássaros cantando, ambiente de café, vento, grilos, um riacho e um trem.
-• Comece por uma mistura rápida ou sobreponha sons ambientes na sua própria mistura, ajuste cada nível e salve.
+• Comece por uma mistura pronta ou sobreponha sons na sua, ajuste cada nível e salve.
 
 Batidas binaurais
 • Sobreponha tons delta, theta, alfa, beta ou gama a qualquer som — fones de ouvido necessários.
 • Cada faixa induz um estado mental diferente: sono profundo, meditação, relaxamento, foco, atenção.
 
+Seus próprios sons
+• Adicione seus arquivos de áudio e misture-os com todo o resto. Eles tocam em loop e nunca saem do seu dispositivo.
+
 Recursos
 • Quatro ruídos coloridos, nove sons ambientes e cinco faixas binaurais, em loop contínuo.
-• Ouça uma cor de ruído ou sobreponha vários sons ambientes, com batidas binaurais por cima de qualquer um dos dois.
+• Misture tudo: cores de ruído, sons ambientes, batidas binaurais e seus próprios arquivos, tudo ao mesmo tempo.
 • Timer de sono com presets rápidos e horas/minutos/segundos personalizados.
-• Escolha o que abre ao iniciar: ruído ou ambiente.
+• Escolha o que abre ao iniciar: a tela inicial ou seu tipo de som favorito.
 • Tema claro, escuro ou do sistema e oito idiomas.
 • Cores dinâmicas opcionais (Material You): o app se colore com o seu papel de parede (Android 12+).
 • Integração com a sessão de mídia: controle a reprodução pela tela de bloqueio, notificação ou fone Bluetooth.

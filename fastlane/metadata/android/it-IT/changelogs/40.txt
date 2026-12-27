@@ -1,0 +1,7 @@
+• Torna la schermata principale con i cerchi, più curata di prima
+• Mixa tutto: rumore, suoni ambientali e binaurali suonano insieme
+• Aggiungi i tuoi file audio: vanno in loop e restano sul dispositivo
+• I mix salvati sono a un tocco nella schermata principale
+• Il mix e il timer tornano dopo aver chiuso l'app
+• I colori dinamici ora valgono anche per pulsanti e interruttori
+• Corrette le dissolvenze che a volte non venivano salvate

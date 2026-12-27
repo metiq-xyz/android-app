@@ -1,0 +1,7 @@
+• Wraca ekran główny z kółkami, bardziej dopracowany niż wcześniej
+• Miksuj wszystko: szum, dźwięki otoczenia i binauralne grają razem
+• Dodaj własne pliki audio: grają w pętli i zostają na urządzeniu
+• Zapisane miksy pod ręką na ekranie głównym
+• Miks i minutnik wracają po zamknięciu aplikacji
+• Dynamiczne kolory obejmują też przyciski i przełączniki
+• Naprawiono ustawienia przejść, które nie zawsze się zapisywały

@@ -1,6 +1,6 @@
 # Store images
 
-`scripts/store-images.py` builds the 7 phone screenshots and the feature graphic
+`scripts/store-images.py` builds the 8 phone screenshots and the feature graphic
 of every store locale, straight into `fastlane/metadata/android`. It takes real
 captures of the app in each language and puts them in Cristina's Figma layouts.
 
@@ -12,7 +12,8 @@ captures of the app in each language and puts them in Cristina's Figma layouts.
   once
 
 Capturing only ever talks to an emulator. It mutes it and swaps the app's
-settings while it works, then puts both back.
+settings, current mix and list of custom sounds while it works, then puts
+everything back. The custom sounds' own files are left alone.
 
 ## When the app's screens change
 
@@ -39,6 +40,7 @@ scripts/store-images.py render                   # new captions, same captures
 2. Copy the `en-US` block in `captions.json` to the new locale and translate it.
    Each string is one line of text. Lines that are too wide are shrunk, but the
    text next to the hand (`claims`) isn't: keep it short.
+   `custom.sounds` are the names of the made-up sounds in the captures.
 3. Run `scripts/store-images.py all xx-XX`.
 
 Optional settings for a locale:

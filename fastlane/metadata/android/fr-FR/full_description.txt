@@ -10,17 +10,20 @@ Bruits colorés
 
 Sons ambiants
 • Vagues de la mer, pluie, feu qui crépite, chants d'oiseaux, ambiance de café, vent, chants de grillons, ruisseau et train.
-• Partez d'un mix rapide ou superposez des sons d'ambiance dans votre propre mix, réglez chaque niveau et enregistrez-le.
+• Partez d'un mix tout prêt ou superposez des sons dans le vôtre, réglez chaque niveau et enregistrez-le.
 
 Battements binauraux
 • Superposez des tons delta, thêta, alpha, bêta ou gamma sous n'importe quel son — casque requis.
 • Chaque bande favorise un état mental différent : sommeil profond, méditation, détente, concentration, vigilance.
 
+Vos propres sons
+• Ajoutez vos fichiers audio et mixez-les avec tout le reste. Ils tournent en boucle et ne quittent jamais votre appareil.
+
 Fonctionnalités
 • Quatre bruits colorés, neuf sons ambiants et cinq bandes binaurales, en boucle sans coupure.
-• Écoutez une couleur de bruit ou superposez plusieurs sons d'ambiance, avec des battements binauraux par-dessus si vous le souhaitez.
+• Mixez tout : couleurs de bruit, sons d'ambiance, battements binauraux et vos propres fichiers, tous ensemble.
 • Minuteur de sommeil avec préréglages rapides et durée personnalisée (heures/minutes/secondes).
-• Choisissez ce qui s'ouvre au lancement : bruit ou ambiance.
+• Choisissez ce qui s'ouvre au lancement : l'écran d'accueil ou votre type de son préféré.
 • Thème clair, sombre ou système, et huit langues disponibles.
 • Couleurs dynamiques en option (Material You) : l'application se teinte selon votre fond d'écran (Android 12+).
 • Intégration à la session multimédia : contrôlez la lecture depuis l'écran de verrouillage, la notification ou votre casque Bluetooth.

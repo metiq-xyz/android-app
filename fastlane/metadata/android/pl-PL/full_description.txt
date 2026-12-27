@@ -10,17 +10,20 @@ Kolorowe szumy
 
 Dźwięki otoczenia
 • Fale morskie, deszcz, trzask ognia, śpiew ptaków, gwar kawiarni, wiatr, świerszcze, strumień i pociąg.
-• Zacznij od szybkiego miksu albo połącz dźwięki otoczenia we własny miks, ustaw poziom każdego z nich i zapisz go.
+• Zacznij od gotowego miksu albo połącz dźwięki we własny, ustaw poziom każdego z nich i zapisz go.
 
 Dudnienia binauralne
 • Nakładaj tony delta, theta, alfa, beta lub gamma na dowolny dźwięk — wymagane słuchawki.
 • Każde pasmo sprzyja innemu stanowi umysłu: głęboki sen, medytacja, relaks, skupienie, czujność.
 
+Własne dźwięki
+• Dodaj własne pliki audio i miksuj je z całą resztą. Grają w pętli i nigdy nie opuszczają urządzenia.
+
 Funkcje
 • Cztery kolorowe szumy, dziewięć dźwięków otoczenia i pięć pasm binauralnych, zapętlone bezszwowo.
-• Włącz jeden kolor szumu albo łącz kilka dźwięków otoczenia, a do tego dodaj dudnienia binauralne.
+• Miksuj wszystko: kolory szumu, dźwięki otoczenia, dudnienia binauralne i własne pliki, wszystko naraz.
 • Minutnik z szybkimi presetami oraz własnym czasem (godziny/minuty/sekundy).
-• Wybierz, co otwiera się przy starcie: szum lub otoczenie.
+• Wybierz, co otwiera się przy starcie: ekran główny lub ulubiony rodzaj dźwięku.
 • Motyw jasny, ciemny lub systemowy i osiem języków.
 • Opcjonalne dynamiczne kolory (Material You): aplikacja przyjmuje barwy tapety (Android 12+).
 • Integracja z sesją multimediów: steruj odtwarzaniem z ekranu blokady, powiadomienia lub słuchawek Bluetooth.

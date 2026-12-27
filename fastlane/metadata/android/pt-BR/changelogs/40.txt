@@ -1,0 +1,7 @@
+• A tela inicial com círculos está de volta, mais caprichada do que antes
+• Misture tudo: ruído, sons ambientes e binaurais tocam juntos
+• Adicione seus arquivos de áudio: tocam em loop e ficam no dispositivo
+• Suas misturas salvas a um toque na tela inicial
+• A mistura e o timer voltam depois de fechar o app
+• As cores dinâmicas agora valem para botões e chaves
+• Corrigido: os fades nem sempre eram salvos

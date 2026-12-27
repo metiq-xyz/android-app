@@ -10,17 +10,20 @@ Ruido de colores
 
 Sonidos ambientales
 • Olas del mar, lluvia, fuego crepitando, pájaros cantando, ambiente de cafetería, viento, grillos, un arroyo y un tren.
-• Empieza con una mezcla rápida o superpón sonidos ambientales en tu propia mezcla, ajusta cada nivel y guárdala.
+• Empieza con una mezcla ya preparada o superpón sonidos en la tuya, ajusta cada nivel y guárdala.
 
 Sonidos binaurales
 • Superpón tonos delta, theta, alfa, beta o gamma bajo cualquier sonido — se requieren auriculares.
 • Cada banda favorece un estado mental distinto: sueño profundo, meditación, relajación, concentración, alerta.
 
+Tus propios sonidos
+• Añade tus archivos de audio y mézclalos con todo lo demás. Se repiten en bucle y nunca salen de tu dispositivo.
+
 Funciones
 • Cuatro ruidos de colores, nueve sonidos ambientales y cinco bandas binaurales, en bucle continuo.
-• Escucha un color de ruido o superpón varios sonidos ambientales, con sonidos binaurales sobre cualquiera de los dos.
+• Mézclalo todo: colores de ruido, sonidos ambientales, sonidos binaurales y tus propios archivos, todo a la vez.
 • Temporizador de sueño con preajustes rápidos y horas/minutos/segundos personalizados.
-• Elige qué se abre al iniciar: ruido o ambiente.
+• Elige qué se abre al iniciar: la pantalla de inicio o tu tipo de sonido favorito.
 • Tema claro, oscuro o del sistema y ocho idiomas disponibles.
 • Colores dinámicos opcionales (Material You): la aplicación se tiñe con los colores de tu fondo de pantalla (Android 12+).
 • Integración con la sesión multimedia: controla la reproducción desde la pantalla de bloqueo, la notificación o tus auriculares Bluetooth.

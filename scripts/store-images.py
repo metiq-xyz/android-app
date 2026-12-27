@@ -14,6 +14,7 @@ import json
 import math
 import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -35,14 +36,31 @@ FASTLANE = ROOT / "fastlane/metadata/android"
 RES = ROOT / "app/src/main/res"
 APK = ROOT / "app/build/outputs/apk/play/debug/app-play-debug.apk"
 
-PACKAGE = "xyz.metiq"
+ACTIVITY = "xyz.metiq.MainActivity"
 SETTINGS_FILE = "files/datastore/metiq_settings.preferences_pb"
-SETTINGS_BACKUP = CAPTURES / "settings-backup.pb"
-SHOTS = ("noise", "binaural", "timer", "ambient", "save-mix")
+SESSION_FILE = "shared_prefs/session.xml"
+CUSTOM_SOUNDS_FILE = "shared_prefs/custom_sounds.xml"
+REPLACED_FILES = (SETTINGS_FILE, SESSION_FILE, CUSTOM_SOUNDS_FILE)
+BACKUP = CAPTURES / "backup"
+SHOTS = ("home", "mix", "noise", "ambient", "binaural", "custom", "timer")
+
+# The mix on every screen, with a bit of everything. The user's own sounds are named in captions.json,
+# and all play this file.
+DEMO_SOUND = ROOT / "app/src/main/assets/audio/ambient/stream.ogg"
+DEMO_SOUND_ID = "custom_store"
+DEMO_MIX = {"brown": 0.6, "rain": 0.45, "fire": 0.8, "theta": 0.3, f"{DEMO_SOUND_ID}0": 0.5}
 
 
 def fail(message):
     sys.exit(f"error: {message}")
+
+
+def debug_package():
+    """The built app's id, which can have a suffix in debug builds."""
+    metadata = APK.parent / "output-metadata.json"
+    if not metadata.exists():
+        fail("build the app first, without --no-build")
+    return json.loads(metadata.read_text())["applicationId"]
 
 
 def app_language(locale):
@@ -54,7 +72,8 @@ def app_language(locale):
 
 
 class Device:
-    def __init__(self):
+    def __init__(self, package):
+        self.package = package
         listed = subprocess.run(["adb", "devices"], capture_output=True, text=True, check=True).stdout
         emulators = re.findall(r"^(emulator-\d+)\s+device$", listed, re.M)
         # Never a real phone: capturing replaces the app's settings and mutes the device.
@@ -100,23 +119,60 @@ class Device:
         x, y = self.find(label)
         self.shell(f"input tap {x} {y}")
 
-    def screenshot(self, path):
+    def screenshot(self, path, still=None, timeout=60):
+        """Saves the screen, once the area in still (if any) has stopped moving."""
         path.parent.mkdir(parents=True, exist_ok=True)
-        image = Image.open(io.BytesIO(self.adb("exec-out", "screencap", "-p")))
-        image.convert("RGB").save(path)
+        deadline = time.monotonic() + timeout
+        previous = None
+        while True:
+            image = Image.open(io.BytesIO(self.adb("exec-out", "screencap", "-p"))).convert("RGB")
+            area = image.crop(still) if still else None
+            if not still or (previous and not ImageChops.difference(area, previous).getbbox()):
+                break
+            if time.monotonic() > deadline:
+                fail(f"the screen never settled for {path.name}")
+            previous = area
+            time.sleep(0.3)
+        image.save(path)
 
-    def read_settings(self):
-        return self.adb("exec-out", f"run-as {PACKAGE} cat {SETTINGS_FILE}")
+    def read_file(self, path):
+        """One of the app's files, or None if there isn't one."""
+        if self.shell(f"run-as {self.package} ls {path} 2>/dev/null") != path:
+            return None
+        return self.adb("exec-out", f"run-as {self.package} cat {path}")
 
-    def write_settings(self, data):
-        """Replaces the app's settings. The app must not be running."""
+    def write_file(self, path, data):
+        """Replaces one of the app's files, or deletes it if data is None. The app must not be running."""
+        if data is None:
+            self.shell(f"run-as {self.package} rm -f {path}")
+            return
         with tempfile.NamedTemporaryFile() as file:
             file.write(data)
             file.flush()
             os.chmod(file.name, 0o644)
-            self.adb("push", file.name, "/data/local/tmp/store-images.pb")
-        self.shell(f"run-as {PACKAGE} cp /data/local/tmp/store-images.pb {SETTINGS_FILE}")
-        self.shell("rm /data/local/tmp/store-images.pb")
+            self.adb("push", file.name, "/data/local/tmp/store-images")
+        self.shell(f"run-as {self.package} mkdir -p {os.path.dirname(path)}")
+        self.shell(f"run-as {self.package} cp /data/local/tmp/store-images {path}")
+        self.shell("rm /data/local/tmp/store-images")
+
+
+def back_up(device):
+    if BACKUP.exists():  # a previous run died before restoring: keep its backup
+        return
+    files = {path: device.read_file(path) for path in REPLACED_FILES}
+    partial = BACKUP.with_name("backup-partial")
+    partial.mkdir(exist_ok=True)
+    for path, data in files.items():
+        if data is not None:
+            (partial / os.path.basename(path)).write_bytes(data)
+    partial.rename(BACKUP)
+
+
+def restore(device):
+    for path in REPLACED_FILES:
+        saved = BACKUP / os.path.basename(path)
+        device.write_file(path, saved.read_bytes() if saved.exists() else None)
+    shutil.rmtree(BACKUP)
 
 
 def western_digits(text):
@@ -163,73 +219,84 @@ def encode_settings(values):
     return out
 
 
-def start_app(device, language, screen):
+def encode_shared_prefs(values):
+    rows = "".join(f'<string name="{escape(name)}">{escape(value)}</string>' for name, value in values.items())
+    return f"<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>{rows}</map>".encode()
+
+
+def start_app(device, language, custom_sounds):
     now = int(time.time() * 1000)
-    device.shell(f"am force-stop {PACKAGE}")
-    device.write_settings(
+    device.shell(f"am force-stop {device.package}")
+    device.write_file(
+        SETTINGS_FILE,
         encode_settings(
             {
                 "language_tag": language,
-                "startup_screen": screen,
+                "startup_screen": "HOME",
                 "theme_preference": "DARK",
                 "dynamic_colors_enabled": False,
                 "particles_enabled": True,
-                # No dialogs or hints on top of the screens.
-                "volume_drag_learned": True,
+                # No dialogs on top of the screens.
                 "whats_new_seen_version": 2**31 - 1,
                 "rate_launch_count": 1,
                 "rate_first_launch_millis": now,
                 "rate_last_prompt_millis": now,
             }
-        )
+        ),
     )
-    device.shell(f"am start -W -n {PACKAGE}/.MainActivity")
+    ids = [f"{DEMO_SOUND_ID}{i}" for i in range(len(custom_sounds))]
+    device.write_file(CUSTOM_SOUNDS_FILE, encode_shared_prefs({"order": ",".join(ids), **dict(zip(ids, custom_sounds))}))
+    # The app comes back to the mix it was closed with.
+    mix = ",".join(f"{sound}:{level}" for sound, level in DEMO_MIX.items())
+    device.write_file(SESSION_FILE, encode_shared_prefs({"mix": mix}))
+    device.shell(f"am start -W -n {device.package}/{ACTIVITY}")
 
 
-def capture_locale(device, locale):
+def capture_locale(device, locale, captions):
     language = app_language(locale)
     if not (RES / f"values-{language}").exists() and language != "en":
         fail(f"{locale}: the app has no values-{language}/strings.xml")
     s = app_strings(language)
     settle = 2.5  # fades and the first particles
 
-    def shoot(name):
+    def shoot(name, still=None):
         time.sleep(settle)
-        device.screenshot(CAPTURES / locale / f"{name}.png")
+        device.screenshot(CAPTURES / locale / f"{name}.png", still)
 
-    start_app(device, language, "NOISE")
-    device.tap(s["color_brown"])
-    device.find(s["timer_label"])
+    start_app(device, language, captions["custom"]["sounds"])
+    device.find(s["mix_cabin"])  # the mixes the app comes with, added at the first launch
+    time.sleep(1)
+    device.tap(s["mix_panel_play_cd"])
+    device.find(s["mix_panel_pause_cd"])
+    # The names of the sounds scroll by, resting at their start. The bars next to them never stop.
+    _, y = device.find(s["mix_unsaved_title"])
+    shoot("home", still=(320, y + 30, 760, y + 90))
+    device.tap(s["category_noise"])
+    device.find(s["section_in_mix"])
     shoot("noise")
-    device.tap(s["category_binaural"])
-    device.tap(s["binaural_beta"])
-    shoot("binaural")
+    for name in ("ambient", "binaural", "custom"):
+        device.tap(s[f"category_{name}"])
+        shoot(name)
+    device.tap(s["section_in_mix"])
+    shoot("mix")
     device.shell("input keyevent BACK")
+    time.sleep(1)
     device.tap(s["timer_label"])
     device.tap("45m")
     shoot("timer")
 
-    start_app(device, language, "AMBIENT")
-    device.tap(s["mix_cabin"])
-    device.find(s["timer_label"])
-    shoot("ambient")
-    # Only a mix that isn't a preset can be saved.
-    device.tap(s["ambient_birds"])
-    time.sleep(1)
-    device.tap(s["mix_save_cd"])
-    device.find(s["mix_save_title"])
-    shoot("save-mix")
 
-
-def capture(locales, build):
-    device = Device()
+def capture(locales, captions, build):
     if build:
         subprocess.run(["./gradlew", "-q", ":app:assemblePlayDebug"], cwd=ROOT, check=True)
+    device = Device(debug_package())
+    if build:
         device.adb("install", "-r", str(APK))
 
     CAPTURES.mkdir(parents=True, exist_ok=True)
-    if not SETTINGS_BACKUP.exists():  # else a previous run died before restoring: keep its backup
-        SETTINGS_BACKUP.write_bytes(device.read_settings())
+    device.shell(f"am force-stop {device.package}")
+    back_up(device)
+    demo_sounds = {f"no_backup/custom/{DEMO_SOUND_ID}{i}" for l in locales for i in range(len(captions[l]["custom"]["sounds"]))}
     demo_allowed = device.shell("settings get global sysui_demo_allowed")
     volume = re.search(r"volume is (\d+)", device.shell("cmd media_session volume --stream 3 --get"))[1]
     demo = "am broadcast -a com.android.systemui.demo -e command"
@@ -245,17 +312,20 @@ def capture(locales, build):
             "notifications -e visible false",
         ):
             device.shell(f"{demo} {command}")
+        for path in demo_sounds:
+            device.write_file(path, DEMO_SOUND.read_bytes())
         for locale in locales:
             print(f"capturing {locale}", flush=True)
-            capture_locale(device, locale)
+            capture_locale(device, locale, captions[locale])
     finally:
         device.shell(f"{demo} exit")
         allowed = "delete global sysui_demo_allowed" if demo_allowed == "null" else f"put global sysui_demo_allowed {demo_allowed}"
         device.shell(f"settings {allowed}")
-        device.shell(f"am force-stop {PACKAGE}")
-        device.write_settings(SETTINGS_BACKUP.read_bytes())
+        device.shell(f"am force-stop {device.package}")
+        for path in demo_sounds:
+            device.write_file(path, None)
+        restore(device)
         device.shell(f"cmd media_session volume --stream 3 --set {volume}")
-        SETTINGS_BACKUP.unlink()
 
 
 # --- Rendering ---------------------------------------------------------------------------------
@@ -282,9 +352,9 @@ COVER_PHONE_WIDTH = 183.94
 COVER_PHONES = (
     ("binaural", 691.5, 188.9),
     ("noise", 557, 364.5),
-    ("ambient", 369, 5.8),
+    ("home", 369, 5.8),
     ("timer", 507, -172.3),
-    ("save-mix", 817, -18.6),
+    ("mix", 817, -18.6),
 )
 
 
@@ -344,7 +414,7 @@ def place_rotated(image, size, angle, pivot, offset=(0, 0)):
 def hand_layer(locale, pivot):
     corners = [rotation(HAND_ANGLE) @ (np.array(c) + HAND_OFFSET) + pivot for c in HAND_SCREEN]
     # Drawn at double size and reduced, to keep the app's small text crisp.
-    capture = load_capture(locale, "ambient")
+    capture = load_capture(locale, "home")
     w, h = capture.size
     equations, values = [], []
     for (x, y), (u, v) in zip([c * 2 for c in corners], ((0, 0), (w, 0), (w, h), (0, h))):
@@ -447,17 +517,13 @@ def render_locale(locale, captions):
     hero_right = template("screen")
     hero_right.alpha_composite(hand_layer(locale, HAND_PIVOTS[1]))
 
+    high_phone = lambda shot: phone_layer(locale, [(shot, 90, 533, 901)])
     low_phone = lambda shot: phone_layer(locale, [(shot, 90, -61, 901)], fade=(550, 776))
     screenshots = [
         hero,
         hero_right,
-        titled_screenshot(captions, "noise", phone_layer(locale, [("noise", 90, 533, 901)])),
-        titled_screenshot(captions, "timer", low_phone("timer")),
-        titled_screenshot(
-            captions, "tabs", phone_layer(locale, [("noise", 88, 321, 720), ("ambient", 272, 108, 720)], fade=(558, 1357))
-        ),
-        titled_screenshot(captions, "ambient", phone_layer(locale, [("ambient", 90, 533, 901)])),
-        titled_screenshot(captions, "binaural", low_phone("binaural")),
+        *(titled_screenshot(captions, shot, high_phone(shot)) for shot in ("mix", "noise", "ambient", "binaural", "custom")),
+        titled_screenshot(captions, "timer", low_phone("timer")),  # it's a sheet at the bottom
     ]
 
     images = FASTLANE / locale / "images"
@@ -506,7 +572,7 @@ def main():
     locales = args.locales or list(captions)
 
     if args.step in ("all", "capture"):
-        capture(locales, build=not args.no_build)
+        capture(locales, captions, build=not args.no_build)
     if args.step in ("all", "render"):
         global FONT_ENV
         with tempfile.TemporaryDirectory() as folder:

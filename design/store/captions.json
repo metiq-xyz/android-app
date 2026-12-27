@@ -2,25 +2,36 @@
   "en-US": {
     "claims": ["No ads.", "No tracking.", "Fully offline."],
     "license": ["Open source under GPL v3."],
+    "mix": {
+      "title": ["Mix everything.", "Set every volume."],
+      "text": [
+        "Layer noise, ambient sounds,",
+        "binaural beats and your own files."
+      ]
+    },
     "noise": {
       "title": ["Pick a noise.", "It starts instantly."],
       "text": ["Choose between pink,", "brown, white, or grey noise."]
     },
-    "timer": {
-      "title": ["Choose how long", "you want to listen."],
-      "text": ["Set a timer for reading,", "work, naps, or sleep."]
-    },
-    "tabs": {
-      "title": ["Noise or ambiance.", "One tap away."],
-      "text": ["Switch between noise and", "ambient sounds anytime."]
-    },
     "ambient": {
-      "title": ["Choose a preset or", "create your own."],
+      "title": ["Layer ambient", "sounds."],
       "text": ["Rain, cafes, trains, fire,", "birds, wind, and more."]
     },
     "binaural": {
       "title": ["Listen to", "binaural beats."],
       "text": ["Choose from Alpha, Beta,", "Theta, Delta, and Gamma."]
+    },
+    "custom": {
+      "title": ["Add your", "own sounds."],
+      "text": [
+        "Your audio files play in a loop",
+        "and never leave your device."
+      ],
+      "sounds": ["Ceiling fan", "Cat purring", "Old clock"]
+    },
+    "timer": {
+      "title": ["Choose how long", "you want to listen."],
+      "text": ["Set a timer for reading,", "work, naps, or sleep."]
     },
     "cover": [
       "No ads.",
@@ -32,23 +43,19 @@
   "it-IT": {
     "claims": ["Niente pubblicità.", "Senza tracking.", "100% offline."],
     "license": ["Open source con", "licenza GPL v3."],
+    "mix": {
+      "title": ["Mixa tutto.", "Regola ogni volume."],
+      "text": [
+        "Unisci rumore, suoni ambientali,",
+        "battiti binaurali e i tuoi file."
+      ]
+    },
     "noise": {
       "title": ["Scegli un rumore.", "Inizia subito."],
       "text": ["Scegli tra rumore rosa,", "marrone, bianco o grigio."]
     },
-    "timer": {
-      "title": ["Scegli per quanto", "tempo ascoltare."],
-      "text": [
-        "Imposta un timer per leggere,",
-        "lavorare, fare un pisolino o dormire."
-      ]
-    },
-    "tabs": {
-      "title": ["Rumore o atmosfera.", "Cambia con un tocco."],
-      "text": ["Passa dal rumore ai suoni ambientali", "in qualsiasi momento."]
-    },
     "ambient": {
-      "title": ["Scegli un preset", "o creane uno tuo."],
+      "title": ["Combina i suoni", "ambientali."],
       "text": [
         "Pioggia, caffetterie, treni, fuoco,",
         "uccelli, vento e altro ancora."
@@ -57,6 +64,21 @@
     "binaural": {
       "title": ["Ascolta i", "battiti binaurali."],
       "text": ["Scegli tra Alpha, Beta,", "Theta, Delta e Gamma."]
+    },
+    "custom": {
+      "title": ["Aggiungi", "i tuoi suoni."],
+      "text": [
+        "I tuoi file audio vanno in loop",
+        "e restano sul tuo dispositivo."
+      ],
+      "sounds": ["Ventilatore", "Fusa del gatto", "Vecchio orologio"]
+    },
+    "timer": {
+      "title": ["Scegli per quanto", "tempo ascoltare."],
+      "text": [
+        "Imposta un timer per leggere,",
+        "lavorare, fare un pisolino o dormire."
+      ]
     },
     "cover": [
       "Nessuna pubblicità.",
@@ -73,9 +95,32 @@
       "conexión."
     ],
     "license": ["Código abierto bajo la", "licencia GPL v3."],
+    "mix": {
+      "title": ["Mézclalo todo.", "Ajusta cada volumen."],
+      "text": [
+        "Combina ruido, sonidos ambientales,",
+        "binaurales y tus propios archivos."
+      ]
+    },
     "noise": {
       "title": ["Elige un ruido.", "Empieza al instante."],
       "text": ["Elige entre ruido rosa,", "marrón, blanco o gris."]
+    },
+    "ambient": {
+      "title": ["Combina sonidos", "ambientales."],
+      "text": ["Lluvia, cafeterías, trenes,", "fuego, pájaros, viento y más."]
+    },
+    "binaural": {
+      "title": ["Escucha ritmos", "binaurales."],
+      "text": ["Elige entre Alpha, Beta,", "Theta, Delta y Gamma."]
+    },
+    "custom": {
+      "title": ["Añade tus", "propios sonidos."],
+      "text": [
+        "Tus archivos de audio suenan en bucle",
+        "y no salen de tu dispositivo."
+      ],
+      "sounds": ["Ventilador", "Ronroneo del gato", "Reloj antiguo"]
     },
     "timer": {
       "title": ["Elige cuánto tiempo", "quieres escuchar."],
@@ -83,21 +128,6 @@
         "Configura un temporizador para leer,",
         "trabajar, dormir una siesta o dormir."
       ]
-    },
-    "tabs": {
-      "title": ["Ruido o ambiente.", "A un toque de distancia."],
-      "text": [
-        "Cambia entre ruido y sonidos",
-        "ambientales en cualquier momento."
-      ]
-    },
-    "ambient": {
-      "title": ["Elige un preset", "o crea el tuyo."],
-      "text": ["Lluvia, cafeterías, trenes,", "fuego, pájaros, viento y más."]
-    },
-    "binaural": {
-      "title": ["Escucha ritmos", "binaurales."],
-      "text": ["Elige entre Alpha, Beta,", "Theta, Delta y Gamma."]
     },
     "cover": [
       "Sin anuncios.",
@@ -109,9 +139,32 @@
   "fr-FR": {
     "claims": ["Sans publicité.", "Sans suivi.", "Entièrement", "hors ligne."],
     "license": ["Open source sous", "licence GPL v3."],
+    "mix": {
+      "title": ["Mixez tout.", "Réglez chaque volume."],
+      "text": [
+        "Superposez bruit, sons d'ambiance,",
+        "battements binauraux et vos fichiers."
+      ]
+    },
     "noise": {
       "title": ["Choisissez un bruit.", "Démarrage immédiat."],
       "text": ["Choisissez entre le bruit rose,", "brun, blanc ou gris."]
+    },
+    "ambient": {
+      "title": ["Superposez des", "sons d'ambiance."],
+      "text": ["Pluie, cafés, trains, feu,", "oiseaux, vent et plus encore."]
+    },
+    "binaural": {
+      "title": ["Écoutez des", "battements binauraux."],
+      "text": ["Choisissez entre Alpha, Bêta,", "Thêta, Delta et Gamma."]
+    },
+    "custom": {
+      "title": ["Ajoutez vos", "propres sons."],
+      "text": [
+        "Vos fichiers audio tournent en boucle",
+        "et restent sur votre appareil."
+      ],
+      "sounds": ["Ventilateur", "Ronron du chat", "Vieille horloge"]
     },
     "timer": {
       "title": ["Choisissez la", "durée d'écoute."],
@@ -119,18 +172,6 @@
         "Réglez un minuteur pour lire,",
         "travailler, faire une sieste ou dormir."
       ]
-    },
-    "tabs": {
-      "title": ["Bruit ou ambiance.", "En un seul geste."],
-      "text": ["Passez du bruit aux sons", "d'ambiance à tout moment."]
-    },
-    "ambient": {
-      "title": ["Choisissez un preset", "ou créez le vôtre."],
-      "text": ["Pluie, cafés, trains, feu,", "oiseaux, vent et plus encore."]
-    },
-    "binaural": {
-      "title": ["Écoutez des", "battements binauraux."],
-      "text": ["Choisissez entre Alpha, Bêta,", "Thêta, Delta et Gamma."]
     },
     "cover": [
       "Sans publicité.",
@@ -142,9 +183,32 @@
   "pt-BR": {
     "claims": ["Sem anúncios.", "Sem rastreamento.", "100% offline."],
     "license": ["Código aberto sob", "a licença GPL v3."],
+    "mix": {
+      "title": ["Misture tudo.", "Ajuste cada volume."],
+      "text": [
+        "Combine ruído, sons ambientes,",
+        "batidas binaurais e seus arquivos."
+      ]
+    },
     "noise": {
       "title": ["Escolha um ruído.", "Começa de imediato."],
       "text": ["Escolha entre ruído rosa,", "marrom, branco ou cinza."]
+    },
+    "ambient": {
+      "title": ["Combine sons", "ambientes."],
+      "text": ["Chuva, cafés, trens, fogo,", "pássaros, vento e muito mais."]
+    },
+    "binaural": {
+      "title": ["Ouça batidas", "binaurais."],
+      "text": ["Escolha entre Alpha, Beta,", "Theta, Delta e Gamma."]
+    },
+    "custom": {
+      "title": ["Adicione seus", "próprios sons."],
+      "text": [
+        "Seus arquivos de áudio tocam em loop",
+        "e não saem do seu dispositivo."
+      ],
+      "sounds": ["Ventilador de teto", "Ronronar do gato", "Relógio antigo"]
     },
     "timer": {
       "title": ["Escolha por quanto", "tempo quer ouvir."],
@@ -152,18 +216,6 @@
         "Defina um temporizador para ler,",
         "trabalhar, tirar um cochilo ou dormir."
       ]
-    },
-    "tabs": {
-      "title": ["Ruído ou ambiente.", "Com um toque."],
-      "text": ["Alterne entre ruído e sons", "ambientes a qualquer momento."]
-    },
-    "ambient": {
-      "title": ["Escolha um preset", "ou crie o seu."],
-      "text": ["Chuva, cafés, trens, fogo,", "pássaros, vento e muito mais."]
-    },
-    "binaural": {
-      "title": ["Ouça batidas", "binaurais."],
-      "text": ["Escolha entre Alpha, Beta,", "Theta, Delta e Gamma."]
     },
     "cover": [
       "Sem anúncios.",
@@ -175,23 +227,19 @@
   "pl-PL": {
     "claims": ["Bez reklam.", "Bez śledzenia.", "W pełni offline."],
     "license": ["Open source na", "licencji GPL v3."],
+    "mix": {
+      "title": ["Miksuj wszystko.", "Ustaw każdą głośność."],
+      "text": [
+        "Łącz szum, dźwięki otoczenia,",
+        "dudnienia binauralne i własne pliki."
+      ]
+    },
     "noise": {
       "title": ["Wybierz szum.", "Zaczyna się od razu."],
       "text": ["Wybierz szum różowy,", "brązowy, biały lub szary."]
     },
-    "timer": {
-      "title": ["Wybierz, jak długo", "chcesz słuchać."],
-      "text": ["Ustaw timer do czytania,", "pracy, drzemki lub snu."]
-    },
-    "tabs": {
-      "title": ["Szum lub otoczenie.", "Jedno dotknięcie."],
-      "text": [
-        "Przełączaj się między szumem a dźwiękami",
-        "otoczenia w dowolnym momencie."
-      ]
-    },
     "ambient": {
-      "title": ["Wybierz preset", "lub stwórz własny."],
+      "title": ["Łącz dźwięki", "otoczenia."],
       "text": [
         "Deszcz, kawiarnie, pociągi, ogień,",
         "ptaki, wiatr i nie tylko."
@@ -200,6 +248,18 @@
     "binaural": {
       "title": ["Słuchaj dudnień", "binauralnych."],
       "text": ["Wybierz Alpha, Beta, Theta,", "Delta lub Gamma."]
+    },
+    "custom": {
+      "title": ["Dodaj", "własne dźwięki."],
+      "text": [
+        "Twoje pliki audio grają w pętli",
+        "i zostają na Twoim urządzeniu."
+      ],
+      "sounds": ["Wentylator", "Mruczenie kota", "Stary zegar"]
+    },
+    "timer": {
+      "title": ["Wybierz, jak długo", "chcesz słuchać."],
+      "text": ["Ustaw timer do czytania,", "pracy, drzemki lub snu."]
     },
     "cover": [
       "Bez reklam. W pełni",
@@ -212,25 +272,30 @@
     "font": "Noto Sans CJK SC",
     "claims": ["无广告 无追踪", "完全离线"],
     "license": ["基于 GPL v3 开源许可证发布"],
+    "mix": {
+      "title": ["混合一切声音，", "音量逐一调节"],
+      "text": ["叠加噪音、环境音、", "双耳差频和你自己的音频"]
+    },
     "noise": {
       "title": ["选择一种噪音，", "立即播放"],
       "text": ["可选择粉噪音、棕噪音、", "白噪音或灰噪音"]
     },
-    "timer": {
-      "title": ["选择想要聆听的时长"],
-      "text": ["为阅读、工作、", "小睡或睡眠设置计时器"]
-    },
-    "tabs": {
-      "title": ["噪音或环境音，", "一键切换"],
-      "text": ["随时在噪音和环境音之间切换"]
-    },
     "ambient": {
-      "title": ["选择预设，", "或创建自己的"],
+      "title": ["叠加多种环境音"],
       "text": ["雨声、咖啡馆、火车、篝火、鸟鸣、风声等"]
     },
     "binaural": {
       "title": ["聆听双耳差频"],
       "text": ["可选择 Alpha、Beta、", "Theta、Delta 或 Gamma"]
+    },
+    "custom": {
+      "title": ["添加你自己的声音"],
+      "text": ["你的音频文件循环播放，", "且仅保存在你的设备上"],
+      "sounds": ["吊扇", "猫咪呼噜", "老式时钟"]
+    },
+    "timer": {
+      "title": ["选择想要聆听的时长"],
+      "text": ["为阅读、工作、", "小睡或睡眠设置计时器"]
     },
     "cover": ["无广告 完全离线", "你的全新环境音生成器"]
   },
@@ -240,6 +305,13 @@
     "scale": 0.82,
     "claims": ["بدون إعلانات.", "بدون تتبّع.", "يعمل بلا إنترنت."],
     "license": ["مفتوح المصدر بموجب", "ترخيص GPL v3."],
+    "mix": {
+      "title": ["امزج كل الأصوات.", "واضبط مستوى كل منها."],
+      "text": [
+        "ادمج الضوضاء والأصوات المحيطة",
+        "والنغمات الثنائية وملفاتك الخاصة."
+      ]
+    },
     "noise": {
       "title": ["اختر نوع الضوضاء،", "وتبدأ فورًا."],
       "text": [
@@ -247,16 +319,8 @@
         "البيضاء، أو الرمادية."
       ]
     },
-    "timer": {
-      "title": ["اختر المدة التي تريد", "الاستماع خلالها."],
-      "text": ["اضبط مؤقتًا للقراءة، أو العمل، أو", "القيلولة، أو النوم."]
-    },
-    "tabs": {
-      "title": ["ضوضاء أم أجواء؟", "بضغطة واحدة."],
-      "text": ["يمكنك التبديل بين الضوضاء", "والأصوات المحيطة في أي وقت."]
-    },
     "ambient": {
-      "title": ["اختر الإعدادات الجاهزة أو", "أنشئ إعداداتك الخاصة."],
+      "title": ["ادمج الأصوات", "المحيطة."],
       "text": [
         "المطر، وأصوات المقاهي، والقطار، وصوت النار،",
         "وأصوات الطيور، والرياح، والمزيد."
@@ -265,6 +329,15 @@
     "binaural": {
       "title": ["استمع إلى", "النغمات الثنائية."],
       "text": ["اختر من بين ألفا، وبيتا، وثيتا، ودلتا، وغاما."]
+    },
+    "custom": {
+      "title": ["أضف أصواتك", "الخاصة."],
+      "text": ["تتكرر ملفاتك الصوتية تلقائيًا", "وتبقى على جهازك."],
+      "sounds": ["مروحة السقف", "خرخرة القطة", "ساعة قديمة"]
+    },
+    "timer": {
+      "title": ["اختر المدة التي تريد", "الاستماع خلالها."],
+      "text": ["اضبط مؤقتًا للقراءة، أو العمل، أو", "القيلولة، أو النوم."]
     },
     "cover": [
       "بدون إعلانات. يعمل بالكامل",
