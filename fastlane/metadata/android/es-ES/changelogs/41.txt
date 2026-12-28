@@ -1,0 +1,2 @@
+• El fondo del tema oscuro es un poco más claro, ya no casi negro
+• Los colores dinámicos siguen mejor la paleta de tu fondo de pantalla también en el fondo de la app, en claro y en oscuro

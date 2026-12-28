@@ -1,0 +1,2 @@
+• The dark theme's background is a little lighter, no longer almost black
+• Dynamic colors follow your wallpaper's palette better on the app's background too, in light and dark

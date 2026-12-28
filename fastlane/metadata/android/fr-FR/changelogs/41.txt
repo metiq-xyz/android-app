@@ -1,0 +1,2 @@
+• Le fond du thème sombre est un peu plus clair, il n'est plus presque noir
+• Les couleurs dynamiques suivent mieux la palette de votre fond d'écran, y compris pour le fond de l'app, en clair comme en sombre
