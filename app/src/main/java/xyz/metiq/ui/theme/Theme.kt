@@ -10,6 +10,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 
 val LocalMetiqColors = compositionLocalOf { MetiqColors.Dark }
@@ -32,8 +33,8 @@ private fun MetiqColorTokens.withDynamic(
     scheme: ColorScheme,
     darkTheme: Boolean,
 ): MetiqColorTokens = copy(
-    background = if (darkTheme) scheme.surfaceContainerLowest else scheme.surfaceContainerHighest,
-    foreground = if (darkTheme) scheme.surfaceContainer else scheme.surfaceContainerLow,
+    background = scheme.surface,
+    foreground = scheme.surfaceContainer,
     cellBackground = scheme.surfaceContainerHigh,
     raised = scheme.surfaceContainerHighest,
     textPrimary = scheme.onSurface,

@@ -73,7 +73,7 @@ object MetiqColors {
     private val BinauralGamma = Color(0xFFDF6478)
 
     val Dark = MetiqColorTokens(
-        background = Color(0xFF111010),
+        background = Color(0xFF171616),
         foreground = Color(0xFF222121),
         cellBackground = Color(0xFF2E2C2D),
         raised = Color(0xFF383637),
