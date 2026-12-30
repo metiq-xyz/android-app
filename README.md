@@ -56,8 +56,8 @@ non-negotiables: simplicity and battery efficiency.
   `AudioTrack`, with a small memory and CPU footprint.
 - **Familiar media controls** — lock screen, notification, and Bluetooth headset
   transport buttons all work the way you'd expect.
-- **Eight languages out of the box** — English, Italian, Spanish, French,
-  Portuguese, Polish, Chinese (Simplified), Arabic.
+- **Nine languages out of the box** — English, Italian, Spanish, French,
+  Portuguese, Polish, Chinese (Simplified), Arabic, Persian.
 - **Free, forever** — Metiq is free and will stay free. If you'd like to support
   the project, you can [sponsor us on GitHub](https://github.com/sponsors/metiq-xyz),
   [buy us a coffee on Ko-fi](https://ko-fi.com/metiq), or
