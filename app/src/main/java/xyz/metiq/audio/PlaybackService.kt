@@ -1,7 +1,10 @@
 package xyz.metiq.audio
 
 import android.app.Service
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
@@ -9,6 +12,7 @@ import android.os.Binder
 import android.os.IBinder
 import android.os.SystemClock
 import androidx.annotation.OptIn
+import androidx.core.content.ContextCompat
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaSession
@@ -71,7 +75,7 @@ class PlaybackService : MediaSessionService() {
     }
 
     private val engineBinder = EngineBinder()
-
+    
     private val focusChangeListener = AudioManager.OnAudioFocusChangeListener { change ->
         when (change) {
             AudioManager.AUDIOFOCUS_LOSS -> {
@@ -79,6 +83,15 @@ class PlaybackService : MediaSessionService() {
             }
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT,
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
+                player.notifyPausedExternally()
+            }
+        }
+    }
+
+
+    private val noisyReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY) {
                 player.notifyPausedExternally()
             }
         }
@@ -116,6 +129,12 @@ class PlaybackService : MediaSessionService() {
             .setWillPauseWhenDucked(false)
             .setOnAudioFocusChangeListener(focusChangeListener)
             .build()
+        ContextCompat.registerReceiver(
+            this,
+            noisyReceiver,
+            IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY),
+            ContextCompat.RECEIVER_EXPORTED,
+        )
 
         PcmStore.preloadAll(this)
 
@@ -141,6 +160,7 @@ class PlaybackService : MediaSessionService() {
     }
 
     override fun onDestroy() {
+        unregisterReceiver(noisyReceiver)
         serviceScope.cancel()
         abandonAudioFocus()
         session?.run {
