@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_noise">نویز</string>
+    <string name="category_ambient">محیطی</string>
+
+    <!-- Ambient mixer -->
+    <string name="ambient_seawaves">موج دریا</string>
+    <string name="ambient_rain">باران</string>
+    <string name="ambient_fire">صدای ترق‌ترق آتش</string>
+    <string name="ambient_birds">آواز پرندگان</string>
+    <string name="ambient_cafe">فضای کافه</string>
+    <string name="ambient_wind">باد</string>
+    <string name="ambient_crickets">جیرجیرک‌ها</string>
+    <string name="ambient_stream">جوی آب</string>
+    <string name="ambient_train">قطار</string>
+
+    <!-- Binaural beats (Tones tab). Band names are the same worldwide; the feel word
+         under each hints at the mental state it nudges toward. -->
+    <string name="category_binaural">باینورال</string>
+    <!-- Notification suffix when a binaural beat plays; %1$s is the band's Greek letter -->
+    <string name="binaural_noti_label">باینورال %1$s</string>
+    <string name="binaural_delta_feel">خواب عمیق</string>
+    <string name="binaural_theta_feel">مراقبه</string>
+    <string name="binaural_alpha_feel">آرامش</string>
+    <string name="binaural_beta_feel">تمرکز</string>
+    <string name="binaural_gamma_feel">هوشیاری</string>
+
+    <!-- Mix presets -->
+    <string name="mix_cabin">کلبهٔ دنج</string>
+    <string name="mix_beach">ساحل گرمسیری</string>
+    <string name="mix_bar">بار شلوغ</string>
+
+    <!-- Custom mixes -->
+    <string name="mix_save_cd">ذخیرهٔ میکس</string>
+    <string name="mix_save_title">ذخیرهٔ میکس فعلی</string>
+    <string name="mix_save_name_hint">نام</string>
+    <string name="mix_save_confirm">ذخیره</string>
+    <string name="mix_delete_title">میکس حذف شود؟</string>
+    <string name="mix_delete_message">«%1$s» حذف خواهد شد.</string>
+    <string name="mix_delete_confirm">حذف</string>
+    <string name="dialog_cancel">لغو</string>
+
+    <!-- Noise colors (used in UI labels and default-color picker) -->
+    <string name="color_pink">صورتی</string>
+    <string name="color_brown">قهوه‌ای</string>
+    <string name="color_white">سفید</string>
+    <string name="color_grey">خاکستری</string>
+
+    <!-- Notification / lock-screen title per color (full localized phrase, not "%s noise") -->
+    <string name="noise_title_pink">نویز صورتی</string>
+    <string name="noise_title_brown">نویز قهوه‌ای</string>
+    <string name="noise_title_white">نویز سفید</string>
+    <string name="noise_title_grey">نویز خاکستری</string>
+
+    <!-- Timer cells + preset chip formatters -->
+    <string name="timer_label">تایمر</string>
+    <string name="timer_start">شروع تایمر</string>
+    <string name="timer_stop">توقف تایمر</string>
+    <string name="timer_hours">ساعت</string>
+    <string name="timer_minutes">دقیقه</string>
+    <string name="timer_seconds">ثانیه</string>
+
+    <!-- Settings: top bar -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_back_cd">بازگشت</string>
+
+    <!-- Settings: sound section -->
+    <string name="settings_section_sound">صدا</string>
+    <string name="settings_warmth_label">گرمی صدا</string>
+    <string name="settings_warmth_description">فرکانس‌های بالا را کم می‌کند تا نویزهای تند ملایم‌تر شوند. صداهای محیطی تحت تأثیر قرار نمی‌گیرند.</string>
+    <string name="settings_warmth_bright">روشن</string>
+    <string name="settings_warmth_warm">گرم</string>
+    <string name="settings_fade_label">محو تدریجی</string>
+    <string name="settings_fade_description">مدت زمان ورود و خروج تدریجی صدا هنگام شروع، توقف یا جابه‌جایی بین صداها.</string>
+    <string name="settings_timer_fade_label">محو تدریجی تایمر</string>
+    <string name="settings_timer_fade_description">مدت محو تدریجی مخصوص تایمر که هنگام پایان پخش توسط تایمر استفاده می‌شود.</string>
+    <string name="settings_request_focus_label">درخواست تمرکز صدا</string>
+    <string name="settings_request_focus_description">توقف صدای سایر برنامه‌ها مانند موسیقی یا پادکست هنگام پخش صداها.</string>
+
+    <!-- Settings: appearance section -->
+    <string name="settings_section_appearance">ظاهر</string>
+    <string name="settings_theme_label">پوسته</string>
+    <string name="settings_theme_system">سیستم</string>
+    <string name="settings_theme_light">روشن</string>
+    <string name="settings_theme_dark">تیره</string>
+    <string name="settings_startup_screen_label">صفحهٔ شروع</string>
+    <string name="settings_dynamic_colors_label">رنگ‌های پویا</string>
+    <string name="settings_dynamic_colors_description">رنگ‌آمیزی برنامه با رنگ‌های تصویر پس‌زمینه (Material You)</string>
+    <string name="settings_particles_label">ذرات پس‌زمینه</string>
+    <string name="settings_particles_description">نقطه‌های متحرکی که هنگام پخش صداها در حال حرکت هستند</string>
+
+    <!-- Settings: language section -->
+    <string name="settings_section_language">زبان</string>
+    <string name="settings_language_label">زبان</string>
+    <string name="settings_language_system">پیش‌فرض سیستم</string>
+
+    <!-- Settings: timer presets section -->
+    <string name="settings_section_timer_presets">پیش‌تنظیم‌های تایمر (دقیقه)</string>
+    <string name="settings_timer_unit_min">دقیقه</string>
+    <string name="settings_timer_save">ذخیرهٔ پیش‌تنظیم‌ها</string>
+
+    <!-- Settings: support section -->
+    <string name="settings_section_support">پشتیبانی</string>
+    <string name="settings_rate_label">Metiq را در %1$s امتیاز دهید</string>
+    <string name="settings_donate_description">Metiq برای همیشه رایگان است. یک کمک مالی کوچک آن را همین‌طور نگه می‌دارد.</string>
+    <string name="settings_donate_label">حمایت از Metiq</string>
+
+    <!-- Rate prompt (swipeable note) -->
+    <string name="rate_prompt_title">از Metiq لذت می‌برید؟</string>
+    <string name="rate_prompt_message">در %1$s امتیاز دهید یا با حمایت مالی آن را رایگان نگه دارید.</string>
+    <string name="rate_prompt_cta">امتیاز دادن</string>
+    <string name="rate_prompt_feedback_cta">بازخورد</string>
+    <string name="rate_prompt_donate_cta">حمایت مالی</string>
+    <string name="rate_prompt_dismiss_cd">رد کردن</string>
+
+    <!-- Settings: about section -->
+    <string name="settings_section_about">درباره</string>
+    <string name="settings_about_version">نسخه</string>
+    <string name="settings_about_follow">%1$s را در X دنبال کنید</string>
+    <string name="settings_about_development">توسعه</string>
+    <string name="settings_about_design">طراحی</string>
+    <string name="settings_about_open_licenses">مجوزهای متن‌باز</string>
+
+    <!-- Licenses screen -->
+    <string name="licenses_title">مجوزهای متن‌باز</string>
+    <string name="licenses_intro">Metiq بر پایهٔ کار دیگران ساخته شده است. مجوزهای آن‌ها در ادامه آمده است.</string>
+
+    <!-- Home: mix builder -->
+    <string name="mix_now_playing">میکس شما</string>
+    <string name="mix_panel_play_cd">پخش</string>
+    <string name="mix_panel_open_cd">باز کردن میکس</string>
+    <string name="mix_panel_pause_cd">توقف</string>
+    <string name="mix_panel_empty_title">میکس شما از اینجا شروع می‌شود</string>
+    <string name="mix_panel_empty_subtitle">هیچ صدایی انتخاب نشده</string>
+    <string name="mix_unsaved_title">میکس شما (ذخیره‌نشده)</string>
+    <string name="mixes_title">میکس‌ها</string>
+    <string name="mix_update">به‌روزرسانی</string>
+    <string name="mix_update_title">میکس به‌روزرسانی شود؟</string>
+    <string name="mix_update_message">«%1$s» با صداها و میزان صدای فعلی بازنویسی خواهد شد.</string>
+
+    <!-- Orb tips, used by the what's-new dialog and the hint shown after tapping an orb -->
+
+    <!-- What's-new dialog, shown once after updating; it also reuses help_tap and help_volume -->
+    <string name="whats_new_title">موارد جدید</string>
+    <string name="home_title">میکس خود را بسازید</string>
+    <string name="home_subtitle">صداهای مختلف را با هم ترکیب کنید</string>
+    <string name="sound_off">خاموش</string>
+    <string name="sound_add">افزودن</string>
+    <string name="category_custom">سفارشی</string>
+    <string name="section_in_mix">در میکس</string>
+    <string name="section_hint">هر تعداد که می‌خواهید اضافه کنید</string>
+    <string name="section_hint_binaural">هر تعداد که می‌خواهید اضافه کنید · نیاز به هدفون دارد</string>
+    <string name="section_hint_custom">فایل‌های صوتی خودتان، به‌صورت حلقه‌ای پخش می‌شوند. روی همین دستگاه می‌مانند.</string>
+    <string name="mix_clear_all">پاک کردن همه</string>
+    <string name="mix_undo">واگرد</string>
+    <string name="mix_empty_hint">میکس شما خالی است. برای افزودن صدا، یک دسته را از بالا انتخاب کنید.</string>
+    <string name="mix_saved">ذخیره شد</string>
+    <string name="mix_save_as_new">ذخیره به‌عنوان جدید</string>
+    <string name="mix_delete_named_cd">حذف %1$s</string>
+    <string name="custom_add_files">افزودن فایل‌های صوتی</string>
+    <string name="custom_adding">در حال افزودن…</string>
+    <string name="custom_default_name">صدای من</string>
+    <string name="custom_remove_title">«%1$s» حذف شود؟</string>
+    <string name="custom_remove_message">این صدا از میکس‌های ذخیره‌شده‌تان هم حذف می‌شود. فایل اصلی تغییری نمی‌کند.</string>
+    <string name="custom_remove_confirm">حذف</string>
+    <plurals name="sounds_on">
+        <item quantity="one">%1$d فعال</item>
+        <item quantity="other">%1$d فعال</item>
+    </plurals>
+    <plurals name="mix_sound_count">
+        <item quantity="one">%1$d صدا</item>
+        <item quantity="other">%1$d صدا</item>
+    </plurals>
+    <plurals name="custom_add_failed">
+        <item quantity="one">پخش %1$d فایل ممکن نبود، بنابراین افزوده نشد</item>
+        <item quantity="other">پخش %1$d فایل ممکن نبود، بنابراین افزوده نشدند</item>
+    </plurals>
+    <string name="startup_home">خانه</string>
+    <string name="whats_new_home">صفحهٔ اصلی دایره‌ای با ظاهری بهتر برگشته است: نویز، محیطی، باینورال و حالا صداهای خودتان هم. برای دیدن صداهای هر دایره، روی آن بزنید.</string>
+    <string name="whats_new_mix">حالا همه‌چیز می‌تواند با هم پخش شود. هر تعداد صدا که می‌خواهید اضافه کنید و صدای هر کدام را جداگانه تنظیم کنید.</string>
+    <string name="whats_new_custom">می‌توانید فایل‌های صوتی خودتان را اضافه کنید. مثل بقیهٔ صداها به‌صورت حلقه‌ای پخش می‌شوند و روی همین دستگاه می‌مانند.</string>
+    <string name="whats_new_saved">میکس‌های شما در صفحهٔ اصلی هستند. برای پخش، روی میکس بزنید؛ برای توقف، دوباره روی آن بزنید.</string>
+    <string name="custom_name_title">نام صدای خود را وارد کنید</string>
+    <string name="custom_rename">تغییر نام</string>
+    <string name="custom_rename_title">تغییر نام صدا</string>
+    <string name="custom_options_cd">گزینه‌های %1$s</string>
+</resources>
